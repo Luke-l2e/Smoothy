@@ -73,6 +73,9 @@ import java.util.concurrent.atomic.AtomicLong;
  * the build gave it one, since that is where the update put the k-mers it shares with the stored
  * genomes of the taxon.</li>
  * </ol>
+ * In a database refined by the finer tree, a genome of the latter two kinds that sits at a refined node
+ * itself sits at that node's OTHER leaf instead, where the refinement filed its k-mers (see
+ * {@link #otherLeafOrSelf(SmallTaxIdNode)}).
  * The latter two are keyed by {@link #unstoredGenomeKey(String, String)}: the tax id of the node they
  * sit at and the genome key of their accession, the same key the build would have named their
  * {@code GENOME} node with. In the release files of the eukaryotic categories, whose chromosomes and
@@ -252,6 +255,50 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
     }
 
     /**
+     * Returns the node an unstored genome sits at when the database filed it at the given node itself,
+     * which differs only for a node the finer tree (Genestrip-FT) has refined.
+     * <p>
+     * The refinement clusters the children of a node into a dendrogram of {@link Rank#REFINED} nodes,
+     * with one more leaf, OTHER, for everything below the node that is none of its children. A contig
+     * filed at the node itself is exactly such material: the refinement records its k-mers under the
+     * OTHER slot and moves them into the smallest refined cluster that covers OTHER and every child
+     * that shares them (named {@code X/OTHER} and the like). Those clusters lie below the node, so a
+     * path starting at the node misses every one of them, and the genome's k-mers there would be left
+     * out. Starting at the OTHER leaf instead puts the clusters containing OTHER, and only them, on
+     * the genome's path. The OTHER leaf is the one refined node of the dendrogram without children;
+     * it holds no k-mers itself.
+     *
+     * @param node the node the genome was filed at
+     * @return the OTHER leaf of the node's dendrogram, or the node itself if it was not refined or its
+     * dendrogram has no OTHER leaf
+     */
+    static SmallTaxIdNode otherLeafOrSelf(SmallTaxIdNode node) {
+        SmallTaxIdNode other = otherLeaf(node);
+        return other != null ? other : node;
+    }
+
+    private static SmallTaxIdNode otherLeaf(SmallTaxIdNode node) {
+        SmallTaxIdNode[] subNodes = node.getSubNodes();
+        if (subNodes == null) {
+            return null;
+        }
+        for (SmallTaxIdNode sub : subNodes) {
+            // Only through the refined nodes: a real child is no longer part of this node's dendrogram.
+            if (sub.getRankOrdinal() == Rank.REFINED.ordinal()) {
+                SmallTaxIdNode[] below = sub.getSubNodes();
+                if (below == null || below.length == 0) {
+                    return sub;
+                }
+                SmallTaxIdNode other = otherLeaf(sub);
+                if (other != null) {
+                    return other;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * Decides whether a contig is one the database's LCA update read, as {@code DBGoal.isContigInScope}
      * does: the scope restricts the RefSeq release only, and a fasta the project supplies itself always
      * takes part.
@@ -389,7 +436,9 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
                 // Named but not stored. The update merged the contig at the taxon's DATA child where
                 // there is one, so that is where the k-mers it shares with the stored genomes went.
                 SmallTaxIdNode data = Rank.DATA.ordinal() == n.getRankOrdinal() ? null : n.getDataChild();
-                pathStart = data != null ? data : n;
+                // Without one, the contig was filed at the taxon itself, which the finer tree may have
+                // refined: then it sits at the taxon's OTHER leaf.
+                pathStart = data != null ? data : otherLeafOrSelf(n);
             } else {
                 if (!countUnstored) {
                     return;
@@ -402,6 +451,8 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
                 if (pathStart == null) {
                     return;
                 }
+                // Below none of the ancestor's children, so to a refinement of it, it is OTHER material.
+                pathStart = otherLeafOrSelf(pathStart);
             }
             unstoredKey = unstoredGenomeKey(pathStart.getTaxId(), genomeKey);
         }
