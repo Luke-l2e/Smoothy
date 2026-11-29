@@ -69,9 +69,9 @@ import java.util.concurrent.atomic.AtomicLong;
  * <li>A genome of a taxon the database's tree does not have at all - material outside the database -
  * sits at the nearest ancestor the tree does have.</li>
  * <li>A genome of a taxon the tree has, but which the build did not enter - Genestrip enters at most
- * {@code maxGenomesPerTaxid} genomes per taxon - sits at that taxon, or at its {@code DATA} child where
- * the build gave it one, since that is where the update put the k-mers it shares with the stored
- * genomes of the taxon.</li>
+ * {@code maxGenomesPerTaxid} genomes per taxon - sits at that taxon, since that is where the update put
+ * the k-mers it shares with the stored genomes of the taxon (at its {@code DATA} child instead, if the
+ * database was built with {@code dataNodes=true}).</li>
  * </ol>
  * In a database refined by the finer tree, a genome of the latter two kinds that sits at a refined node
  * itself sits at that node's OTHER leaf instead, where the refinement filed its k-mers (see
@@ -113,7 +113,9 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
     private Set<TaxIdNode> selectedTaxNodes;
     private Set<TaxIdNode> excludedTaxNodes;
     private boolean countUnstored;
-    // K-mer occurrences of unstored genomes the database holds off their path, see handleStore().
+    /**
+     * K-mer occurrences of unstored genomes the database holds off their path, see handleStore().
+     */
     private final AtomicLong offPath = new AtomicLong();
 
     /**
@@ -323,6 +325,24 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
         }
     }
 
+    /**
+     * Returns how many steps above {@code start} the given node lies on the path to the root.
+     *
+     * @param start the node the path starts at
+     * @param node  the node to look for
+     * @return the node's index on the path, or -1 if it is not on it
+     */
+    private static int indexOnPath(SmallTaxIdNode start, SmallTaxIdNode node) {
+        int index = 0;
+        for (SmallTaxIdNode pathNode = start; pathNode != null; pathNode = pathNode.getParent()) {
+            if (pathNode == node) {
+                return index;
+            }
+            index++;
+        }
+        return -1;
+    }
+
     @Override
     protected AbstractStoreFastaReader createFastaReader(AbstractRefSeqFastaReader.StringLong2DigitTrie contigsPerTaxid) {
         // Counting the unstored genomes, every contig is a candidate and isContigInScope() decides;
@@ -341,18 +361,28 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
      * sits at.
      */
     protected class MyFastaReader extends AbstractStoreFastaReader {
-        // Resolved once per contig by infoLine(), not once per k-mer - resolving it is a short walk of
-        // the database's compact tree, and a contig's genome does not change while it is being read.
-        // The node the genome sits at, index 0 of its counts, or null if the contig is not counted.
+        /**
+         * Resolved once per contig by infoLine(), not once per k-mer - resolving it is a short walk of
+         * the database's compact tree, and a contig's genome does not change while it is being read.
+         * The node the genome sits at, index 0 of its counts, or null if the contig is not counted.
+         */
         private SmallTaxIdNode pathStart;
-        // The genome's counts; for an unstored genome null until its first k-mer is found.
+        /**
+         * The genome's counts; for an unstored genome null until its first k-mer is found.
+         */
         private long[] genomeCounts;
-        // The key of an unstored genome, or null for a stored one.
+        /**
+         * The key of an unstored genome, or null for a stored one.
+         */
         private String unstoredKey;
-        // The taxa selected for the database, which decide where the build folded a genome to.
+        /**
+         * The taxa selected for the database, which decide where the build folded a genome to.
+         */
         private final Set<TaxIdNode> selected;
-        // The rank the database build folded genomes up to, or null - see foldUp().
-        // Needed to find the node the build filed a genome under.
+        /**
+         * The rank the database build folded genomes up to, or null - see foldUp().
+         * Needed to find the node the build filed a genome under.
+         */
         private final Rank foldTaxaBelow;
 
         /**
@@ -395,11 +425,13 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
 
         /**
          * Resolves the node the current contig's genome sits at, one of the three cases of the class
-         * comment. Starting from the tax node {@link #infoLine()} already resolved and folded as the
-         * build folded it: if the database's tree has that node, the genome is looked for beneath it,
+         * comment. Starting from the tax node {@link #infoLine()} resolved, folded here as the build
+         * folded it: if the database's tree has that node, the genome is looked for beneath it,
          * mirroring the genome-key cut {@code ReworkingStoreFastaReader} used when the database was
-         * built, and if it is not there it sits at the node or its {@code DATA} child. If the tree does
-         * not have the node, the genome sits at the nearest ancestor it does have. Leaves
+         * built, and if it is not there it sits at the node itself (or its {@code DATA} child, with
+         * {@code dataNodes=true}). If the tree does not have the node, the genome sits at the nearest
+         * ancestor it does have. Where the finer tree has refined that node or that ancestor, the
+         * genome sits at its OTHER leaf instead, see {@link #otherLeafOrSelf(SmallTaxIdNode)}. Leaves
          * {@link #pathStart} {@code null} when the contig is not counted.
          */
         private void updateGenomeNode() {
@@ -412,17 +444,17 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
             // The build filed the genome under the folded node, not the one the accession names: with
             // foldTaxaBelow set, the latter is typically not even in the database's tree.
             TaxIdNode filedAt = ReworkingStoreFastaReader.foldUp(node, foldTaxaBelow, selected);
-            SmallTaxIdNode n = taxTree.getNodeByTaxId(filedAt.getTaxId());
+            SmallTaxIdNode filedAtInDb = taxTree.getNodeByTaxId(filedAt.getTaxId());
             // The genome key, named as the build named the GENOME node: by the taxon the contig resolved
             // to, before any fold, where the accession cannot tell the genome (one genome per taxon in
             // the eukaryotic release files), and by the accession otherwise.
             String genomeKey = isOneGenomePerTaxon() ? node.getTaxId()
                     : new String(target, 1, GenomeKeyTrie.genomeKeyLength(target, 1, accessionEnd()),
                     StandardCharsets.US_ASCII);
-            if (n != null) {
-                SmallTaxIdNode genome = n;
+            if (filedAtInDb != null) {
+                SmallTaxIdNode genome = filedAtInDb;
                 if (Rank.GENOME.ordinal() != genome.getRankOrdinal()) {
-                    genome = n.getDescendantWithName(genomeKey);
+                    genome = filedAtInDb.getDescendantWithName(genomeKey);
                 }
                 if (genome != null && Rank.GENOME.ordinal() == genome.getRankOrdinal()) {
                     // Stored: the genome's own node.
@@ -433,20 +465,22 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
                 if (!countUnstored) {
                     return;
                 }
-                // Named but not stored. The update merged the contig at the taxon's DATA child where
-                // there is one, so that is where the k-mers it shares with the stored genomes went.
-                SmallTaxIdNode data = Rank.DATA.ordinal() == n.getRankOrdinal() ? null : n.getDataChild();
-                // Without one, the contig was filed at the taxon itself, which the finer tree may have
-                // refined: then it sits at the taxon's OTHER leaf.
-                pathStart = data != null ? data : otherLeafOrSelf(n);
+                // Named but not stored. The update merged the contig at the taxon itself, which the
+                // finer tree may have refined: then it sits at the taxon's OTHER leaf. Only a database
+                // built with dataNodes=true has a DATA child, and there the update merged it instead.
+                SmallTaxIdNode data = Rank.DATA.ordinal() == filedAtInDb.getRankOrdinal() ? null : filedAtInDb.getDataChild();
+                pathStart = data != null ? data : otherLeafOrSelf(filedAtInDb);
             } else {
                 if (!countUnstored) {
                     return;
                 }
                 // Not in the tree at all. Every node a k-mer of it can be stored at is a common ancestor
                 // with something the tree has, so it lies at or above the nearest ancestor the tree has.
-                for (TaxIdNode a = filedAt.getParent(); a != null && pathStart == null; a = a.getParent()) {
-                    pathStart = taxTree.getNodeByTaxId(a.getTaxId());
+                for (TaxIdNode ancestor = filedAt.getParent(); ancestor != null; ancestor = ancestor.getParent()) {
+                    pathStart = taxTree.getNodeByTaxId(ancestor.getTaxId());
+                    if (pathStart != null) {
+                        break;
+                    }
                 }
                 if (pathStart == null) {
                     return;
@@ -495,13 +529,8 @@ public class KMerGenomePathCountsGoal<P extends SmoothyProject> extends FastaRea
             if (storedNode == null) {
                 return false;
             }
-            int index = 0;
-            SmallTaxIdNode n = pathStart;
-            while (n != null && n != storedNode) {
-                n = n.getParent();
-                index++;
-            }
-            if (n == null) {
+            int index = indexOnPath(pathStart, storedNode);
+            if (index < 0) {
                 if (unstoredKey != null) {
                     // Below the node the genome sits at: a refined node of the finer tree, say. No row
                     // expects it there.
