@@ -18,7 +18,7 @@ import static org.junit.Assert.*;
  *     /  \     \
  *   g1    g2    g3
  * </pre>
- *
+ * <p>
  * with the rows g1: (60, 30, 10), g2: (50, 40, 10) and g3: (180, 0, 20) on their paths.
  */
 public class ConsistencyWeightTest {
@@ -41,7 +41,9 @@ public class ConsistencyWeightTest {
         return counts;
     }
 
-    /** The sample 0.5 g1 + 0.3 g2 + 0.2 g3 of {@link TopicModelTest}, 1000 k-mers. */
+    /**
+     * The sample 0.5 g1 + 0.3 g2 + 0.2 g3 of {@link TopicModelTest}, 1000 k-mers.
+     */
     private static Map<String, Long> mixtureSample() {
         Map<String, Long> c = new HashMap<>();
         c.put("g1", 300L);
@@ -65,7 +67,9 @@ public class ConsistencyWeightTest {
         return null;
     }
 
-    /** Equation (7): E = u (1 - (1 - 1/u)^c), also for a large u where the naive form loses digits. */
+    /**
+     * Equation (7): E = u (1 - (1 - 1/u)^c), also for a large u where the naive form loses digits.
+     */
     @Test
     public void expectedUniqueKMersFollowsEquation7() {
         assertEquals(60 * (1 - Math.pow(1 - 1d / 60, 300)), ConsistencyWeight.expectedUniqueKMers(60, 300), EXACT);
@@ -74,7 +78,9 @@ public class ConsistencyWeightTest {
         assertEquals(1000, ConsistencyWeight.expectedUniqueKMers(1_000_000_000_000L, 1000), 1e-3);
     }
 
-    /** Equation (10) and the requirements listed after it. */
+    /**
+     * Equation (10) and the requirements listed after it.
+     */
     @Test
     public void weightFollowsEquation10() {
         assertEquals(1, PAPER.weight(1), EXACT); // w(1) = 1
@@ -89,7 +95,9 @@ public class ConsistencyWeightTest {
         assertFalse(new ConsistencyWeight(0, 0.9, 0.01).isActive());
     }
 
-    /** Without consistency data, or with the weight off, the fit is the unweighted one. */
+    /**
+     * Without consistency data, or with the weight off, the fit is the unweighted one.
+     */
     @Test
     public void inactiveWeightChangesNothing() {
         Map<String, NodeConsistency> inconsistent = new HashMap<>();

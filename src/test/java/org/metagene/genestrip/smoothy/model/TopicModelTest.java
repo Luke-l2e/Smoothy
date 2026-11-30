@@ -18,7 +18,7 @@ import static org.junit.Assert.*;
  *     /  \     \
  *   g1    g2    g3
  * </pre>
- *
+ * <p>
  * g1 and g2 share k-mers at n1, all three at r. The rows of the three genomes are
  * g1: (60, 30, 10), g2: (50, 40, 10) and g3: (180, 0, 20) on their paths, so g3 holds nothing at n2 and
  * is twice the size of the others.
@@ -69,7 +69,9 @@ public class TopicModelTest {
         return null;
     }
 
-    /** Without smoothing, counts drawn exactly from a mixture give back exactly that mixture. */
+    /**
+     * Without smoothing, counts drawn exactly from a mixture give back exactly that mixture.
+     */
     @Test
     public void exactMixtureIsRecovered() {
         TopicModelResult result = model(1, 0).fit(mixtureSample());
@@ -136,7 +138,9 @@ public class TopicModelTest {
         assertTrue(topic(result, "g1").getKmerShare() > 0.9);
     }
 
-    /** Counts below the threshold are left out of the fit rather than folded into the node above. */
+    /**
+     * Counts below the threshold are left out of the fit rather than folded into the node above.
+     */
     @Test
     public void countsBelowTheThresholdAreLeftOut() {
         TopicModelResult result = model(200, 0.05).fit(mixtureSample());
@@ -148,7 +152,9 @@ public class TopicModelTest {
         assertEquals(570, result.getFittedCount());
     }
 
-    /** A count at a node no genome's path reaches cannot be explained by any topic. */
+    /**
+     * A count at a node no genome's path reaches cannot be explained by any topic.
+     */
     @Test
     public void countOffEveryPathIsReported() {
         Map<String, Long> c = mixtureSample();
@@ -178,7 +184,9 @@ public class TopicModelTest {
         }
     }
 
-    /** With smoothing the shares are still a distribution over the topics. */
+    /**
+     * With smoothing the shares are still a distribution over the topics.
+     */
     @Test
     public void sharesSumToOne() {
         TopicModelResult result = model(1, 0.05).fit(mixtureSample());
@@ -257,7 +265,9 @@ public class TopicModelTest {
         assertEquals(15, topic(result, "r").getExpectedHold(), EXACT);
     }
 
-    /** A sample with a single topic needs no iteration at all. */
+    /**
+     * A sample with a single topic needs no iteration at all.
+     */
     @Test
     public void singleTopicTakesEverything() {
         Map<String, Long> c = new HashMap<>();

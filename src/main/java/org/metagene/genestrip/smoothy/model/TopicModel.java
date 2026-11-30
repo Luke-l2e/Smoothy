@@ -256,8 +256,8 @@ public class TopicModel {
         double[] weights = new double[admittedNodes.size()]; // w_n per index n
         Arrays.fill(weights, 1);
         if (consistencyWeight.isActive()) {
-            for (int n = 0; n < weights.length; n++) {
-                String node = admittedNodes.get(n);
+            for (int nodeIndex = 0; nodeIndex < weights.length; nodeIndex++) {
+                String node = admittedNodes.get(nodeIndex);
                 NodeConsistency nodeConsistency = consistency.get(node);
                 if (nodeConsistency == null || !nodeConsistency.isGated() || nodeConsistency.getDbKMers() < 1) {
                     continue;
@@ -268,9 +268,9 @@ public class TopicModel {
                         count);
                 boolean applied = reach >= consistencyWeight.getReachThreshold();
                 if (applied) {
-                    weights[n] = consistencyWeight.weight(ratio);
+                    weights[nodeIndex] = consistencyWeight.weight(ratio);
                 }
-                nodeWeights.put(node, new NodeWeight(node, ratio, reach, applied, weights[n]));
+                nodeWeights.put(node, new NodeWeight(node, ratio, reach, applied, weights[nodeIndex]));
             }
         }
 
