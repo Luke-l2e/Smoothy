@@ -157,9 +157,11 @@ public class TopicModelGoal<P extends SmoothyProject> extends ObjectGoal<Map<Str
     }
 
     /**
-     * is.
      * Whether a node is at rank ρ or below. A node without a comparable rank of its own - "no rank",
      * "clade" - is below ρ if an ancestor is at or below it, as a strain without rank under a species
+     * is. A {@link Rank#REFINED} node of the finer tree is treated alike and judged by the taxon above
+     * it: its rank sits below every taxonomic one, although a cluster of a genus's children is at the
+     * genus's depth, not below a species.
      *
      * @param node     the node, or null if the tree does not know it
      * @param gateRank ρ, or null for every node
@@ -171,11 +173,20 @@ public class TopicModelGoal<P extends SmoothyProject> extends ObjectGoal<Map<Str
         }
         for (SmallTaxIdNode n = node; n != null; n = n.getParent()) {
             Rank rank = n.getRank();
-            if (rank == gateRank || (rank != null && rank.isBelow(gateRank))) {
+            if (rank == gateRank) {
                 return true;
             }
-            if (rank != null && rank.isAbove(gateRank)) {
-                return false;
+            if (rank != null) {
+                // REFINED - nodes for ft are skipped because they can belong to almost any rank. That's why the next not-refined node above it has to be checked.
+                if (rank == Rank.REFINED) {
+                    continue;
+                }
+                if (rank.isBelow(gateRank)) {
+                    return true;
+                }
+                if (rank.isAbove(gateRank)) {
+                    return false;
+                }
             }
         }
         return false;
