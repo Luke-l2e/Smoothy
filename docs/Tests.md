@@ -359,6 +359,36 @@ Nur bestimmte Proben (Dateinamen ohne `.tsv`):
 docker run --rm -v X:\Bachelor\smoothy\data:/data -v smoothy-cache:/cache smoothy-tests p1_equal p3a_skew
 ```
 
+`--rm` entfernt nach dem Ende nur den Container, keine Ergebnisse: Die liegen im eingebundenen
+`data`-Ordner und bleiben. So gestartet läuft der Test im Vordergrund und zeigt sein Log im Terminal.
+Strg+C stoppt ihn dann (fortsetzbar, siehe unten), und ob er das Schließen des Terminals überlebt, ist
+nicht garantiert.
+
+**Für lange Läufe im Hintergrund starten** (`-d`, mit Namen, ohne `--rm`):
+
+```powershell
+docker run -d --name smoothy-protozoa -v X:\Bachelor\smoothy\data:/data -v smoothy-cache:/cache smoothy-tests
+```
+
+Log anzeigen, jederzeit und beliebig oft; Strg+C oder Schließen des Terminals beendet nur die Anzeige,
+nicht den Test:
+
+```powershell
+docker logs -f smoothy-protozoa
+```
+
+Ohne `--rm` bleibt der beendete Container mit seinem Log erhalten (`docker ps -a`); danach entfernen
+mit `docker rm smoothy-protozoa`. Die smoothy-Logs jedes Batches stehen ohnehin unter
+`tests/logs/`.
+
+Mehrere Projekte nie gleichzeitig mit `-d` starten, sie laufen sonst parallel und der Speicher reicht
+nicht. Den nächsten erst starten, wenn `docker ps` den vorigen nicht mehr zeigt, oder warten lassen
+(das Terminal muss dafür offen bleiben):
+
+```powershell
+docker wait smoothy-protozoa; docker run -d --name smoothy-loo-435258 -v X:\Bachelor\smoothy\data:/data -v smoothy-cache:/cache -e PROJECT=protozoa_loo_435258 -e FASTA=/data/projects/protozoa/fasta -e BATCH=12 smoothy-tests
+```
+
 Für jede Datei `insilicoseq/samples/<name>.tsv`, jede Fehlerstufe und jeden Seed läuft
 `scripts/run_tests.sh` die Schritte 4–7 ab: `iss_sample.py`, ISS, smoothy (Match und Topic-Model,
 core und FT, mit und ohne Konsistenzgewicht), Kraken2/Bracken, `compare_abundances.py` auf Genom-
