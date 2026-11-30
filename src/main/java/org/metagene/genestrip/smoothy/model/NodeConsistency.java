@@ -14,7 +14,7 @@ public class NodeConsistency {
      *
      * @param uniqueKMers the distinct k-mers u<sub>n,s</sub> the sample shows at the node
      * @param dbKMers     the distinct k-mers u<sub>n,d</sub> the database stores at the node
-     * @param gated       whether the node is at rank &rho; or below, i.e. inside the rank gate of
+     * @param gated       whether the node is at rank ρ or below, i.e. inside the rank gate of
      *                    Equation (9); outside it the node keeps weight one
      */
     public NodeConsistency(long uniqueKMers, long dbKMers, boolean gated) {
@@ -44,7 +44,7 @@ public class NodeConsistency {
     /**
      * Returns whether the node is inside the rank gate of Equation (9).
      *
-     * @return whether the node is at rank &rho; or below
+     * @return whether the node is at rank ρ or below
      */
     public boolean isGated() {
         return gated;

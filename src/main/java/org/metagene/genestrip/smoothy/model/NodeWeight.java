@@ -5,7 +5,7 @@ package org.metagene.genestrip.smoothy.model;
  * quantities of Equations (7) to (9) and the weight the node's count entered the fit with.
  * <p>
  * Kept for every gated node, also where the weight was declined, since the distribution of the reach
- * and of the ratio over a database is what &tau;, &gamma; and &beta; are to be fixed against (the
+ * and of the ratio over a database is what τ, γ and β are to be fixed against (the
  * {@code todo}s at the end of Section 3.3).
  */
 public class NodeWeight {
@@ -21,7 +21,7 @@ public class NodeWeight {
      * @param node    the node's tax id
      * @param ratio   the consistency ratio r<sub>n,s</sub> of Equation (7)
      * @param reach   the reach f<sub>n</sub> of Equation (8)
-     * @param applied whether f<sub>n</sub> &ge; &tau;, i.e. whether the weight was applied
+     * @param applied whether f<sub>n</sub> ≥ τ, i.e. whether the weight was applied
      * @param weight  the weight w<sub>n</sub> the count entered the fit with, one if not applied
      */
     public NodeWeight(String node, double ratio, double reach, boolean applied, double weight) {
@@ -60,9 +60,9 @@ public class NodeWeight {
     }
 
     /**
-     * Returns whether the weight was applied, the reach having passed &tau;.
+     * Returns whether the weight was applied, the reach having passed τ.
      *
-     * @return whether f<sub>n</sub> &ge; &tau;
+     * @return whether f<sub>n</sub> ≥ τ
      */
     public boolean isApplied() {
         return applied;

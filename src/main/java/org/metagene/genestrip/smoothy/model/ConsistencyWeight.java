@@ -7,7 +7,7 @@ package org.metagene.genestrip.smoothy.model;
  * <p>
  * The weight of node n is
  * <pre>
- *   w_n = w(r_n,s)  if n is at rank &rho; or below and f_n &ge; &tau;,
+ *   w_n = w(r_n,s)  if n is at rank ρ or below and f_n ≥ τ,
  *   w_n = 1         otherwise,                                        (Equation 9)
  * </pre>
  * with
@@ -17,12 +17,12 @@ package org.metagene.genestrip.smoothy.model;
  * consistency ratio of Equation (7), u<sub>n,s</sub> being the distinct k-mers the sample shows at n
  * and u<sub>n,d</sub> the distinct k-mers the database stores there;</li>
  * <li>f<sub>n</sub> the reach of Equation (8): the least share of n's stored k-mers any member of n's
- * pool holds, over the members whose weight q<sub>n</sub>(h) is at least &gamma;;</li>
- * <li>w(r) = max(0, 1 + &beta; ln min(r, 1)), Equation (10).</li>
+ * pool holds, over the members whose weight q<sub>n</sub>(h) is at least γ;</li>
+ * <li>w(r) = max(0, 1 + β ln min(r, 1)), Equation (10).</li>
  * </ul>
- * The rank gate &rho; is applied by the caller, which knows the tree; see {@link NodeConsistency}.
+ * The rank gate ρ is applied by the caller, which knows the tree; see {@link NodeConsistency}.
  * <p>
- * Unlike the paper, the reach is read off the occurrence counts &kappa;<sub>h</sub>(n) rather than off
+ * Unlike the paper, the reach is read off the occurrence counts κ<sub>h</sub>(n) rather than off
  * HyperLogLog sketches of the distinct k-mers - the variant of Appendix F. It is exact where a genome
  * holds each k-mer once and is inflated by the copy number of repeated k-mers otherwise, so it may admit
  * a node to the weighting that a sketch would decline.
@@ -40,9 +40,9 @@ public class ConsistencyWeight {
     /**
      * Creates the weighting.
      *
-     * @param severity       &beta; of Equation (10), at least zero; zero turns the weighting off
-     * @param reachThreshold &tau; of Equation (9), in [0, 1]
-     * @param memberFloor    &gamma; of Equation (8), in [0, 1]
+     * @param severity       β of Equation (10), at least zero; zero turns the weighting off
+     * @param reachThreshold τ of Equation (9), in [0, 1]
+     * @param memberFloor    γ of Equation (8), in [0, 1]
      * @throws IllegalArgumentException if a parameter is out of range
      */
     public ConsistencyWeight(double severity, double reachThreshold, double memberFloor) {
@@ -63,14 +63,14 @@ public class ConsistencyWeight {
     /**
      * Returns whether the weighting can attenuate a node at all.
      *
-     * @return whether &beta; is above zero
+     * @return whether β is above zero
      */
     public boolean isActive() {
         return severity > 0;
     }
 
     /**
-     * Returns &beta; of Equation (10).
+     * Returns β of Equation (10).
      *
      * @return the severity
      */
@@ -79,7 +79,7 @@ public class ConsistencyWeight {
     }
 
     /**
-     * Returns &tau; of Equation (9).
+     * Returns τ of Equation (9).
      *
      * @return the reach threshold
      */
@@ -88,7 +88,7 @@ public class ConsistencyWeight {
     }
 
     /**
-     * Returns &gamma; of Equation (8).
+     * Returns γ of Equation (8).
      *
      * @return the member floor
      */
@@ -124,7 +124,7 @@ public class ConsistencyWeight {
      * The weight w(r) of Equation (10).
      *
      * @param ratio the consistency ratio r
-     * @return max(0, 1 + &beta; ln min(r, 1))
+     * @return max(0, 1 + β ln min(r, 1))
      */
     public double weight(double ratio) {
         if (!(ratio < 1)) {

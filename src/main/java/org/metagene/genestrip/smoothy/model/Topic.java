@@ -5,7 +5,7 @@ package org.metagene.genestrip.smoothy.model;
  * for it.
  * <p>
  * Two shares are kept apart because they answer different questions (Section 3.6 of the smoothy
- * paper). The k-mer share &theta;<sub>m</sub> is what Equation (1) estimates: the share of the sample's
+ * paper). The k-mer share θ<sub>m</sub> is what Equation (1) estimates: the share of the sample's
  * k-mers the topic accounts for, and so a share of sequence. The abundance a<sub>m</sub> divides it by
  * what one organism of the topic contributes, E<sub>m</sub> of Equation (16), and so is a share of
  * organisms; a genome twice as long has twice the k-mer share at equal abundance.
@@ -25,7 +25,7 @@ public class Topic {
      * @param node         the tax id of the topic's node
      * @param count        the count c<sub>m</sub> the sample reports at the node
      * @param genomes      the number of genomes the topic speaks for, |G(m)| of Equation (3)
-     * @param kmerShare    the estimated share &theta;<sub>m</sub> of the sample's k-mers
+     * @param kmerShare    the estimated share θ<sub>m</sub> of the sample's k-mers
      * @param expectedHold the expected hold E<sub>m</sub> of one member, in k-mers
      * @param abundance    the relative abundance a<sub>m</sub> of Equation (18)
      * @param weight       the consistency weight w<sub>m</sub> of Equation (9) the count at the node entered
@@ -73,7 +73,7 @@ public class Topic {
     /**
      * Returns the estimated share of the sample's k-mers this topic accounts for.
      *
-     * @return &theta;<sub>m</sub>
+     * @return θ<sub>m</sub>
      */
     public double getKmerShare() {
         return kmerShare;

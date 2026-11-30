@@ -54,7 +54,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Goal computing, for every genome, how many of its k-mer occurrences the database holds at each node
- * from the node the genome sits at up to the root: &kappa;<sub>h</sub>(n) of the paper.
+ * from the node the genome sits at up to the root: κ<sub>h</sub>(n) of the paper.
  * <p>
  * It re-reads the reference genomes and, for every k-mer position (subject only to DUST filtering and
  * {@code kMerSampling}, exactly as {@link org.metagene.genestrip.goals.refseq.KMerRankStatsGoal} does),

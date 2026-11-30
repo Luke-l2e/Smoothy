@@ -38,7 +38,7 @@ import java.util.Map;
  * <li>{@code kmers} - the count c<sub>m</sub> the sample reports at the node;</li>
  * <li>{@code genomes} - how many genomes the topic speaks for: one at a genome node, more at a taxon,
  * whose topic is then a share of the clade and not of one organism;</li>
- * <li>{@code kmer share} - &theta;<sub>m</sub>, the share of the sample's k-mers the topic accounts for;</li>
+ * <li>{@code kmer share} - θ<sub>m</sub>, the share of the sample's k-mers the topic accounts for;</li>
  * <li>{@code expected hold} - E<sub>m</sub>, the k-mers one organism of the topic is expected to
  * contribute;</li>
  * <li>{@code abundance} - the topic's relative abundance, its share of organisms rather than of

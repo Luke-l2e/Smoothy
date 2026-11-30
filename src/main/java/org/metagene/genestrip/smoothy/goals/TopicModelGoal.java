@@ -140,7 +140,7 @@ public class TopicModelGoal<P extends SmoothyProject> extends ObjectGoal<Map<Str
      *
      * @param matchingResult the sample's match result
      * @param tree           the tree of the database the sample was matched against
-     * @param gateRank       the rank &rho; at and below which the weight is considered, or null for every node
+     * @param gateRank       the rank ρ at and below which the weight is considered, or null for every node
      * @return the consistency data per node tax id
      */
     protected static Map<String, NodeConsistency> nodeConsistency(MatchingResult matchingResult, SmallTaxTree tree,
@@ -157,12 +157,12 @@ public class TopicModelGoal<P extends SmoothyProject> extends ObjectGoal<Map<Str
     }
 
     /**
-     * Whether a node is at rank &rho; or below. A node without a comparable rank of its own - "no rank",
-     * "clade" - is below &rho; if an ancestor is at or below it, as a strain without rank under a species
      * is.
+     * Whether a node is at rank ρ or below. A node without a comparable rank of its own - "no rank",
+     * "clade" - is below ρ if an ancestor is at or below it, as a strain without rank under a species
      *
      * @param node     the node, or null if the tree does not know it
-     * @param gateRank &rho;, or null for every node
+     * @param gateRank ρ, or null for every node
      * @return whether the node is inside the rank gate
      */
     protected static boolean isGated(SmallTaxIdNode node, Rank gateRank) {

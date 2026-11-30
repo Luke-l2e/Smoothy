@@ -7,7 +7,7 @@ import java.util.*;
  * path counts of one database.
  * <p>
  * It is independent of Genestrip's goals and trees: a genome is given as the tax ids of its path to the
- * root, the node it sits at first, together with its counts &kappa;<sub>h</sub> along that path as
+ * root, the node it sits at first, together with its counts κ<sub>h</sub> along that path as
  * {@code KMerGenomePathCountsGoal} measures them. Everything the model needs of the tree follows from
  * those paths. This keeps the arithmetic testable on hand-built trees of a few nodes.
  * <p>
@@ -25,9 +25,9 @@ import java.util.*;
  * genomes of topic m. A genome with no topic on its path belongs to none.</li>
  * <li>Rows, Equation (4): the row of m sums the counts of G(m) over path(m), the nodes from m to the root,
  * normalised to one.</li>
- * <li>Smoothing, Equation (5): each row hands the share &epsilon; to a uniform background over its own
+ * <li>Smoothing, Equation (5): each row hands the share ε to a uniform background over its own
  * path.</li>
- * <li>The fit, Equation (13): expectation-maximisation over the topic shares &theta;, started uniform.</li>
+ * <li>The fit, Equation (13): expectation-maximisation over the topic shares θ, started uniform.</li>
  * <li>Abundances, Equations (14) to (18): each share divided by what one member of the topic is
  * expected to contribute, E<sub>m</sub>, and normalised.</li>
  * </ol>
@@ -75,9 +75,9 @@ public class TopicModel {
      * Creates the model for one database, without consistency weighting.
      *
      * @param genomePaths     per genome, the tax ids of its path from its own node to the root
-     * @param pathCounts      per genome, its counts &kappa;<sub>h</sub> along that path, aligned with it
+     * @param pathCounts      per genome, its counts κ<sub>h</sub> along that path, aligned with it
      * @param threshold       the admission threshold T of Equation (2), at least one
-     * @param backgroundShare the background share &epsilon; of Equation (5), in [0, 1)
+     * @param backgroundShare the background share ε of Equation (5), in [0, 1)
      * @param maxIterations   the most EM iterations to take
      * @param tolerance       the total absolute change in the shares below which the fit has converged
      * @throws IllegalArgumentException if a parameter is out of range or a genome's path and counts do
@@ -92,9 +92,9 @@ public class TopicModel {
      * Creates the model for one database.
      *
      * @param genomePaths       per genome, the tax ids of its path from its own node to the root
-     * @param pathCounts        per genome, its counts &kappa;<sub>h</sub> along that path, aligned with it
+     * @param pathCounts        per genome, its counts κ<sub>h</sub> along that path, aligned with it
      * @param threshold         the admission threshold T of Equation (2), at least one
-     * @param backgroundShare   the background share &epsilon; of Equation (5), in [0, 1)
+     * @param backgroundShare   the background share ε of Equation (5), in [0, 1)
      * @param maxIterations     the most EM iterations to take
      * @param tolerance         the total absolute change in the shares below which the fit has converged
      * @param consistencyWeight the consistency weighting of Section 3.3, {@link ConsistencyWeight#NONE} for
@@ -357,9 +357,9 @@ public class TopicModel {
 
     /**
      * The reach f<sub>n</sub> of Equation (8), read off the occurrence counts as Appendix F describes: the
-     * least share &kappa;<sub>h</sub>(n) / u<sub>n,d</sub> of the node's stored k-mers a member of its pool
+     * least share κ<sub>h</sub>(n) / u<sub>n,d</sub> of the node's stored k-mers a member of its pool
      * holds at the node itself, over the members whose pool weight q<sub>n</sub>(h) of Equation (16) is at
-     * least &gamma;.
+     * least γ.
      *
      * @param pool    G(n), the genomes the node speaks for, or null if none
      * @param dbKMers u<sub>n,d</sub>, at least one
