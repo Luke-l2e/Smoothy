@@ -270,7 +270,7 @@ Pro Variante unter `eval/results/<perfect|err10>/<genome|species>/`:
 | Datei              | Inhalt                                                                                           |
 |--------------------|--------------------------------------------------------------------------------------------------|
 | `*_comparison.csv` | pro Genom bzw. Spezies: Wahrheit und Schätzung jeder Methode, als Read- und als Organismenanteil |
-| `*_summary.csv`    | pro Methode der L1-Fehler über alle Zeilen                                                       |
+| `*_summary.csv`    | pro Methode L1 (Read-/Organismenanteil), MAPE (k-mer-/Organismenanteil), Nicht-Genom-, FP-Masse |
 | `*_scatter.png`    | Schätzung gegen Wahrheit, aus der Comparison                                                     |
 
 #### Methoden
@@ -289,6 +289,34 @@ Pro Variante unter `eval/results/<perfect|err10>/<genome|species>/`:
 Organismenanteil (`org`): Read-Anteil geteilt durch Genomlänge, normiert. Bei den nicht
 renormierten Methoden gehen Reads an höheren Knoten mit ihrem Read-Anteil als Fehler ein, da sie
 keine Länge haben.
+
+Genomlänge ist die Länge der simulierten Records (`--genomes`): `iss_sample.py` lässt Records unter
+`--min-length` (Default 1000 bp) weg, dem simulierten Organismus fehlen sie also. Betroffen sind
+944170 (299 Records, 1,5 % der k-mer-Positionen) und 508771 (1005 Records, 1,0 %), kaum 435258
+(2 Records). Das Topic Model teilt dagegen durch E_m, die k-mer-Positionen des ganzen Genoms in der
+DB. Für einen echten Organismus ist das richtig, für den simulierten nicht. Damit Wahrheit, naive und
+Topic Model dasselbe Genom meinen, nimmt `compare_abundances.py` für jedes simulierte Genom als Divisor
+die gültigen k-mer-Positionen seiner simulierten Records (k aus `--kmer-size`, Default 31):
+`abundance · E_m / E'_m`, über alle Topics neu normiert. Taxon-Topics und nicht simulierte Genome
+behalten E_m. Welche Genome betroffen sind, steht im Report. Die `abundance` in den Topic-CSVs bleibt
+der unveränderte Wert von smoothy.
+
+#### Fehlermaße
+
+| Spalte                  | Bedeutung                                                                                   |
+|-------------------------|---------------------------------------------------------------------------------------------|
+| `l1 read`, `l1 org`     | Σ \|Schätzung − Wahrheit\| über alle Genome, plus Masse nicht an einem Genom; 0 bis 2       |
+| `mape kmer`, `mape org` | 100/n · Σ \|(Wahrheit − Schätzung) / Wahrheit\| über die n Genome der Wahrheit, in Prozent |
+| `fp read`, `fp org`     | Anteil, den die Methode Genomen gibt, die nicht in der Probe sind                           |
+
+Zur MAPE: Sie läuft über die k-mer-Anteile. Wahrheit ist der Anteil eines Genoms an den k-meren der
+Probe, Schätzung der Anteil, den eine Methode ihm gibt (beim Topic Model θ, `kmer share`). Da alle
+Reads gleich lang sind, ist der k-mer-Anteil der Wahrheit gleich ihrem Read-Anteil und wird aus den
+Reads gezählt; naive, Kraken2 und Bracken liefern ohnehin nur Reads. `mape org` ist dasselbe über
+die Organismenanteile. Ein Genom, das eine Methode nicht nennt, zählt mit
+100 %. Überschätzen kann über 100 % gehen (Wahrheit 1 %, Schätzung 3 % sind 200 %). Genome mit
+Wahrheit 0 fallen heraus, weil der Fehler dort undefiniert ist; sie stehen in `fp`. Kleine Genome
+wiegen so viel wie große.
 
 ## 8. Übersicht der Testproben (HTML)
 
@@ -333,6 +361,24 @@ Docker-Image:
 
 ```powershell
 docker run --rm -v X:\Bachelor\smoothy\data:/data -v X:\Bachelor\smoothy\scripts:/s --entrypoint conda smoothy-tests run --no-capture-output -n tools python /s/plot_tests.py /data/projects/protozoa/tests /data/projects/protozoa/insilicoseq/samples
+```
+
+`scripts/plot_mape.py` zeichnet im selben Aufbau den MAPE (mittlerer absoluter prozentualer Fehler über die
+wahren Genome bzw. Arten) nach `tests/plots/mape_<gruppe>.png/.pdf`. Es rechnet ihn aus den
+`genome_comparison.csv` und `species_comparison.csv` der Läufe, braucht also keine neu verglichenen Läufe:
+
+```powershell
+docker run --rm -v X:\Bachelor\smoothy\data:/data -v X:\Bachelor\smoothy\scripts:/s --entrypoint conda smoothy-tests run --no-capture-output -n tools python /s/plot_mape.py /data/projects/protozoa/tests /data/projects/protozoa/insilicoseq/samples
+```
+
+`scripts/plot_scatter.py` zeichnet im selben Aufbau Schätzung gegen Wahrheit, beide Achsen logarithmisch, nach
+`tests/plots/scatter_<gruppe>.png/.pdf`: ein Punkt je wahrem Genom (bzw. Art) und Probe, Mittelwert über die
+Seeds, Strich = ± eine Standardabweichung, Diagonale = exakt. Verfehlte Genome (Schätzung 0) liegen auf der
+unteren Linie, Falsch-Positive fehlen, weil eine Wahrheit von 0 auf der log-Achse keinen Platz hat. Es liest
+ebenfalls die `*_comparison.csv` der Läufe:
+
+```powershell
+docker run --rm -v X:\Bachelor\smoothy\data:/data -v X:\Bachelor\smoothy\scripts:/s --entrypoint conda smoothy-tests run --no-capture-output -n tools python /s/plot_scatter.py /data/projects/protozoa/tests /data/projects/protozoa/insilicoseq/samples
 ```
 
 ## 9. Alle Testproben automatisch rechnen (Docker)

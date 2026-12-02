@@ -30,7 +30,7 @@ FITS = {"std-w": ("weighted", "topicmodelcsv", "weighted"),
 RUN = re.compile(r"^(?P<sample>.+)_(?P<error>perfect|err\d+)_s(?P<seed>\d+)$")
 
 
-def rows(path):
+def read_table(path):
     with open(path, encoding="utf-8") as f:
         return list(csv.reader(f, delimiter=";"))
 
@@ -42,19 +42,19 @@ def read_tree(path):
     next node of any path through it. Genomes of the RefSeq LCA update that the DB does not store ("2759:100879")
     are walked too, since topics can sit at nodes only they reach."""
     paths = {}
-    for r in rows(path)[1:]:
-        paths.setdefault(r[0], []).append(r)
+    for row in read_table(path)[1:]:
+        paths.setdefault(row[0], []).append(row)
     nodes, genomes = {}, {}
-    for key, rs in paths.items():
-        rs.sort(key=lambda r: int(r[2]))
-        for child, parent in zip(rs, rs[1:] + [None]):
+    for key, genome_rows in paths.items():
+        genome_rows.sort(key=lambda row: int(row[2]))
+        for child, parent in zip(genome_rows, genome_rows[1:] + [None]):
             entry = nodes.setdefault(child[3], [child[4], child[5], None])
             if parent is not None:
                 entry[2] = parent[3]
-        if rs[0][8] == "true" and rs[0][5] == "GENOME":
+        if genome_rows[0][8] == "true" and genome_rows[0][5] == "GENOME":
             # the organism is the first taxon above the genome node; in the FT tree refined nodes may come first
-            taxon = next((r for r in rs[1:] if r[5] != "REFINED"), None)
-            genomes[rs[0][3]] = (rs[0][1], taxon[4] if taxon else rs[0][1])
+            taxon = next((row for row in genome_rows[1:] if row[5] != "REFINED"), None)
+            genomes[genome_rows[0][3]] = (genome_rows[0][1], taxon[4] if taxon else genome_rows[0][1])
     return nodes, genomes
 
 
@@ -91,30 +91,30 @@ for project in PROJECTS:
         for fit, (sub, goal, _) in FITS.items():
             path = f"{run_dir}/{sub}/{project}_{goal}_{run}.csv"
             if os.path.exists(path):
-                fits[fit] = [[r[0], int(r[3]), int(r[4]), compact(float(r[5])), compact(float(r[6])),
-                              compact(float(r[7])), compact(float(r[8]))] for r in rows(path)[1:] if r]
+                fits[fit] = [[row[0], int(row[3]), int(row[4]), compact(float(row[5])), compact(float(row[6])),
+                              compact(float(row[7])), compact(float(row[8]))] for row in read_table(path)[1:] if row]
         if not fits:
             continue
         truth, missing = {}, {}
         cmp_path = f"{run_dir}/genome_comparison.csv"
         if os.path.exists(cmp_path):
             with open(cmp_path, encoding="utf-8") as f:
-                for r in csv.DictReader(f, delimiter=";"):
-                    t_read, t_org = num(r["truth read"]), num(r["truth org"])
+                for row in csv.DictReader(f, delimiter=";"):
+                    t_read, t_org = num(row["truth read"]), num(row["truth org"])
                     if not t_read:
                         continue
-                    key = key_of_taxid.get(r["genome"])
+                    key = key_of_taxid.get(row["genome"])
                     target = truth if key else missing
-                    target[key or r["genome"]] = [compact(t_read), compact(t_org) if t_org is not None else None]
+                    target[key or row["genome"]] = [compact(t_read), compact(t_org) if t_org is not None else None]
         summary = {}
         sum_path = f"{run_dir}/genome_summary.csv"
         if os.path.exists(sum_path):
             with open(sum_path, encoding="utf-8") as f:
-                by_method = {r["method"]: r for r in csv.DictReader(f, delimiter=";")}
+                by_method = {row["method"]: row for row in csv.DictReader(f, delimiter=";")}
             for fit, (_, _, method) in FITS.items():
-                r = by_method.get(method)
-                if r:
-                    summary[fit] = [compact(num(r[c])) if num(r[c]) is not None else None
+                row = by_method.get(method)
+                if row:
+                    summary[fit] = [compact(num(row[c])) if num(row[c]) is not None else None
                                     for c in ("l1 read", "l1 org", "not at genome read", "not at genome org",
                                               "fp read", "fp org")]
         runs.append({"id": run, **m.groupdict(), "truth": truth, "missing": missing, "summary": summary,

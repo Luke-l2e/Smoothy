@@ -21,8 +21,8 @@ for level in ("genome", "species"):
             continue
         meta = dict(line.strip().split("=", 1) for line in open(f"{run}/done") if "=" in line)
         with open(path, encoding="utf-8") as f:
-            rows = list(csv.DictReader(f, delimiter=";"))
-        for row in rows:
+            table = list(csv.DictReader(f, delimiter=";"))
+        for row in table:
             columns = columns or [c for c in row if c not in ("sample", "method")]
             key = (meta["sample"], meta["error"], row["method"])
             if key not in groups:
@@ -50,7 +50,7 @@ for level in ("genome", "species"):
 # Run times per step (runs/*/timings.csv, written by run_tests.sh): one row per run and step, and
 # mean and standard deviation per error level and step. smoothy's times are per batch and stay in
 # smoothy_timings.csv.
-rows, by_step = [], defaultdict(list)
+timings_table, by_step = [], defaultdict(list)
 for path in sorted(glob.glob(f"{OUT}/runs/*/timings.csv")):
     run = os.path.dirname(path)
     if not os.path.exists(f"{run}/done"):
@@ -58,14 +58,14 @@ for path in sorted(glob.glob(f"{OUT}/runs/*/timings.csv")):
     meta = dict(line.strip().split("=", 1) for line in open(f"{run}/done") if "=" in line)
     with open(path, encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter=";"):
-            rows.append([os.path.basename(run), meta["sample"], meta["error"], meta["seed"],
+            timings_table.append([os.path.basename(run), meta["sample"], meta["error"], meta["seed"],
                          meta.get("n_reads", ""), row["step"], row["seconds"]])
             by_step[(meta["error"], meta.get("n_reads", ""), row["step"])].append(float(row["seconds"]))
-if rows:
+if timings_table:
     with open(f"{OUT}/timings_runs.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["run", "sample", "error", "seed", "n_reads", "step", "seconds"])
-        w.writerows(rows)
+        w.writerows(timings_table)
     with open(f"{OUT}/timings_summary.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["error", "n_reads", "step", "runs", "seconds mean", "seconds sd"])
@@ -73,4 +73,4 @@ if rows:
             v = by_step[key]
             w.writerow(list(key) + [len(v), f"{statistics.mean(v):.1f}",
                                     f"{statistics.stdev(v):.1f}" if len(v) > 1 else ""])
-    print(f"written {OUT}/timings_runs.csv and timings_summary.csv: {len(rows)} rows")
+    print(f"written {OUT}/timings_runs.csv and timings_summary.csv: {len(timings_table)} rows")

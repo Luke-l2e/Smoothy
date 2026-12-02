@@ -57,29 +57,29 @@ def read_mix():
 
 
 def read_tree(path):
-    rows = list(csv.reader(open(path, encoding="utf-8"), delimiter=";"))[1:]
+    table = list(csv.reader(open(path, encoding="utf-8"), delimiter=";"))[1:]
     by_genome = defaultdict(list)
-    for r in rows:
-        if ":" in r[0]:          # k-mers of taxa outside the project, not genomes of the DB
+    for row in table:
+        if ":" in row[0]:          # k-mers of taxa outside the project, not genomes of the DB
             continue
-        by_genome[r[0]].append(r)
+        by_genome[row[0]].append(row)
     nodes, genomes = {}, {}
-    for key, rs in by_genome.items():
-        rs.sort(key=lambda r: int(r[2]))
-        total = sum(int(r[6]) for r in rs)
+    for key, genome_rows in by_genome.items():
+        genome_rows.sort(key=lambda row: int(row[2]))
+        total = sum(int(row[6]) for row in genome_rows)
         path = []
-        for r in rs:
-            nid = "g" + key if r[5] == "GENOME" else r[3]
+        for row in genome_rows:
+            nid = "g" + key if row[5] == "GENOME" else row[3]
             if nid not in nodes:
-                nodes[nid] = {"name": r[4], "rank": r[5], "parent": None}
-            path.append([nid, int(r[6]), float(r[7])])
+                nodes[nid] = {"name": row[4], "rank": row[5], "parent": None}
+            path.append([nid, int(row[6]), float(row[7])])
         for (child, *_), (par, *_) in zip(path, path[1:]):
             old = nodes[child]["parent"]
             if old not in (None, par):
                 print(f"warning: {path} {child} has parents {old} and {par}", file=sys.stderr)
             nodes[child]["parent"] = par
-        taxon = rs[1]
-        genomes[key] = {"taxid": rs[0][1], "name": taxon[4], "rank": taxon[5], "kmers": total, "path": path}
+        taxon = genome_rows[1]
+        genomes[key] = {"taxid": genome_rows[0][1], "name": taxon[4], "rank": taxon[5], "kmers": total, "path": path}
         nodes["g" + key]["name"] = taxon[4]
     return nodes, genomes
 
