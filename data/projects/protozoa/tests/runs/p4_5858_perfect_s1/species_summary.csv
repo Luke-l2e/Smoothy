@@ -5,7 +5,7 @@ p4_5858_perfect_s1;FT naive renorm.;0.0;;0.0;;0;
 p4_5858_perfect_s1;FT naive;1.2362579999999999;;0.6181289999999999;;0;
 p4_5858_perfect_s1;weighted;0.0;;0.0;;0;
 p4_5858_perfect_s1;unweighted;0.0;;0.0;;0;
-p4_5858_perfect_s1;FT weighted;7.799999999612548e-07;;3.9e-07;;0;
+p4_5858_perfect_s1;FT weighted;9.19999999979921e-07;;4.6e-07;;0;
 p4_5858_perfect_s1;FT unweighted;5.000000000349444e-07;;2.5e-07;;0;
 p4_5858_perfect_s1;Kraken2 renorm.;0.0;;0.0;;0;
 p4_5858_perfect_s1;Kraken2;1.011676;;0.505838;;0;
