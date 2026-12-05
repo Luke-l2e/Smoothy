@@ -20,12 +20,11 @@ Writes <OUT>/plots/scatter_<group>.png and .pdf. Each figure has three rows and 
     columns perfect reads, err10 reads
 
 The values come from the per-run tables genome_comparison.csv and species_comparison.csv. The topic models are
-the weighted ones or, with VARIANT `unweighted`, the ones without consistency weight (scatter_unweighted_<group>);
-naive and Bracken are the strict variants, as in the other figures.
+the ones without consistency weight (smoothy.consistencySeverity=0), the only ones the tests compute; naive and
+Bracken are the strict variants, as in the other figures.
 
-usage: python3 plot_scatter.py OUT_DIR SAMPLES_DIR [VARIANT]  (e.g. data/projects/protozoa/tests
-                                                               data/projects/protozoa/insilicoseq/samples)
-       VARIANT: weighted (default) or unweighted
+usage: python3 plot_scatter.py OUT_DIR SAMPLES_DIR    (e.g. data/projects/protozoa/tests
+                                                       data/projects/protozoa/insilicoseq/samples)
 """
 import csv
 import glob
@@ -41,15 +40,10 @@ from matplotlib.ticker import FuncFormatter  # noqa: E402
 from plot_tests_layout import ERRORS, GROUPS, METHODS  # noqa: E402
 
 OUT, SAMPLES = sys.argv[1], sys.argv[2]
-VARIANT = sys.argv[3] if len(sys.argv) > 3 else "weighted"
-if VARIANT not in ("weighted", "unweighted"):
-    sys.exit("VARIANT must be weighted or unweighted, got " + VARIANT)
-# Method of the figure (key of METHODS) -> its column prefix in the comparison tables.
-COLUMN = {"naive": "naive", "weighted": VARIANT, "FT weighted": "FT " + VARIANT, "Bracken": "Bracken"}
-PREFIX = "scatter" if VARIANT == "weighted" else "scatter_unweighted"
-ROWS = [("genome", "read", "Genomebene, Read-Anteil", ["naive", "weighted", "FT weighted"]),
-        ("genome", "org", "Genomebene, Organismen-Anteil", ["naive", "weighted", "FT weighted"]),
-        ("species", "read", "Artebene, Read-Anteil", ["weighted", "FT weighted", "Bracken"])]
+PREFIX = "scatter"
+ROWS = [("genome", "read", "Genomebene, Read-Anteil", ["naive", "unweighted", "FT unweighted"]),
+        ("genome", "org", "Genomebene, Organismen-Anteil", ["naive", "unweighted", "FT unweighted"]),
+        ("species", "read", "Artebene, Read-Anteil", ["unweighted", "FT unweighted", "Bracken"])]
 SIZES = [12, 8.5, 5]  # marker size of the 1st, 2nd, 3rd method of a panel: hollow and nested, so none hides another
 
 
@@ -72,7 +66,7 @@ def collect():
             table = read_table(path)
             key_col = "genome" if level == "genome" else "species"
             for m in methods:
-                est_col = f"{COLUMN[m]} {share}"
+                est_col = f"{m} {share}"
                 if not table or est_col not in table[0]:
                     continue
                 for row in table:
@@ -137,8 +131,7 @@ for group, (title, samples) in GROUPS.items():
     fig.legend(handles, order, loc="upper center", ncol=len(order),
                bbox_to_anchor=(0.5, 0.965), handletextpad=0.3, columnspacing=1.6)
     fig.suptitle(f"{title}: Schätzung gegen Wahrheit", y=0.99, fontsize=11)
-    weight = "mit" if VARIANT == "weighted" else "ohne"
-    fig.text(0.5, 0.005, f"Topic Models {weight} Konsistenzgewicht. Ein Punkt je wahrem Genom (Art) und Probe: "
+    fig.text(0.5, 0.005, f"Topic Models ohne Konsistenzgewicht. Ein Punkt je wahrem Genom (Art) und Probe: "
              "Mittelwert über die Seeds, Strich = ± eine Standardabweichung.\nDiagonale = exakt. "
              "Punkte auf der unteren Linie: Schätzung 0 (verfehlt). Falsch-Positive (wahr 0) sind nicht gezeigt.",
              ha="center", fontsize=8, color=plot_style.MUTED)

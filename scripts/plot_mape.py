@@ -15,14 +15,12 @@ Writes <OUT>/plots/mape_<group>.png and .pdf. Each figure has three rows and two
             species level, read share    core topic model / FT topic model / Bracken
     columns perfect reads, err10 reads
 
-The topic models are the weighted ones (consistency weight on, the default) or, with VARIANT `unweighted`,
-the ones without it (written to mape_unweighted_<group>.png/.pdf); naive and Bracken are the strict
-variants, as in the L1 figures. Point = mean over the seeds, whiskers = +- one standard deviation (p4 has one
+The topic models are the ones without consistency weight (smoothy.consistencySeverity=0), the only ones the
+tests compute; naive and Bracken are the strict variants, as in the L1 figures. Point = mean over the seeds, whiskers = +- one standard deviation (p4 has one
 seed, so none). The axis is linear from 0 to 100 %; it grows only if a value exceeds 100 %.
 
-usage: python3 plot_mape.py OUT_DIR SAMPLES_DIR [VARIANT]    (e.g. data/projects/protozoa/tests
-                                                              data/projects/protozoa/insilicoseq/samples)
-       VARIANT: weighted (default) or unweighted
+usage: python3 plot_mape.py OUT_DIR SAMPLES_DIR    (e.g. data/projects/protozoa/tests
+                                                    data/projects/protozoa/insilicoseq/samples)
 """
 import csv
 import glob
@@ -38,15 +36,10 @@ from matplotlib.ticker import PercentFormatter  # noqa: E402
 from plot_tests_layout import ERRORS, GROUPS, METHODS, p4_label  # noqa: E402
 
 OUT, SAMPLES = sys.argv[1], sys.argv[2]
-VARIANT = sys.argv[3] if len(sys.argv) > 3 else "weighted"
-if VARIANT not in ("weighted", "unweighted"):
-    sys.exit("VARIANT must be weighted or unweighted, got " + VARIANT)
-# Method of the figure (key of METHODS) -> its column prefix in the comparison tables.
-COLUMN = {"naive": "naive", "weighted": VARIANT, "FT weighted": "FT " + VARIANT, "Bracken": "Bracken"}
-PREFIX = "mape" if VARIANT == "weighted" else "mape_unweighted"
-ROWS = [("genome", "read", "Genomebene, Read-Anteil", ["naive", "weighted", "FT weighted"]),
-        ("genome", "org", "Genomebene, Organismen-Anteil", ["naive", "weighted", "FT weighted"]),
-        ("species", "read", "Artebene, Read-Anteil", ["weighted", "FT weighted", "Bracken"])]
+PREFIX = "mape"
+ROWS = [("genome", "read", "Genomebene, Read-Anteil", ["naive", "unweighted", "FT unweighted"]),
+        ("genome", "org", "Genomebene, Organismen-Anteil", ["naive", "unweighted", "FT unweighted"]),
+        ("species", "read", "Artebene, Read-Anteil", ["unweighted", "FT unweighted", "Bracken"])]
 
 
 def read_table(path):
@@ -74,7 +67,7 @@ def collect():
                 continue
             table = read_table(path)
             for m in methods:
-                est_col = f"{COLUMN[m]} {share}"
+                est_col = f"{m} {share}"
                 if table and est_col in table[0]:
                     values[(level, meta["sample"], meta["error"], m, share)].append(
                         mape(table, f"truth {share}", est_col))
@@ -136,8 +129,7 @@ for group, (title, samples) in GROUPS.items():
     fig.legend(handles, order, loc="upper center", ncol=len(order),
                bbox_to_anchor=(0.5, 0.955), handletextpad=0.3, columnspacing=1.6)
     fig.suptitle(f"{title}: MAPE der wahren Genome (0 % = perfekt)", y=0.99, fontsize=11)
-    weight = "mit" if VARIANT == "weighted" else "ohne"
-    fig.text(0.5, 0.005, f"Topic Models {weight} Konsistenzgewicht. Punkt = Mittelwert über die Seeds, "
+    fig.text(0.5, 0.005, f"Topic Models ohne Konsistenzgewicht. Punkt = Mittelwert über die Seeds, "
              "Strich = ± eine Standardabweichung. 100 % = jedes wahre Genom verfehlt.",
              ha="center", fontsize=8, color=plot_style.MUTED)
     fig.tight_layout(rect=(0, 0.02, 1, 0.93))

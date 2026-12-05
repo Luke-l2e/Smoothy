@@ -6,8 +6,8 @@ import os
 # (blue, orange, aqua); every method also has its own marker and a legend.
 METHODS = {
     "naive": ("naive", "#8a8984", "s"),
-    "weighted": ("Topic Model (core)", "#2a78d6", "o"),
-    "FT weighted": ("Topic Model (FT)", "#eb6834", "D"),
+    "unweighted": ("Topic Model (core)", "#2a78d6", "o"),
+    "FT unweighted": ("Topic Model (FT)", "#eb6834", "D"),
     "Bracken": ("Bracken", "#1baf7a", "^"),
 }
 ERRORS = [("perfect", "fehlerfreie Reads"), ("err10", "err10 (10 % Fehler pro Base)")]

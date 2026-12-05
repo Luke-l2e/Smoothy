@@ -356,8 +356,9 @@ Projekte ohne fertige Läufe werden übersprungen. Vorlage: `scripts/topic_resul
 
 `scripts/plot_tests.py` zeichnet aus `summary_genome.csv` und `summary_species.csv` je Gruppe p1–p4 den
 L1-Abstand zur Wahrheit (Genomebene Read- und Organismen-Anteil: naive, Topic Model core und FT;
-Artebene: core, FT, Bracken) nach `tests/plots/l1_<gruppe>.png/.pdf`. Es braucht matplotlib, z. B. im
-Docker-Image:
+Artebene: core, FT, Bracken) nach `tests/plots/l1_<gruppe>.png/.pdf`. Die Topic Models sind in allen
+drei Diagrammarten dieses Abschnitts die ohne Konsistenzgewicht (Spalten `unweighted`, `FT unweighted`),
+die einzigen, die die Tests noch rechnen (Abschnitt 9). Es braucht matplotlib, z. B. im Docker-Image:
 
 ```powershell
 docker run --rm -v X:\Bachelor\smoothy\data:/data -v X:\Bachelor\smoothy\scripts:/s --entrypoint conda smoothy-tests run --no-capture-output -n tools python /s/plot_tests.py /data/projects/protozoa/tests /data/projects/protozoa/insilicoseq/samples
@@ -437,9 +438,11 @@ docker wait smoothy-protozoa; docker run -d --name smoothy-loo-435258 -v X:\Bach
 
 Für jede Datei `insilicoseq/samples/<name>.tsv`, jede Fehlerstufe und jeden Seed läuft
 `scripts/run_tests.sh` die Schritte 4–7 ab: `iss_sample.py`, ISS, smoothy (Match und Topic-Model,
-core und FT, mit und ohne Konsistenzgewicht), Kraken2/Bracken, `compare_abundances.py` auf Genom-
-und Speziesebene. Fertige Läufe werden übersprungen: Eine neue `.tsv` kostet nur ihre eigenen
-Läufe. Ändert sich eine `.tsv`, werden ihre alten Ergebnisse gelöscht und neu gerechnet. Fehlt die
+core und FT, nur ohne Konsistenzgewicht, also `smoothy.consistencySeverity=0`), Kraken2/Bracken,
+`compare_abundances.py` auf Genom- und Speziesebene. Die Variante mit Konsistenzgewicht wird nicht
+mehr getestet. Läufe, die vor dieser Änderung fertig wurden, haben ihre Ergebnisse noch unter
+`weighted/`; das Skript rechnet und vergleicht sie aber nicht mehr. Fertige Läufe werden
+übersprungen: Eine neue `.tsv` kostet nur ihre eigenen Läufe. Ändert sich eine `.tsv`, werden ihre alten Ergebnisse gelöscht und neu gerechnet. Fehlt die
 Kraken-DB unter `krakendb/`, baut das Skript sie aus `fasta/` (Schritte 2–3).
 
 Anhalten und Fortsetzen geht jederzeit (`docker stop <name>`, dann `docker start <name>` oder ein neues
@@ -476,9 +479,9 @@ Ergebnisse unter `data/projects/protozoa/tests/`:
 | Pfad                                   | Inhalt                                                                  |
 |----------------------------------------|-------------------------------------------------------------------------|
 | `samples/<name>/`                      | Ausgabe von `iss_sample.py` und eine Kopie der `.tsv`                   |
-| `runs/<name>_<fehler>_s<seed>/`        | Reads, smoothy-CSVs (`weighted/`, `unweighted/`), Kraken/Bracken, `genome_*` und `species_*` von `compare_abundances.py`, `done` mit den Parametern |
+| `runs/<name>_<fehler>_s<seed>/`        | Reads, smoothy-CSVs (`unweighted/`; bei älteren Läufen auch `weighted/`), Kraken/Bracken, `genome_*` und `species_*` von `compare_abundances.py`, `done` mit den Parametern |
 | `summary_genome.csv`, `summary_species.csv` | pro Probe, Fehlerstufe und Methode: Zahl der Seeds, Mittelwert und Standardabweichung jeder Fehlerspalte |
-| `logs/<batch>.weighted.log`, `.unweighted.log` | Log jedes smoothy-Aufrufs (und die fqmap, mit der er lief) |
+| `logs/<batch>.unweighted.log` (ältere Batches auch `.weighted.log`) | Log jedes smoothy-Aufrufs (und die fqmap, mit der er lief) |
 | `runs/<lauf>/timings.csv`            | Sekunden je Schritt: `iss`, `kraken2`, `bracken`, `compare genome`, `compare species` |
 | `timings_runs.csv`, `timings_summary.csv` | alle Laufzeiten bzw. Mittelwert und Standardabweichung je Fehlerstufe, Read-Zahl und Schritt |
 | `smoothy_timings.csv`                  | pro Batch und Aufruf: Zahl der Läufe, Gesamtdauer und die Zeiten der Genestrip-Goals (`Making … took`) |

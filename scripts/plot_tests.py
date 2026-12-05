@@ -10,8 +10,8 @@ over the seeds) and writes <OUT>/plots/l1_<group>.png and .pdf. Each figure has 
     columns perfect reads, err10 reads
 
 Kraken2 and Bracken stop at the species, so they only appear on species level. The topic models are the
-weighted ones (consistency weight on, the default), naive and Bracken the strict variants: mass a method
-cannot give to a genome (species) counts as error, as it does for the topic models. Whiskers are +- one
+ones without consistency weight (smoothy.consistencySeverity=0), the only ones the tests compute; naive
+and Bracken the strict variants: mass a method cannot give to a genome (species) counts as error, as it does for the topic models. Whiskers are +- one
 standard deviation over the seeds (p4 has one seed, so none). The axis is logarithmic, since the values span
 four orders of magnitude; values below FLOOR are drawn on the floor line.
 
@@ -30,9 +30,9 @@ from plot_tests_layout import ERRORS, GROUPS, METHODS, p4_label  # noqa: E402
 OUT, SAMPLES = sys.argv[1], sys.argv[2]
 FLOOR = 1e-4
 
-ROWS = [("genome", "l1 read", "Genomebene, Read-Anteil", ["naive", "weighted", "FT weighted"]),
-        ("genome", "l1 org", "Genomebene, Organismen-Anteil", ["naive", "weighted", "FT weighted"]),
-        ("species", "l1 read", "Artebene, Read-Anteil", ["weighted", "FT weighted", "Bracken"])]
+ROWS = [("genome", "l1 read", "Genomebene, Read-Anteil", ["naive", "unweighted", "FT unweighted"]),
+        ("genome", "l1 org", "Genomebene, Organismen-Anteil", ["naive", "unweighted", "FT unweighted"]),
+        ("species", "l1 read", "Artebene, Read-Anteil", ["unweighted", "FT unweighted", "Bracken"])]
 
 
 def read(level):
@@ -95,10 +95,11 @@ for group, (title, samples) in GROUPS.items():
     fig.legend(handles, order, loc="upper center", ncol=len(order),
                bbox_to_anchor=(0.5, 0.955), handletextpad=0.3, columnspacing=1.6)
     fig.suptitle(f"{title}: L1-Abstand zur Wahrheit (0 = perfekt, 2 = völlig daneben)", y=0.99, fontsize=11)
-    fig.text(0.5, 0.005, f"Punkt = Mittelwert über die Seeds, Strich = ± eine Standardabweichung. "
+    fig.text(0.5, 0.005, f"Topic Models ohne Konsistenzgewicht. Punkt = Mittelwert über die Seeds, "
+             f"Strich = ± eine Standardabweichung.\n"
              f"Logarithmische Achse; Werte unter {FLOOR:g} liegen auf der gepunkteten Linie.",
              ha="center", fontsize=8, color=plot_style.MUTED)
-    fig.tight_layout(rect=(0, 0.02, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.03, 1, 0.93))
     for ext in ("png", "pdf"):
         fig.savefig(f"{OUT}/plots/l1_{group}.{ext}", dpi=150)
     plt.close(fig)

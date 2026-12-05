@@ -4,7 +4,7 @@
 #
 #   1. iss_sample.py collects the genomes (once per sample file)
 #   2. InSilicoSeq simulates the reads
-#   3. smoothy: match, topic model with and without consistency weight, core and FT
+#   3. smoothy: match and topic model without consistency weight, core and FT
 #   4. Kraken2 and Bracken
 #   5. compare_abundances.py on genome and species level
 #
@@ -146,9 +146,12 @@ log "${#pending[@]} runs to do"
 #
 # Timings: every run gets timings.csv (seconds per step). smoothy works per batch, so its log of each
 # call is kept under logs/ and its goal times ("Making ... took N s") go to smoothy_timings.csv.
+#
+# Only the topic model without consistency weight (smoothy.consistencySeverity=0) is tested. Runs
+# finished before that change also hold the results with the weight in weighted/; they are kept but
+# no longer computed or compared.
 GOALS=(match ftmatch topicmodelcsv fttopicmodelcsv)
-WFILES=(match ftmatch topicmodelcsv fttopicmodelcsv)   # results of the call with consistency weight
-UFILES=(topicmodelcsv fttopicmodelcsv)                 # results of the call without
+UFILES=(match ftmatch topicmodelcsv fttopicmodelcsv)   # results of the call without consistency weight
 mkdir -p "$OUT/logs"
 [ -f "$OUT/smoothy_timings.csv" ] || echo "batch;call;runs;wall seconds;goal;goal seconds" > "$OUT/smoothy_timings.csv"
 has() { # has DIR RUN FILE...: all of smoothy's FILEs of RUN are in DIR
@@ -213,26 +216,20 @@ for ((i = 0; i < ${#pending[@]}; i += BATCH)); do
     fi
   done
 
-  need_w=(); need_u=()
+  need_u=()
   for job in "${batch[@]}"; do
     r=${job%%|*}
-    has "$OUT/runs/$r/weighted" "$r" "${WFILES[@]}" || need_w+=("$r")
     has "$OUT/runs/$r/unweighted" "$r" "${UFILES[@]}" || need_u+=("$r")
   done
-  if [ ${#need_w[@]} -gt 0 ]; then
-    run_smoothy weighted "${need_w[@]}" -- match topicmodelcsv ftmatch fttopicmodelcsv
-    for r in "${need_w[@]}"; do move "$r" "$OUT/runs/$r/weighted"; done
-  fi
   if [ ${#need_u[@]} -gt 0 ]; then
-    run_smoothy unweighted "${need_u[@]}" -- topicmodelcsv fttopicmodelcsv -C smoothy.consistencySeverity=0
+    run_smoothy unweighted "${need_u[@]}" -- match topicmodelcsv ftmatch fttopicmodelcsv -C smoothy.consistencySeverity=0
     for r in "${need_u[@]}"; do move "$r" "$OUT/runs/$r/unweighted"; done
   fi
 
   for job in "${batch[@]}"; do
     IFS='|' read -r r s e seed <<< "$job"
-    d=$OUT/runs/$r; W=$d/weighted; U=$d/unweighted
-    rm -f "$U/${PROJECT}_match_$r.csv" "$U/${PROJECT}_ftmatch_$r.csv"   # same as in weighted/
-    has "$W" "$r" "${WFILES[@]}" && has "$U" "$r" "${UFILES[@]}" \
+    d=$OUT/runs/$r; U=$d/unweighted
+    has "$U" "$r" "${UFILES[@]}" \
       || { echo "smoothy left no results for $r, see $OUT/logs/$batch_id.*.log" >&2; exit 1; }
     sed -i '/^kraken2;\|^bracken;\|^compare /d' "$d/timings.csv" 2>/dev/null || true
     log "$r: Kraken2 and Bracken"
@@ -242,9 +239,8 @@ for ((i = 0; i < ${#pending[@]}; i += BATCH)); do
       -w "$d/bracken_species.kreport" -r "$READ_LENGTH" -l S >> "$d/kraken.log" 2>&1
     log "$r: comparing with the truth"
     common=(--fastq "$d/reads_R1.fastq.gz" --sample "$r"
-            --match "$W/${PROJECT}_match_$r.csv" --ftmatch "$W/${PROJECT}_ftmatch_$r.csv"
-            --topics "weighted=$W/${PROJECT}_topicmodelcsv_$r.csv" "unweighted=$U/${PROJECT}_topicmodelcsv_$r.csv"
-                     "FT weighted=$W/${PROJECT}_fttopicmodelcsv_$r.csv" "FT unweighted=$U/${PROJECT}_fttopicmodelcsv_$r.csv")
+            --match "$U/${PROJECT}_match_$r.csv" --ftmatch "$U/${PROJECT}_ftmatch_$r.csv"
+            --topics "unweighted=$U/${PROJECT}_topicmodelcsv_$r.csv" "FT unweighted=$U/${PROJECT}_fttopicmodelcsv_$r.csv")
     timed "$d" "compare genome" tools python "$S/compare_abundances.py" "${common[@]}" --genomes "$OUT/samples/$s/${s}_genomes.fna" \
       --out "$d/genome_comparison.csv" --summary-out "$d/genome_summary.csv" --plot "$d/genome_scatter.png"
     timed "$d" "compare species" tools python "$S/compare_abundances.py" "${common[@]}" --level species --taxonomy "$TAXONOMY" \
