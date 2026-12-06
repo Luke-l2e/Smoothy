@@ -1,2 +1,2 @@
-genome;truth read;truth org;naive renorm. read;naive renorm. org;naive read;naive org;FT naive renorm. read;FT naive renorm. org;FT naive read;FT naive org;weighted read;weighted org;unweighted read;unweighted org;FT weighted read;FT weighted org;FT unweighted read;FT unweighted org
-435258;1.0;1.0;1.0;1.0;0.7118144236288473;0.7118144236288473;1.0;1.0;0.7118144236288473;0.7118144236288473;0.98157956;0.9780723205461458;0.98192854;0.978486292257023;0.9895717;0.9875668770978522;0.98992318;0.9879851082536474
+genome;truth read;truth org;naive renorm. read;naive renorm. org;naive read;naive org;FT naive renorm. read;FT naive renorm. org;FT naive read;FT naive org;unweighted read;unweighted org;FT unweighted read;FT unweighted org
+435258;1.0;1.0;1.0;1.0;0.7118144236288473;0.7118144236288473;1.0;1.0;0.7118144236288473;0.7118144236288473;0.98192854;0.978486292257023;0.98992318;0.9879851082536474

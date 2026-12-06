@@ -1,2 +1,2 @@
-species;name;truth read;naive renorm. read;naive read;FT naive renorm. read;FT naive read;weighted read;unweighted read;FT weighted read;FT unweighted read;Kraken2 renorm. read;Kraken2 read;Bracken renorm. read;Bracken read
-5691;Trypanosoma brucei;1.0;0.9790577740609102;0.27646947195299376;0.9788121031004856;0.27624737311901265;0.98779886;0.98781145;0.98886432;0.98885542;0.9849379881855596;0.42332683560753737;0.9827;0.9823458394500196
+species;name;truth read;naive renorm. read;naive read;FT naive renorm. read;FT naive read;unweighted read;FT unweighted read;Kraken2 renorm. read;Kraken2 read;Bracken renorm. read;Bracken read
+5691;Trypanosoma brucei;1.0;0.9790577740609102;0.27646947195299376;0.9788121031004856;0.27624737311901265;0.98781145;0.98885542;0.9849379881855596;0.42332683560753737;0.9827;0.9823458394500196

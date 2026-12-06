@@ -147,9 +147,7 @@ log "${#pending[@]} runs to do"
 # Timings: every run gets timings.csv (seconds per step). smoothy works per batch, so its log of each
 # call is kept under logs/ and its goal times ("Making ... took N s") go to smoothy_timings.csv.
 #
-# Only the topic model without consistency weight (smoothy.consistencySeverity=0) is tested. Runs
-# finished before that change also hold the results with the weight in weighted/; they are kept but
-# no longer computed or compared.
+# Only the topic model without consistency weight (smoothy.consistencySeverity=0) is tested.
 GOALS=(match ftmatch topicmodelcsv fttopicmodelcsv)
 UFILES=(match ftmatch topicmodelcsv fttopicmodelcsv)   # results of the call without consistency weight
 mkdir -p "$OUT/logs"

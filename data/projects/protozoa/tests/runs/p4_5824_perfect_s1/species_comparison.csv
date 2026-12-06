@@ -1,2 +1,2 @@
-species;name;truth read;naive renorm. read;naive read;FT naive renorm. read;FT naive read;weighted read;unweighted read;FT weighted read;FT unweighted read;Kraken2 renorm. read;Kraken2 read;Bracken renorm. read;Bracken read
-5824;Plasmodium brasilianum;1.0;1.0;0.338561;1.0;0.338561;1.0;1.0;0.99921864;0.99924289;1.0;0.459402;1.0;1.0
+species;name;truth read;naive renorm. read;naive read;FT naive renorm. read;FT naive read;unweighted read;FT unweighted read;Kraken2 renorm. read;Kraken2 read;Bracken renorm. read;Bracken read
+5824;Plasmodium brasilianum;1.0;1.0;0.338561;1.0;0.338561;1.0;0.99998795;1.0;0.459402;1.0;1.0

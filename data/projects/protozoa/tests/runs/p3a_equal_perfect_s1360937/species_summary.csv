@@ -1,13 +1,11 @@
-sample;method;l1 read;l1 org;not at genome read;not at genome org;fp read;fp org
-p3a_equal_perfect_s1360937;naive renorm.;0.24060856541793144;;0.0;;0;
-p3a_equal_perfect_s1360937;naive;0.9549960000000001;;0.477498;;0;
-p3a_equal_perfect_s1360937;FT naive renorm.;0.24060856541793144;;0.0;;0;
-p3a_equal_perfect_s1360937;FT naive;0.9549960000000001;;0.477498;;0;
-p3a_equal_perfect_s1360937;weighted;0.024013030000000074;;0.01200651;;0;
-p3a_equal_perfect_s1360937;unweighted;0.016991230000000093;;0.00849561;;0;
-p3a_equal_perfect_s1360937;FT weighted;0.019493730000000018;;0.00974686;;0;
-p3a_equal_perfect_s1360937;FT unweighted;0.012131180000000071;;0.0060656;;0;
-p3a_equal_perfect_s1360937;Kraken2 renorm.;0.21440654772990647;;0.0;;0;
-p3a_equal_perfect_s1360937;Kraken2;0.643492;;0.321746;;0;
-p3a_equal_perfect_s1360937;Bracken renorm.;8.000000000008e-06;;0.0;;0;
-p3a_equal_perfect_s1360937;Bracken;0.0;;0.0;;0;
+sample;method;l1 read;l1 org;not at genome read;not at genome org;fp read;fp org;mape kmer;mape org
+p3a_equal_perfect_s1360937;naive renorm.;0.24060856541793144;;0.0;;0;;24.060873753611983;
+p3a_equal_perfect_s1360937;naive;0.9549960000000001;;0.477498;;0;;47.749984996585034;
+p3a_equal_perfect_s1360937;FT naive renorm.;0.24060856541793144;;0.0;;0;;24.060873753611983;
+p3a_equal_perfect_s1360937;FT naive;0.9549960000000001;;0.477498;;0;;47.749984996585034;
+p3a_equal_perfect_s1360937;unweighted;0.017001120000000047;;0.00850056;;0;;0.8500487020266392;
+p3a_equal_perfect_s1360937;FT unweighted;0.012099620000000044;;0.00604981;;0;;0.604976992576585;
+p3a_equal_perfect_s1360937;Kraken2 renorm.;0.21440654772990647;;0.0;;0;;21.44067700558384;
+p3a_equal_perfect_s1360937;Kraken2;0.643492;;0.321746;;0;;32.1748175997354;
+p3a_equal_perfect_s1360937;Bracken renorm.;8.000000000008e-06;;0.0;;0;;0.0007999996000928002;
+p3a_equal_perfect_s1360937;Bracken;0.0;;0.0;;0;;0.0;

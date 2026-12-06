@@ -1,12 +1,12 @@
 Loading database information... done.
-500000 sequences (301.00 Mbp) processed in 5.825s (5150.6 Kseq/m, 3100.67 Mbp/m).
+500000 sequences (301.00 Mbp) processed in 6.424s (4670.3 Kseq/m, 2811.52 Mbp/m).
   499051 sequences classified (99.81%)
   949 sequences unclassified (0.19%)
  >> Checking for Valid Options...
  >> Running Bracken 
       >> python src/est_abundance.py -i /data/projects/protozoa/tests/runs/p4_5858_err10_s1/kraken.kreport -o /data/projects/protozoa/tests/runs/p4_5858_err10_s1/bracken_S.bracken -k /cache/krakendb/protozoa/database301mers.kmer_distrib -l S -t 10
 >> Checking report file: /data/projects/protozoa/tests/runs/p4_5858_err10_s1/kraken.kreport
-PROGRAM START TIME: 12-01-2026 12:16:00
+PROGRAM START TIME: 12-05-2026 20:04:27
 BRACKEN SUMMARY (Kraken report: /data/projects/protozoa/tests/runs/p4_5858_err10_s1/kraken.kreport)
     >>> Threshold: 10 
     >>> Number of species in sample: 60 
@@ -19,5 +19,5 @@ BRACKEN SUMMARY (Kraken report: /data/projects/protozoa/tests/runs/p4_5858_err10
 	  >> Reads not distributed (eg. no species above threshold): 6
 	  >> Unclassified reads: 949
 BRACKEN OUTPUT PRODUCED: /data/projects/protozoa/tests/runs/p4_5858_err10_s1/bracken_S.bracken
-PROGRAM END TIME: 12-01-2026 12:16:00
+PROGRAM END TIME: 12-05-2026 20:04:27
   Bracken complete.
