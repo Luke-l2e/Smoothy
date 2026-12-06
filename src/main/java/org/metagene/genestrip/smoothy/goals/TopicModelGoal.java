@@ -59,23 +59,23 @@ public class TopicModelGoal<P extends SmoothyProject> extends ObjectGoal<Map<Str
     @Override
     protected void doMakeThis() {
         Map<String, long[]> pathCounts = pathCountsGoal.get();
-        SmallTaxTree tree = dbGoal.get().getTaxTree();
+        SmallTaxTree dbTaxTree = dbGoal.get().getTaxTree();
         ConsistencyWeight consistencyWeight = new ConsistencyWeight(
                 doubleConfigValue(SmoothyConfigKey.CONSISTENCY_SEVERITY),
                 doubleConfigValue(SmoothyConfigKey.CONSISTENCY_REACH_THRESHOLD),
                 doubleConfigValue(SmoothyConfigKey.CONSISTENCY_MEMBER_FLOOR));
         Rank gateRank = (Rank) configValue(SmoothyConfigKey.CONSISTENCY_RANK);
-        TopicModel model = new TopicModel(genomePaths(tree, pathCounts), pathCounts,
+        TopicModel model = new TopicModel(genomePaths(dbTaxTree, pathCounts), pathCounts,
                 longConfigValue(SmoothyConfigKey.TOPIC_THRESHOLD), doubleConfigValue(SmoothyConfigKey.BACKGROUND_SHARE),
                 intConfigValue(SmoothyConfigKey.MAX_ITERATIONS), doubleConfigValue(SmoothyConfigKey.CONVERGENCE_TOLERANCE),
                 consistencyWeight);
 
         Map<String, TopicModelResult> results = new LinkedHashMap<>(); // In the order of the samples.
-        for (Map.Entry<String, MatchingResult> e : matchResGoal.get().entrySet()) {
-            TopicModelResult result = model.fit(nodeCounts(e.getValue()),
-                    consistencyWeight.isActive() ? nodeConsistency(e.getValue(), tree, gateRank) : Collections.emptyMap());
-            report(e.getKey(), result);
-            results.put(e.getKey(), result);
+        for (Map.Entry<String, MatchingResult> sample : matchResGoal.get().entrySet()) {
+            TopicModelResult result = model.fit(nodeCounts(sample.getValue()), consistencyWeight.isActive()
+                    ? nodeConsistency(sample.getValue(), dbTaxTree, gateRank) : Collections.emptyMap());
+            report(sample.getKey(), result);
+            results.put(sample.getKey(), result);
         }
         set(results);
     }
@@ -84,45 +84,62 @@ public class TopicModelGoal<P extends SmoothyProject> extends ObjectGoal<Map<Str
      * Reads each genome's path to the root off the database's tree, as tax ids from the node the genome
      * sits at up: its own node if the database stored it, else the taxon or ancestor it was filed at.
      *
-     * @param tree       the tree of the database the counts were measured on
+     * @param dbTaxTree  the tax tree of the database the counts were measured on
      * @param pathCounts the per-genome path counts, keyed as {@link KMerGenomePathCountsGoal} keys them
-     * @return per genome, the tax ids along its path
+     * @return per genome, under its key in {@code pathCounts}, the tax ids from the node its path starts
+     * at (index 0) up to the root (last index)
      * @throws IllegalStateException if a genome is not in the tree or its path does not match its counts,
      *                               i.e. counts and tree belong to different databases
      */
-    protected static Map<String, String[]> genomePaths(SmallTaxTree tree, Map<String, long[]> pathCounts) {
+    protected static Map<String, String[]> genomePaths(SmallTaxTree dbTaxTree, Map<String, long[]> pathCounts) {
         Map<String, String[]> paths = new HashMap<>();
-        for (Map.Entry<String, long[]> e : pathCounts.entrySet()) {
+        for (Map.Entry<String, long[]> genomeCounts : pathCounts.entrySet()) { // genome h -> κ_h along path(h)
+            String genome = genomeCounts.getKey();
             // A stored genome's own node, or the node an unstored one sits at.
-            SmallTaxIdNode genome = tree.getNodeByTaxId(KMerGenomePathCountsGoal.nodeOf(e.getKey()));
-            if (genome == null) {
-                throw new IllegalStateException("Genome " + e.getKey() + " of the path counts is not in the database's tree.");
+            SmallTaxIdNode pathStart = dbTaxTree.getNodeByTaxId(KMerGenomePathCountsGoal.nodeOf(genome));
+            if (pathStart == null) {
+                throw new IllegalStateException("Genome " + genome + " of the path counts is not in the database's tree.");
             }
-            List<String> path = new ArrayList<>();
-            for (SmallTaxIdNode n = genome; n != null; n = n.getParent()) {
-                path.add(n.getTaxId());
+            String[] path = pathToRoot(pathStart);
+            if (path.length != genomeCounts.getValue().length) {
+                throw new IllegalStateException("The path of genome " + genome + " in the database's tree does not"
+                        + " match its counts: " + path.length + " nodes for " + genomeCounts.getValue().length
+                        + " counts.");
             }
-            if (path.size() != e.getValue().length) {
-                throw new IllegalStateException("The path of genome " + e.getKey() + " in the database's tree does not"
-                        + " match its counts: " + path.size() + " nodes for " + e.getValue().length + " counts.");
-            }
-            paths.put(e.getKey(), path.toArray(new String[0]));
+            paths.put(genome, path);
         }
         return paths;
     }
 
     /**
-     * Returns the sample's k-mer count per node, c<sub>n</sub> of the paper.
+     * Returns the tax ids from the given node up to the root, the node itself first.
+     *
+     * @param start the node the path starts at
+     * @return the tax ids along the path, index 0 being {@code start} and the last the root
+     */
+    private static String[] pathToRoot(SmallTaxIdNode start) {
+        List<String> path = new ArrayList<>();
+        for (SmallTaxIdNode pathNode = start; pathNode != null; pathNode = pathNode.getParent()) {
+            path.add(pathNode.getTaxId());
+        }
+        return path.toArray(new String[0]);
+    }
+
+    /**
+     * Returns the sample's k-mer count per node, c<sub>n</sub> of the paper: the k-mer occurrences in the
+     * sample's reads that the database stores at that very node, not accumulated over its subtree, and
+     * whether or not their read was classified. A k-mer read five times counts five times, the same unit
+     * as the path counts κ<sub>h</sub>.
      *
      * @param matchingResult the sample's match result
      * @return the k-mers reported per node tax id
      */
     protected static Map<String, Long> nodeCounts(MatchingResult matchingResult) {
         Map<String, Long> counts = new HashMap<>();
-        for (Map.Entry<String, CountsPerTaxid> e : matchingResult.getTaxid2Stats().entrySet()) {
+        for (Map.Entry<String, CountsPerTaxid> nodeStats : matchingResult.getTaxid2Stats().entrySet()) {
             // The entry without a tax id holds the totals over all nodes, not a node of its own.
-            if (e.getKey() != null) {
-                counts.put(e.getKey(), e.getValue().getKMers());
+            if (nodeStats.getKey() != null) {
+                counts.put(nodeStats.getKey(), nodeStats.getValue().getKMers());
             }
         }
         return counts;
@@ -135,18 +152,18 @@ public class TopicModelGoal<P extends SmoothyProject> extends ObjectGoal<Map<Str
      * the rank gate.
      *
      * @param matchingResult the sample's match result
-     * @param tree           the tree of the database the sample was matched against
+     * @param dbTaxTree      the tax tree of the database the sample was matched against
      * @param gateRank       the rank ρ at and below which the weight is considered, or null for every node
      * @return the consistency data per node tax id
      */
-    protected static Map<String, NodeConsistency> nodeConsistency(MatchingResult matchingResult, SmallTaxTree tree,
-                                                                  Rank gateRank) {
+    protected static Map<String, NodeConsistency> nodeConsistency(MatchingResult matchingResult,
+                                                                  SmallTaxTree dbTaxTree, Rank gateRank) {
         Map<String, NodeConsistency> consistency = new HashMap<>();
-        for (Map.Entry<String, CountsPerTaxid> e : matchingResult.getTaxid2Stats().entrySet()) {
-            if (e.getKey() != null) {
-                CountsPerTaxid stats = e.getValue();
-                consistency.put(e.getKey(), new NodeConsistency(stats.getUniqueKMers(), stats.getDbKMers(),
-                        isGated(tree.getNodeByTaxId(e.getKey()), gateRank)));
+        for (Map.Entry<String, CountsPerTaxid> nodeStats : matchingResult.getTaxid2Stats().entrySet()) {
+            if (nodeStats.getKey() != null) {
+                CountsPerTaxid stats = nodeStats.getValue();
+                consistency.put(nodeStats.getKey(), new NodeConsistency(stats.getUniqueKMers(), stats.getDbKMers(),
+                        isGated(dbTaxTree.getNodeByTaxId(nodeStats.getKey()), gateRank)));
             }
         }
         return consistency;
@@ -167,8 +184,8 @@ public class TopicModelGoal<P extends SmoothyProject> extends ObjectGoal<Map<Str
         if (gateRank == null) {
             return true;
         }
-        for (SmallTaxIdNode n = node; n != null; n = n.getParent()) {
-            Rank rank = n.getRank();
+        for (SmallTaxIdNode pathNode = node; pathNode != null; pathNode = pathNode.getParent()) {
+            Rank rank = pathNode.getRank();
             if (rank == gateRank) {
                 return true;
             }
