@@ -377,8 +377,13 @@ docker run --rm -v X:\Bachelor\smoothy\data:/data -v X:\Bachelor\smoothy\scripts
 ```
 
 `scripts/plot_mape.py` zeichnet im selben Aufbau den MAPE (mittlerer absoluter prozentualer Fehler über die
-wahren Genome bzw. Arten) nach `tests/plots/mape_<gruppe>.png/.pdf`. Es rechnet ihn aus den
-`genome_comparison.csv` und `species_comparison.csv` der Läufe, braucht also keine neu verglichenen Läufe:
+wahren Genome bzw. Arten) nach `tests/plots/mape_<gruppe>.png/.pdf`, mit logarithmischer y-Achse
+(Werte unter 0,01 % auf der gepunkteten Linie). Dieselben Werte schreibt es als Tabellen nach
+`mape_<gruppe>.md` (je Zeile des Diagramms eine Tabelle: Proben × Fehlerstufe und Methode,
+Mittelwert ± Standardabweichung in %) und, ein Wert pro Zeile, nach `mape_<gruppe>.csv`. Die älteren
+Diagramme mit linearer Achse liegen als `mape_linear_<gruppe>.png/.pdf` daneben; neu erzeugt werden sie
+nicht mehr. Das Skript rechnet den MAPE aus den `genome_comparison.csv` und `species_comparison.csv` der
+Läufe, braucht also keine neu verglichenen Läufe:
 
 ```powershell
 docker run --rm -v X:\Bachelor\smoothy\data:/data -v X:\Bachelor\smoothy\scripts:/s --entrypoint conda smoothy-tests run --no-capture-output -n tools python /s/plot_mape.py /data/projects/protozoa/tests /data/projects/protozoa/insilicoseq/samples

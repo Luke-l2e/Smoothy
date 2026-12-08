@@ -1,0 +1,37 @@
+level;share;sample;error;method;seeds;mape mean;mape sd
+genome;read;p1_equal;perfect;naive;3;0.788806;0.0307
+genome;read;p1_equal;perfect;unweighted;3;0.898739;0.0287
+genome;read;p1_equal;perfect;FT unweighted;3;0.926821;0.0279
+genome;read;p1_equal;err10;naive;3;0.904648;0.0413
+genome;read;p1_equal;err10;unweighted;3;0.868625;0.0599
+genome;read;p1_equal;err10;FT unweighted;3;0.997027;0.026
+genome;read;p1_skew;perfect;naive;3;1.44514;0.0202
+genome;read;p1_skew;perfect;unweighted;3;1.50385;0.016
+genome;read;p1_skew;perfect;FT unweighted;3;1.55017;0.0146
+genome;read;p1_skew;err10;naive;3;1.0026;0.157
+genome;read;p1_skew;err10;unweighted;3;1.36452;0.191
+genome;read;p1_skew;err10;FT unweighted;3;1.62869;0.202
+genome;org;p1_equal;perfect;naive;3;0.808105;0.0328
+genome;org;p1_equal;perfect;unweighted;3;0.145931;0.0145
+genome;org;p1_equal;perfect;FT unweighted;3;0.174128;0.0187
+genome;org;p1_equal;err10;naive;3;1.04875;0.152
+genome;org;p1_equal;err10;unweighted;3;10.4487;0.712
+genome;org;p1_equal;err10;FT unweighted;3;7.85173;1.16
+genome;org;p1_skew;perfect;naive;3;1.41859;0.0198
+genome;org;p1_skew;perfect;unweighted;3;0.151181;0.0141
+genome;org;p1_skew;perfect;FT unweighted;3;0.168077;0.0147
+genome;org;p1_skew;err10;naive;3;0.932382;0.106
+genome;org;p1_skew;err10;unweighted;3;11.8528;0.794
+genome;org;p1_skew;err10;FT unweighted;3;12.2339;0.94
+species;read;p1_equal;perfect;unweighted;3;0.898739;0.0287
+species;read;p1_equal;perfect;FT unweighted;3;0.926821;0.0279
+species;read;p1_equal;perfect;Bracken;3;0.934475;0.0281
+species;read;p1_equal;err10;unweighted;3;0.868625;0.0599
+species;read;p1_equal;err10;FT unweighted;3;0.997027;0.026
+species;read;p1_equal;err10;Bracken;3;0.815222;0.0129
+species;read;p1_skew;perfect;unweighted;3;1.50385;0.016
+species;read;p1_skew;perfect;FT unweighted;3;1.55017;0.0146
+species;read;p1_skew;perfect;Bracken;3;1.60634;0.0172
+species;read;p1_skew;err10;unweighted;3;1.36452;0.191
+species;read;p1_skew;err10;FT unweighted;3;1.62869;0.202
+species;read;p1_skew;err10;Bracken;3;1.44823;0.026

@@ -1,0 +1,55 @@
+level;share;sample;error;method;seeds;mape mean;mape sd
+genome;read;p2_equal;perfect;naive;3;44.8442;0.0765
+genome;read;p2_equal;perfect;unweighted;3;0.755151;0.106
+genome;read;p2_equal;perfect;FT unweighted;3;0.786473;0.126
+genome;read;p2_equal;err10;naive;3;75.669;0.0364
+genome;read;p2_equal;err10;unweighted;3;2.11203;0.17
+genome;read;p2_equal;err10;FT unweighted;3;2.08177;0.173
+genome;read;p2_skew_a;perfect;naive;3;44.9566;0.0839
+genome;read;p2_skew_a;perfect;unweighted;3;0.65678;0.215
+genome;read;p2_skew_a;perfect;FT unweighted;3;0.71122;0.229
+genome;read;p2_skew_a;err10;naive;3;68.2169;0.164
+genome;read;p2_skew_a;err10;unweighted;3;22.0238;1.13
+genome;read;p2_skew_a;err10;FT unweighted;3;22.2009;1.14
+genome;read;p2_skew_b;perfect;naive;3;44.5134;0.124
+genome;read;p2_skew_b;perfect;unweighted;3;1.64872;0.213
+genome;read;p2_skew_b;perfect;FT unweighted;3;1.67123;0.218
+genome;read;p2_skew_b;err10;naive;3;70.1801;0.226
+genome;read;p2_skew_b;err10;unweighted;3;20.4723;1.57
+genome;read;p2_skew_b;err10;FT unweighted;3;20.5818;1.58
+genome;org;p2_equal;perfect;naive;3;45.8448;0.0748
+genome;org;p2_equal;perfect;unweighted;3;0.750927;0.22
+genome;org;p2_equal;perfect;FT unweighted;3;0.797458;0.223
+genome;org;p2_equal;err10;naive;3;77.3511;0.664
+genome;org;p2_equal;err10;unweighted;3;14.7578;0.704
+genome;org;p2_equal;err10;FT unweighted;3;83.976;2.78
+genome;org;p2_skew_a;perfect;naive;3;44.822;0.0802
+genome;org;p2_skew_a;perfect;unweighted;3;1.01869;0.172
+genome;org;p2_skew_a;perfect;FT unweighted;3;1.07095;0.185
+genome;org;p2_skew_a;err10;naive;3;68.6986;0.264
+genome;org;p2_skew_a;err10;unweighted;3;19.219;0.995
+genome;org;p2_skew_a;err10;FT unweighted;3;35.0644;26.4
+genome;org;p2_skew_b;perfect;naive;3;46.5954;0.12
+genome;org;p2_skew_b;perfect;unweighted;3;0.898472;0.288
+genome;org;p2_skew_b;perfect;FT unweighted;3;0.941917;0.273
+genome;org;p2_skew_b;err10;naive;3;73.5239;1.15
+genome;org;p2_skew_b;err10;unweighted;3;17.7795;1.26
+genome;org;p2_skew_b;err10;FT unweighted;3;74.7861;9.21
+species;read;p2_equal;perfect;unweighted;3;0.755935;0.0789
+species;read;p2_equal;perfect;FT unweighted;3;0.788429;0.0835
+species;read;p2_equal;perfect;Bracken;3;2.20212;0.0792
+species;read;p2_equal;err10;unweighted;3;2.19421;0.149
+species;read;p2_equal;err10;FT unweighted;3;2.13158;0.139
+species;read;p2_equal;err10;Bracken;3;4.53561;0.06
+species;read;p2_skew_a;perfect;unweighted;3;0.677904;0.219
+species;read;p2_skew_a;perfect;FT unweighted;3;0.736886;0.219
+species;read;p2_skew_a;perfect;Bracken;3;1.87409;0.133
+species;read;p2_skew_a;err10;unweighted;3;17.025;0.783
+species;read;p2_skew_a;err10;FT unweighted;3;17.1335;0.788
+species;read;p2_skew_a;err10;Bracken;3;31.2648;0.831
+species;read;p2_skew_b;perfect;unweighted;3;1.69725;0.111
+species;read;p2_skew_b;perfect;FT unweighted;3;1.73996;0.117
+species;read;p2_skew_b;perfect;Bracken;3;4.31481;0.138
+species;read;p2_skew_b;err10;unweighted;3;17.5093;1.25
+species;read;p2_skew_b;err10;FT unweighted;3;17.6175;1.26
+species;read;p2_skew_b;err10;Bracken;3;42.2382;0.916
