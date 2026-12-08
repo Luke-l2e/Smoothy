@@ -1,0 +1,37 @@
+name	taxonomy_id	taxonomy_lvl	kraken_assigned_reads	added_reads	new_est_reads	fraction_total_reads
+Cryptosporidium bovis	310047	S	82680	290	82970	0.20026
+Cryptosporidium ryanae	515981	S	21	0	21	0.00005
+Toxoplasma gondii	5811	S	82805	77	82882	0.20005
+Cyclospora cayetanensis	88456	S	23	0	23	0.00006
+Babesia sp. Xinjiang	462227	S	404	3	407	0.00098
+Babesia caballi	5871	S	202	103	305	0.00074
+Babesia ovata	189622	S	117	45	162	0.00039
+Babesia bigemina	5866	S	103	65	168	0.00041
+Babesia duncani	323732	S	44	1	45	0.00011
+Babesia orientalis	273649	S	23	0	23	0.00006
+Babesia microti	5868	S	18	0	18	0.00004
+Plasmodium adleri (nom. inval.)	880535	S	47	17	64	0.00015
+Plasmodium reichenowi	5854	S	43	31	74	0.00018
+Plasmodium falciparum	5833	S	41	14	55	0.00013
+Plasmodium gaboni	647221	S	36	25	61	0.00015
+Plasmodium gonderi	77519	S	36	1	37	0.00009
+Plasmodium knowlesi	5850	S	29	68	97	0.00023
+Plasmodium fragile	5857	S	12	8	20	0.00005
+Plasmodium yoelii	5861	S	25	14	39	0.00009
+Plasmodium berghei	5821	S	24	5	29	0.00007
+Plasmodium chabaudi	5825	S	17	6	23	0.00006
+Plasmodium vinckei	5860	S	12	4	16	0.00004
+Plasmodium gallinaceum	5849	S	44	10	54	0.00013
+Plasmodium relictum	85471	S	39	1	40	0.00010
+Plasmodium coatneyi	208452	S	33	2	35	0.00008
+Blastocystis sp. subtype 4	944170	S	82916	151	83067	0.20050
+Blastocystis hominis	12968	S	16	0	16	0.00004
+Naegleria fowleri	5763	S	82616	213	82829	0.19992
+Naegleria gruberi	5762	S	257	0	257	0.00062
+Naegleria lovaniensis	51637	S	78	0	78	0.00019
+Trypanosoma theileri	67003	S	16	6	22	0.00005
+Trypanosoma cruzi	5693	S	14	1	15	0.00004
+Giardia duodenalis	5741	S	80260	9	80269	0.19374
+Trichomonas vaginalis	5722	S	31	0	31	0.00007
+Entamoeba dispar	46681	S	19	7	26	0.00006
+Entamoeba invadens	33085	S	10	0	10	0.00002

@@ -343,14 +343,17 @@ python3 scripts/sample_tree_page.py data docs/proben-taxtree
 das Topic Model belegt: links alle Topics als Balken (nach Anteil oder Taxonomie sortiert, die Wahrheit
 als Strich), rechts ein Baum nur aus den Topics des Laufs, jedes unter seinem nächsten Vorfahren, der
 ebenfalls ein Topic ist, gefärbt von kalt (blau) bis heiß (rot). Umschaltbar: Projekt, Lauf,
-Standard-/FT-Baum, mit/ohne Konsistenzgewicht, k-mer-Anteil θ oder Organismen-Anteil a, Skala.
-Neu erzeugen, sobald weitere Läufe fertig sind:
+Standard-/FT-Baum (beide ohne Konsistenzgewicht), k-mer-Anteil θ oder Organismen-Anteil a, Skala.
 
-```bash
-python3 scripts/topic_result_page.py data docs/topic-ergebnisse protozoa protozoa_loo_435258 protozoa_loo_353152 protozoa_loo_484906
-```
-
-Projekte ohne fertige Läufe werden übersprungen. Vorlage: `scripts/topic_result_page.html`.
+Die Seite enthält keine Daten, sie liest die CSVs selbst. Im Browser öffnen, dann **Ordner wählen**
+(oder Ordner auf die Seite ziehen): ein Projektordner wie `data/projects/protozoa` oder gleich
+`data/projects` für alle Projekte mit Testläufen. Gelesen werden nur die Baum-CSVs aus `db/`,
+`taxids.txt` und von jedem Lauf mit `done` die Topic-CSVs aus `unweighted/`, `genome_comparison.csv`
+und `genome_summary.csv`. Projekte ohne fertige Läufe werden übersprungen. Sind weitere Läufe fertig,
+liest **Neu einlesen** die geladenen Projekte erneut. Den Namen eines Leave-one-out-Genoms kennt die
+Seite nur, wenn das volle Projekt mitgeladen ist. Firefox hat keinen eigenen Ordner-Dialog und zählt
+beim Wählen jede Datei des Ordners auf. Dort geht es schneller, den Ordner auf die Seite zu ziehen.
+`vor_other_fix.html` ist eine ältere Fassung mit eingebetteten Daten (Stand vor dem OTHER-Blatt-Fix).
 
 ### 8.2 L1-Diagramme je Probengruppe
 

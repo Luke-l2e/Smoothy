@@ -1,0 +1,45 @@
+name	taxonomy_id	taxonomy_lvl	kraken_assigned_reads	added_reads	new_est_reads	fraction_total_reads
+Cryptosporidium bovis	310047	S	83150	230	83380	0.19794
+Cryptosporidium muris	5808	S	27	0	27	0.00006
+Cryptosporidium parvum	5807	S	16	0	16	0.00004
+Cryptosporidium sp. chipmunk genotype I	1280935	S	16	0	16	0.00004
+Cryptosporidium ryanae	515981	S	10	0	10	0.00002
+Toxoplasma gondii	5811	S	83246	68	83314	0.19778
+Cyclospora cayetanensis	88456	S	46	0	46	0.00011
+Babesia sp. Xinjiang	462227	S	2413	6	2419	0.00574
+Babesia caballi	5871	S	1209	210	1419	0.00337
+Babesia ovata	189622	S	696	93	789	0.00187
+Babesia bigemina	5866	S	541	119	660	0.00157
+Babesia duncani	323732	S	202	1	203	0.00048
+Babesia microti	5868	S	74	0	74	0.00018
+Babesia orientalis	273649	S	63	0	63	0.00015
+Plasmodium adleri (nom. inval.)	880535	S	74	51	125	0.00030
+Plasmodium gaboni	647221	S	49	61	110	0.00026
+Plasmodium reichenowi	5854	S	47	58	105	0.00025
+Plasmodium falciparum	5833	S	38	23	61	0.00014
+Plasmodium gonderi	77519	S	66	3	69	0.00016
+Plasmodium knowlesi	5850	S	19	50	69	0.00016
+Plasmodium cynomolgi	5827	S	17	13	30	0.00007
+Plasmodium inui	52288	S	17	5	22	0.00005
+Plasmodium vivax	5855	S	11	14	25	0.00006
+Plasmodium relictum	85471	S	98	2	100	0.00024
+Plasmodium gallinaceum	5849	S	84	28	112	0.00027
+Plasmodium yoelii	5861	S	50	24	74	0.00018
+Plasmodium berghei	5821	S	36	4	40	0.00009
+Plasmodium chabaudi	5825	S	18	3	21	0.00005
+Plasmodium coatneyi	208452	S	31	3	34	0.00008
+Blastocystis sp. subtype 4	944170	S	83216	139	83355	0.19788
+Naegleria fowleri	5763	S	83318	213	83531	0.19830
+Naegleria gruberi	5762	S	21	0	21	0.00005
+Naegleria lovaniensis	51637	S	21	0	21	0.00005
+Trypanosoma theileri	67003	S	37	11	48	0.00011
+Trypanosoma conorhini	83891	S	18	1	19	0.00005
+Trypanosoma melophagium	715481	S	41	7	48	0.00011
+Trypanosoma rangeli	5698	S	10	1	11	0.00003
+Leishmania mexicana	5665	S	11	0	11	0.00003
+Leishmania braziliensis	5660	S	10	6	16	0.00004
+Giardia duodenalis	5741	S	80566	27	80593	0.19132
+Trichomonas vaginalis	5722	S	37	0	37	0.00009
+Entamoeba dispar	46681	S	39	0	39	0.00009
+Entamoeba invadens	33085	S	28	0	28	0.00007
+Entamoeba nuttalli	412467	S	15	0	15	0.00004

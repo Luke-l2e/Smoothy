@@ -1,0 +1,47 @@
+name	taxonomy_id	taxonomy_lvl	kraken_assigned_reads	added_reads	new_est_reads	fraction_total_reads
+Cryptosporidium bovis	310047	S	83144	235	83379	0.19795
+Cryptosporidium muris	5808	S	20	0	20	0.00005
+Cryptosporidium parvum	5807	S	18	0	18	0.00004
+Cryptosporidium sp. chipmunk genotype I	1280935	S	14	0	14	0.00003
+Cryptosporidium andersoni	117008	S	13	0	13	0.00003
+Toxoplasma gondii	5811	S	83237	68	83305	0.19777
+Cyclospora cayetanensis	88456	S	41	0	41	0.00010
+Babesia sp. Xinjiang	462227	S	2445	6	2451	0.00582
+Babesia caballi	5871	S	1168	201	1369	0.00325
+Babesia ovata	189622	S	709	93	802	0.00190
+Babesia bigemina	5866	S	561	121	682	0.00162
+Babesia duncani	323732	S	201	1	202	0.00048
+Babesia microti	5868	S	78	0	78	0.00019
+Babesia orientalis	273649	S	68	0	68	0.00016
+Plasmodium adleri (nom. inval.)	880535	S	59	53	112	0.00027
+Plasmodium falciparum	5833	S	55	39	94	0.00022
+Plasmodium reichenowi	5854	S	40	55	95	0.00023
+Plasmodium gaboni	647221	S	33	50	83	0.00020
+Plasmodium gonderi	77519	S	64	0	64	0.00015
+Plasmodium knowlesi	5850	S	47	34	81	0.00019
+Plasmodium inui	52288	S	15	0	15	0.00004
+Plasmodium cynomolgi	5827	S	12	0	12	0.00003
+Plasmodium malariae	5858	S	12	62	74	0.00018
+Plasmodium vivax	5855	S	10	5	15	0.00004
+Plasmodium relictum	85471	S	122	2	124	0.00029
+Plasmodium gallinaceum	5849	S	68	21	89	0.00021
+Plasmodium yoelii	5861	S	68	31	99	0.00024
+Plasmodium berghei	5821	S	36	5	41	0.00010
+Plasmodium chabaudi	5825	S	22	4	26	0.00006
+Plasmodium coatneyi	208452	S	34	2	36	0.00009
+Blastocystis sp. subtype 4	944170	S	83219	139	83358	0.19790
+Naegleria fowleri	5763	S	83313	217	83530	0.19831
+Naegleria gruberi	5762	S	29	0	29	0.00007
+Naegleria lovaniensis	51637	S	23	0	23	0.00005
+Trypanosoma theileri	67003	S	35	10	45	0.00011
+Trypanosoma conorhini	83891	S	27	1	28	0.00007
+Trypanosoma melophagium	715481	S	37	8	45	0.00011
+Trypanosoma rangeli	5698	S	17	1	18	0.00004
+Leishmania mexicana	5665	S	14	1	15	0.00004
+Leishmania braziliensis	5660	S	10	3	13	0.00003
+Giardia duodenalis	5741	S	80421	29	80450	0.19100
+Trichomonas vaginalis	5722	S	54	0	54	0.00013
+Entamoeba dispar	46681	S	38	0	38	0.00009
+Entamoeba invadens	33085	S	27	0	27	0.00006
+Entamoeba nuttalli	412467	S	11	0	11	0.00003
+Acanthamoeba castellanii	5755	S	12	0	12	0.00003

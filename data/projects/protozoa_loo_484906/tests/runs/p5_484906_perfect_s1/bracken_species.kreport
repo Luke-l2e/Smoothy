@@ -1,0 +1,137 @@
+100.00	45081	0	R	1	root
+100.00	45081	0	R1	131567	  cellular organisms
+100.00	45081	0	D	2759	    Eukaryota
+93.00	41925	0	D1	2698737	      Sar
+92.63	41758	0	D2	33630	        Alveolata
+92.63	41758	0	P	5794	          Apicomplexa
+89.66	40417	0	C	422676	            Aconoidasida
+75.21	33907	0	O	5863	              Piroplasmida
+75.21	33907	0	F	32594	                Babesiidae
+75.21	33907	0	G	5864	                  Babesia
+32.20	14517	0	G1	323723	                    unclassified Babesia
+32.20	14517	14517	S	462227	                      Babesia sp. Xinjiang
+18.16	8187	8187	S	5871	                    Babesia caballi
+10.99	4952	4952	S	189622	                    Babesia ovata
+8.96	4038	4038	S	5866	                    Babesia bigemina
+2.95	1330	1330	S	323732	                    Babesia duncani
+1.00	452	452	S	273649	                    Babesia orientalis
+0.95	429	429	S	5868	                    Babesia microti
+14.44	6510	0	O	5819	              Haemosporida
+14.44	6510	0	F	1639119	                Plasmodiidae
+14.44	6510	0	G	5820	                  Plasmodium
+5.20	2345	0	G1	418107	                    Laverania
+1.68	755	755	S	880535	                      Plasmodium adleri (nom. inval.)
+1.01	455	455	S	5833	                      Plasmodium falciparum
+1.44	648	648	S	5854	                      Plasmodium reichenowi
+1.08	486	486	S	647221	                      Plasmodium gaboni
+3.49	1574	0	G1	418103	                    Plasmodium
+0.75	337	337	S	77519	                      Plasmodium gonderi
+0.82	370	370	S	5850	                      Plasmodium knowlesi
+0.28	125	125	S	52288	                      Plasmodium inui
+0.22	100	100	S	5827	                      Plasmodium cynomolgi
+0.26	115	115	S	5855	                      Plasmodium vivax
+1.17	525	525	S	5858	                      Plasmodium malariae
+3.08	1389	0	G1	418104	                    Haemamoeba
+1.43	646	646	S	85471	                      Plasmodium relictum
+1.65	742	742	S	5849	                      Plasmodium gallinaceum
+2.21	998	0	G1	418101	                    Vinckeia
+1.21	547	547	S	5861	                      Plasmodium yoelii
+0.67	300	300	S	5821	                      Plasmodium berghei
+0.33	150	150	S	5825	                      Plasmodium chabaudi
+0.45	202	0	G1	3699347	                    Plasmodium incertae sedis
+0.45	202	202	S	208452	                      Plasmodium coatneyi
+2.97	1340	0	C	1280412	            Conoidasida
+2.97	1340	0	C1	5796	              Coccidia
+2.97	1340	0	O	75739	                Eucoccidiorida
+2.97	1340	0	O1	423054	                  Eimeriorina
+1.83	825	0	F	35082	                    Cryptosporidiidae
+1.83	825	0	G	5806	                      Cryptosporidium
+0.64	287	287	S	5807	                        Cryptosporidium parvum
+0.32	142	142	S	5808	                        Cryptosporidium muris
+0.25	112	0	G1	203864	                        unclassified Cryptosporidium
+0.25	112	0	G2	649395	                          Cryptosporidium genotype names
+0.25	112	112	S	1280935	                            Cryptosporidium sp. chipmunk genotype I
+0.17	76	76	S	117008	                        Cryptosporidium andersoni
+0.22	98	98	S	310047	                        Cryptosporidium bovis
+0.17	74	74	S	515981	                        Cryptosporidium ryanae
+0.08	34	34	S	857276	                        Cryptosporidium ubiquitum
+0.74	334	0	F	5809	                    Sarcocystidae
+0.74	334	0	G	5810	                      Toxoplasma
+0.74	334	334	S	5811	                        Toxoplasma gondii
+0.40	180	0	F	5799	                    Eimeriidae
+0.40	180	0	G	44417	                      Cyclospora
+0.40	180	180	S	88456	                        Cyclospora cayetanensis
+0.37	167	0	D2	33634	        Stramenopiles
+0.37	167	0	C	2683628	          Bigyra
+0.37	167	0	C1	2683629	            Opalozoa
+0.37	167	0	O	42740	              Opalinata
+0.37	167	0	F	2547934	                Blastocystidae
+0.37	167	0	G	12967	                  Blastocystis
+0.25	113	0	G1	944171	                    Blastocystis sp. subtypes
+0.25	113	113	S	944170	                      Blastocystis sp. subtype 4
+0.12	54	54	S	12968	                    Blastocystis hominis
+4.28	1929	0	D1	2611352	      Discoba
+2.87	1294	0	P	33682	        Euglenozoa
+2.87	1294	0	C	5653	          Kinetoplastea
+2.87	1294	0	C1	2704647	            Metakinetoplastina
+2.87	1294	0	O	2704949	              Trypanosomatida
+2.87	1294	0	F	5654	                Trypanosomatidae
+2.13	958	0	G	5690	                  Trypanosoma
+0.94	424	0	G1	669453	                    Trypanosoma incertae sedis
+0.54	245	245	S	67003	                      Trypanosoma theileri
+0.25	113	113	S	83891	                      Trypanosoma conorhini
+0.15	66	66	S	71804	                      Trypanosoma grayi
+0.62	277	0	G1	2745573	                    Megatrypanum
+0.62	277	277	S	715481	                      Trypanosoma melophagium
+0.30	133	0	G1	39700	                    Trypanozoon
+0.30	133	133	S	5691	                      Trypanosoma brucei
+0.21	96	0	G1	39701	                    Herpetosoma
+0.21	96	96	S	5698	                      Trypanosoma rangeli
+0.06	26	0	G1	47570	                    Schizotrypanum
+0.06	26	26	S	5693	                      Trypanosoma cruzi
+0.75	335	0	F1	1286322	                  Leishmaniinae
+0.75	335	0	G	5658	                    Leishmania
+0.34	155	0	G1	38568	                      Leishmania
+0.15	66	0	G2	38582	                        Leishmania mexicana species complex
+0.15	66	66	S	5665	                          Leishmania mexicana
+0.11	50	0	G2	38581	                        Leishmania major species complex
+0.11	50	50	S	5664	                          Leishmania major
+0.08	38	0	G2	38574	                        Leishmania donovani species complex
+0.08	38	38	S	5661	                          Leishmania donovani
+0.26	118	0	G1	37616	                      Viannia
+0.16	71	0	G2	37617	                        Leishmania braziliensis species complex
+0.16	71	71	S	5660	                          Leishmania braziliensis
+0.10	46	0	G2	38579	                        Leishmania guyanensis species complex
+0.10	46	46	S	5679	                          Leishmania panamensis
+0.14	62	0	G1	2249475	                      Mundinia
+0.14	62	62	S	2249476	                        Leishmania orientalis
+1.41	635	0	P	5752	        Heterolobosea
+1.41	635	0	P1	2601529	          Tetramitia
+1.41	635	0	C	2601530	            Eutetramitea
+1.41	635	0	O	43693	              Acrasida
+1.41	635	0	F	3691768	                Naegleriidae
+1.41	635	0	G	5761	                  Naegleria
+0.47	211	211	S	5762	                    Naegleria gruberi
+0.63	281	281	S	5763	                    Naegleria fowleri
+0.31	141	141	S	51637	                    Naegleria lovaniensis
+1.47	660	0	D1	554915	      Amoebozoa
+1.30	587	0	P	2605435	        Evosea
+1.30	587	0	P1	555406	          Archamoebae
+1.30	587	0	O	2682482	            Mastigamoebida
+1.30	587	0	F	33084	              Endamoebidae
+1.30	587	0	G	5758	                Entamoeba
+0.81	366	366	S	46681	                  Entamoeba dispar
+0.33	146	146	S	33085	                  Entamoeba invadens
+0.16	74	74	S	412467	                  Entamoeba nuttalli
+0.16	73	0	P	555280	        Discosea
+0.16	73	0	O	1485168	          Longamoebia
+0.16	73	0	O1	555407	            Centramoebida
+0.16	73	0	F	33677	              Acanthamoebidae
+0.16	73	0	G	5754	                Acanthamoeba
+0.16	73	73	S	5755	                  Acanthamoeba castellanii
+1.25	564	0	D1	2611341	      Metamonada
+1.25	564	0	P	5719	        Parabasalia
+1.25	564	0	O	37104	          Trichomonadida
+1.25	564	0	F	181550	            Trichomonadidae
+1.25	564	0	G	5721	              Trichomonas
+1.25	564	564	S	5722	                Trichomonas vaginalis

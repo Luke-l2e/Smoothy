@@ -1,0 +1,11 @@
+error;n_reads;step;runs;seconds mean;seconds sd
+err10;1M;bracken;6;1.5;0.5
+err10;1M;compare genome;6;9.8;2.0
+err10;1M;compare species;6;16.8;1.2
+err10;1M;iss;6;736.7;14.0
+err10;1M;kraken2;6;7.3;0.5
+perfect;1M;bracken;6;1.7;0.5
+perfect;1M;compare genome;6;8.8;2.0
+perfect;1M;compare species;6;16.8;1.2
+perfect;1M;iss;6;203.7;3.7
+perfect;1M;kraken2;6;6.2;0.4

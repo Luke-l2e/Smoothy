@@ -1,0 +1,57 @@
+name	taxonomy_id	taxonomy_lvl	kraken_assigned_reads	added_reads	new_est_reads	fraction_total_reads
+Babesia sp. Xinjiang	462227	S	14720	96	14816	0.32415
+Babesia caballi	5871	S	7186	1334	8520	0.18640
+Babesia ovata	189622	S	4195	675	4870	0.10655
+Babesia bigemina	5866	S	3227	835	4062	0.08887
+Babesia duncani	323732	S	1129	126	1255	0.02746
+Babesia microti	5868	S	445	0	445	0.00974
+Babesia orientalis	273649	S	441	0	441	0.00965
+Plasmodium adleri (nom. inval.)	880535	S	393	302	695	0.01521
+Plasmodium falciparum	5833	S	305	195	500	0.01094
+Plasmodium reichenowi	5854	S	239	401	640	0.01400
+Plasmodium gaboni	647221	S	204	316	520	0.01138
+Plasmodium gonderi	77519	S	301	4	305	0.00667
+Plasmodium knowlesi	5850	S	229	172	401	0.00877
+Plasmodium inui	52288	S	123	3	126	0.00276
+Plasmodium cynomolgi	5827	S	113	3	116	0.00254
+Plasmodium vivax	5855	S	85	47	132	0.00289
+Plasmodium malariae	5858	S	35	466	501	0.01096
+Plasmodium relictum	85471	S	653	26	679	0.01486
+Plasmodium gallinaceum	5849	S	515	277	792	0.01733
+Plasmodium yoelii	5861	S	365	165	530	0.01160
+Plasmodium berghei	5821	S	259	36	295	0.00645
+Plasmodium chabaudi	5825	S	106	21	127	0.00278
+Plasmodium coatneyi	208452	S	187	15	202	0.00442
+Cryptosporidium muris	5808	S	129	28	157	0.00343
+Cryptosporidium parvum	5807	S	120	152	272	0.00595
+Cryptosporidium sp. chipmunk genotype I	1280935	S	94	3	97	0.00212
+Cryptosporidium andersoni	117008	S	77	8	85	0.00186
+Cryptosporidium bovis	310047	S	51	36	87	0.00190
+Cryptosporidium ubiquitum	857276	S	34	0	34	0.00074
+Cryptosporidium ryanae	515981	S	31	22	53	0.00116
+Toxoplasma gondii	5811	S	252	54	306	0.00669
+Cyclospora cayetanensis	88456	S	221	3	224	0.00490
+Blastocystis sp. subtype 4	944170	S	132	0	132	0.00289
+Blastocystis hominis	12968	S	57	1	58	0.00127
+Trypanosoma theileri	67003	S	197	61	258	0.00564
+Trypanosoma conorhini	83891	S	118	6	124	0.00271
+Trypanosoma grayi	71804	S	43	1	44	0.00096
+Trypanosoma melophagium	715481	S	264	44	308	0.00674
+Trypanosoma brucei	5691	S	26	83	109	0.00238
+Trypanosoma rangeli	5698	S	78	7	85	0.00186
+Trypanosoma cruzi	5693	S	28	6	34	0.00074
+Leishmania mexicana	5665	S	58	3	61	0.00133
+Leishmania major	5664	S	36	16	52	0.00114
+Leishmania donovani	5661	S	28	2	30	0.00066
+Leishmania braziliensis	5660	S	57	34	91	0.00199
+Leishmania panamensis	5679	S	24	13	37	0.00081
+Leishmania orientalis	2249476	S	23	32	55	0.00120
+Leishmania enriettii	5663	S	11	0	11	0.00024
+Naegleria gruberi	5762	S	181	19	200	0.00438
+Naegleria fowleri	5763	S	176	129	305	0.00667
+Naegleria lovaniensis	51637	S	127	16	143	0.00313
+Entamoeba dispar	46681	S	202	196	398	0.00871
+Entamoeba invadens	33085	S	167	9	176	0.00385
+Entamoeba nuttalli	412467	S	58	2	60	0.00131
+Acanthamoeba castellanii	5755	S	62	0	62	0.00136
+Trichomonas vaginalis	5722	S	263	298	561	0.01227
