@@ -321,21 +321,30 @@ wiegen so viel wie große.
 ## 8. Übersicht der Testproben (HTML)
 
 `docs/proben-taxtree/index.html` zeigt, welche Genome in welcher Testprobe stecken und wo ihre
-k-mers im Standard- und im verfeinerten (FT) TaxTree der Protozoa-DB liegen. Die Seite ist eine
-einzelne Datei mit eingebetteten Daten und lässt sich per Doppelklick im Browser öffnen.
+k-mers im Standard- und im verfeinerten (FT) TaxTree der Projekt-DB liegen: je Genom eine Spalte mit
+dem Anteil seiner k-mers an jedem Knoten, rechts der Baum. Umschaltbar: Projekt, Probe oder ein
+einzelnes Genom, Standard-/FT-Baum, nur die Pfade der Probe oder der ganze Baum. Ein Klick auf ein
+Genom im Baum nimmt es in die Auswahl auf oder nimmt es heraus.
 
-Neu erzeugen, wenn sich die Genestrip-DB, `insilicoseq/mix.tsv` oder die geplanten Proben ändern
-(WSL oder jede andere Python-3-Umgebung, im Repository-Ordner):
+Wie die Seite in 8.1 enthält sie keine Daten. Im Browser öffnen, dann **Ordner wählen** (oder Ordner
+auf die Seite ziehen): ein Projektordner wie `data/projects/protozoa` oder gleich `data/projects`.
+Als Projekt zählt jeder Ordner mit `db/<Projekt>_kmergenomepathcountscsv.csv`. Gelesen werden nur
+die beiden Baum-CSVs aus `db/` und die Proben `insilicoseq/samples/*.tsv` und `insilicoseq/mix.tsv`.
+Titel und Beschreibung einer Probe kommen aus dem Kommentarkopf ihrer Datei (der erste Satz ist der
+Titel), die Gruppe aus dem Dateinamen vor dem ersten `_` (`p1`, `p2`, …). Eine neue Probe braucht
+also nur eine weitere Datei in `insilicoseq/samples/`. Einem Genom ordnet die Seite die Tax-ID des
+ersten Taxons über seinem Genomknoten zu, wie die Proben und InSilicoSeq sie nutzen; das gilt auch,
+wo die DB Genome nach Accession benennt (viral). Eine Tax-ID mit mehreren Genomen (segmentierte Viren)
+bringt alle mit. Genome einer Probe, die in der DB des Projekts fehlen (Leave-one-out, Probe 5), nennt
+die Seite über der Tabelle. **Neu einlesen** liest die geladenen Projekte erneut.
 
-```bash
-python3 scripts/sample_tree_page.py data docs/proben-taxtree
-```
+Den FT-Baum liest die Seite erst für das angezeigte Projekt und im Hintergrund. Bei viral sind das
+271 MB und einige Sekunden; bis dahin zeigt der Knopf „Verfeinert (ft)" den Fortschritt. „Ganzer Baum"
+klappt Knoten nur so weit auf, dass höchstens etwa 2500 Zeilen sichtbar sind (viral hat rund
+70 000 Knoten). Tiefere Knoten klappt man per Klick auf ▸ auf.
 
-- Eingaben: `db/protozoa_kmergenomepathcountscsv.csv`, `db/protozoa_ftkmergenomepathcountscsv.csv`,
-  `insilicoseq/mix.tsv`
-- Die geplanten Proben (Taxids je Probe) stehen in `SAMPLES` in `scripts/sample_tree_page.py`.
-- Aussehen und Verhalten der Seite: Vorlage `scripts/sample_tree_page.html`; das Skript setzt die
-  Daten an der Stelle `__DATA__` ein.
+Das Wählen, Ziehen und Durchlaufen der Ordner teilen sich beide Seiten in `docs/lib/folders.js`, ebenso
+das zeilenweise Lesen großer CSVs. Wer eine Seite an einen anderen Ort kopiert, kopiert `lib/` mit.
 
 ### 8.1 Topic-Model-Ergebnisse der Testläufe (HTML)
 

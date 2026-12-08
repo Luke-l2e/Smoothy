@@ -176,6 +176,7 @@ body.dropping .wrap { outline: 2px dashed var(--accent); outline-offset: 6px; bo
   </div>
 </div>
 
+<script src="../lib/folders.js"></script>
 <script>
 const RANK_DE = { domain: "Domäne", kingdom: "Reich", phylum: "Stamm", class: "Klasse", order: "Ordnung", family: "Familie",
   subfamily: "Unterfamilie", genus: "Gattung", subgenus: "Untergattung", species: "Art", "species group": "Artengruppe",
@@ -322,92 +323,41 @@ function setRun(id) { state.run = id; state.all = false; R = P.runs.find(r => r.
 
 // ---- reading the project folders
 //
-// The page reads the CSVs itself. A folder comes in one of three ways, each wrapped into the same small interface
-// { name, dir(name), file(name), dirs() } so that only the files the page needs are opened:
-//   * the browser's folder dialog or a drop in Chromium: a FileSystemDirectoryHandle,
-//   * a drop in other browsers: a FileSystemDirectoryEntry,
-//   * the file field with webkitdirectory: a flat list of all files with their relative paths.
+// The page reads the CSVs itself; choosing, dropping and walking folders is in ../lib/folders.js. A project is a
+// folder with tests/runs; the page opens only the files it shows.
+const { rows, dicts } = Folders;
 const FITS = [["std", "topicmodelcsv", "unweighted"], ["ft", "fttopicmodelcsv", "FT unweighted"]];
 const SUMMARY_COLS = ["l1 read", "l1 org", "not at genome read", "not at genome org", "fp read", "fp org"];
 const RUN = /^(.+)_(perfect|err\d+)_s(\d+)$/;
 D = { projects: {}, taxidNames: {} };
 const sources = {}; // project name -> its folder, for "Neu einlesen"
 
-function handleDir(h) {
-  return {
-    name: h.name,
-    async dir(n) { try { return handleDir(await h.getDirectoryHandle(n)); } catch { return null; } },
-    async file(n) { try { return await (await h.getFileHandle(n)).getFile(); } catch { return null; } },
-    async dirs() { const out = []; for await (const c of h.values()) if (c.kind === "directory") out.push(handleDir(c)); return out; },
-  };
-}
-function entryDir(e) {
-  const get = (fn, n) => new Promise(res => fn.call(e, n, {}, res, () => res(null)));
-  return {
-    name: e.name,
-    async dir(n) { const d = await get(e.getDirectory, n); return d ? entryDir(d) : null; },
-    async file(n) { const f = await get(e.getFile, n); return f ? new Promise(res => f.file(res, () => res(null))) : null; },
-    async dirs() {
-      const reader = e.createReader(), out = [];
-      for (;;) { // readEntries returns the entries in batches until an empty one
-        const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
-        if (!batch.length) return out;
-        out.push(...batch.filter(x => x.isDirectory).map(entryDir));
-      }
-    },
-  };
-}
-function listDir(items) { // items: [{ path: "a/b/c.csv", file }]
-  const node = name => ({ name, sub: new Map(), files: new Map() }), root = node("");
-  for (const { path, file } of items) {
-    const parts = path.split("/"); let d = root;
-    for (const p of parts.slice(0, -1)) { if (!d.sub.has(p)) d.sub.set(p, node(p)); d = d.sub.get(p); }
-    d.files.set(parts[parts.length - 1], file);
-  }
-  const wrap = d => ({ name: d.name, async dir(n) { const s = d.sub.get(n); return s ? wrap(s) : null; },
-    async file(n) { return d.files.get(n) || null; }, async dirs() { return [...d.sub.values()].map(wrap); } });
-  return root.sub.size === 1 && !root.files.size ? wrap([...root.sub.values()][0]) : wrap(root); // paths start with the chosen folder
-}
-
-const rows = text => text.split(/\r?\n/).filter(l => l.length).map(l => l.split(";"));
-const dicts = text => { const [head, ...rest] = rows(text); return rest.map(r => Object.fromEntries(head.map((k, i) => [k, r[i]]))); };
 const num = s => s === "" || s == null ? null : Number(s);
 
 // Node id -> [name, rank, parent id]; also genome key -> [genome tax id, organism name] for stored genomes.
-// Every genome's rows list its path from the genome (position 0) up to the root, so each node's parent is the next
-// node of any path through it. Genomes of the RefSeq LCA update that the DB does not store ("2759:100879") are
-// walked too, since topics can sit at nodes only they reach.
-function readTree(text) {
-  const paths = new Map();
-  for (const row of rows(text).slice(1)) {
-    if (row.length < 9) continue;
-    if (!paths.has(row[0])) paths.set(row[0], []);
-    paths.get(row[0]).push(row);
-  }
+// Genestrip writes every genome's path as one block of rows from the genome (position 0) up to the root, so each
+// row's node is the parent of the node in the row before. Genomes of the RefSeq LCA update that the DB does not store
+// ("2759:100879") are walked too, since topics can sit at nodes only they reach. The file is read as a stream: the
+// FT tree of a viral DB has 3.7 million rows.
+async function readTree(file, progress) {
   const nodes = {}, genomes = {};
-  for (const gr of paths.values()) {
-    gr.sort((a, b) => a[2] - b[2]);
-    gr.forEach((child, i) => {
-      const entry = nodes[child[3]] ||= [child[4], child[5], null];
-      if (i + 1 < gr.length) entry[2] = gr[i + 1][3];
-    });
-    if (gr[0][8] === "true" && gr[0][5] === "GENOME") {
+  let prev = null, genome = null;
+  await Folders.eachLine(file, line => {
+    const r = line.split(";");
+    if (r.length < 9 || r[2] === "position") { prev = genome = null; return; }
+    const entry = nodes[r[3]] ||= [r[4], r[5], null];
+    if (r[2] === "0") genome = r[8] === "true" && r[5] === "GENOME" ? genomes[r[3]] = [r[1], r[1]] : null;
+    else {
+      if (prev) prev[2] = r[3];
       // the organism is the first taxon above the genome node; in the FT tree refined nodes may come first
-      const taxon = gr.slice(1).find(r => r[5] !== "REFINED");
-      genomes[gr[0][3]] = [gr[0][1], taxon ? taxon[4] : gr[0][1]];
+      if (genome && r[5] !== "REFINED") { genome[1] = r[4]; genome = null; }
     }
-  }
+    prev = entry;
+  }, progress);
   return { nodes, genomes };
 }
 
 async function isProject(d) { const t = await d.dir("tests"); return !!(t && await t.dir("runs")); }
-async function findProjects(root) { // the folder itself, its subfolders (data/projects) or data/projects below it (data)
-  if (await isProject(root)) return [root];
-  const found = async dir => { const out = []; for (const d of await dir.dirs()) if (await isProject(d)) out.push(d); return out; };
-  let out = await found(root);
-  if (!out.length) { const p = await root.dir("projects"); if (p) out = await found(p); }
-  return out.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
-}
 
 async function readRun(rd, project, keyOfTaxid) {
   const m = RUN.exec(rd.name);
@@ -440,7 +390,10 @@ async function readProject(d, progress) {
   const stdFile = db && await db.file(`${name}_kmergenomepathcountscsv.csv`);
   if (!stdFile) throw new Error(`${name}: db/${name}_kmergenomepathcountscsv.csv fehlt (Goal kmergenomepathcountscsv)`);
   const ftFile = await db.file(`${name}_ftkmergenomepathcountscsv.csv`);
-  const std = readTree(await stdFile.text()), ft = ftFile ? readTree(await ftFile.text()) : { nodes: {}, genomes: {} };
+  const treeProgress = label => { let last = -1; return (read, size) => {
+    const pct = Math.floor(read / size * 100); if (pct !== last) { last = pct; progress(`${label} ${pct} %`); } }; };
+  const std = await readTree(stdFile, treeProgress("Baum"));
+  const ft = ftFile ? await readTree(ftFile, treeProgress("FT-Baum")) : { nodes: {}, genomes: {} };
   const names = {}, taxidNames = {}, keyOfTaxid = {};
   for (const [key, [taxid, organism]] of Object.entries({ ...std.genomes, ...ft.genomes })) {
     names[key] = organism; taxidNames[taxid] = organism; keyOfTaxid[taxid] = key;
@@ -448,9 +401,9 @@ async function readProject(d, progress) {
   const taxids = await d.file("taxids.txt");
   const excluded = taxids ? [...(await taxids.text()).matchAll(/^[ \t]*-(\d+)/gm)].map(m => m[1]) : [];
   const runDirs = await (await (await d.dir("tests")).dir("runs")).dirs();
-  runDirs.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+  runDirs.sort(Folders.byName);
   let n = 0;
-  const runs = (await Promise.all(runDirs.map(async rd => { const r = await readRun(rd, name, keyOfTaxid); if (r) progress(++n); return r; })))
+  const runs = (await Promise.all(runDirs.map(async rd => { const r = await readRun(rd, name, keyOfTaxid); if (r) progress(`${++n} Läufe`); return r; })))
     .filter(Boolean);
   return { excluded, names, taxidNames, trees: { std: std.nodes, ft: ft.nodes }, runs, noFt: !ftFile };
 }
@@ -467,11 +420,11 @@ async function loadRoots(rootsPromise, reload = false) {
     if (!roots.length) throw new Error("Kein Ordner erkannt. Bitte einen Ordner wählen oder ziehen, keine einzelnen Dateien.");
     for (const root of roots) {
       setStatus(`Suche Projekte in ${esc(root.name || "Auswahl")} …`);
-      const projects = await findProjects(root);
+      const projects = await Folders.findProjects(root, isProject);
       if (!projects.length) msgs.push(`<span class="err">${esc(root.name || "Auswahl")}: kein Projekt gefunden (kein Ordner mit tests/runs)</span>`);
       for (const d of projects) {
         try {
-          const p = await readProject(d, n => setStatus(`Lese ${esc(d.name)} … ${n} Läufe`));
+          const p = await readProject(d, msg => setStatus(`Lese ${esc(d.name)} … ${esc(msg)}`));
           if (!p.runs.length) { msgs.push(`${esc(d.name)}: keine fertigen Läufe`); continue; }
           D.projects[d.name] = p; sources[d.name] = d; loaded.push(d.name);
           msgs.push(`${esc(d.name)}: ${p.runs.length} Läufe${p.noFt ? " (ohne FT-Baum)" : ""}`);
@@ -504,35 +457,9 @@ function showProjects(prefer) {
   else setProject(names[0]);
 }
 
-document.getElementById("open").addEventListener("click", async () => {
-  if (!window.showDirectoryPicker) { document.getElementById("pick").click(); return; }
-  let h;
-  try { h = await window.showDirectoryPicker({ id: "smoothy-projects", mode: "read" }); }
-  catch (err) { if (err.name !== "AbortError") setStatus(`<span class="err">${esc(err.message)}</span>`); return; }
-  loadRoots(Promise.resolve([handleDir(h)]));
-});
-document.getElementById("pick").addEventListener("change", e => {
-  const files = [...e.target.files];
-  e.target.value = "";
-  if (files.length) loadRoots(Promise.resolve([listDir(files.map(f => ({ path: f.webkitRelativePath || f.name, file: f })))]));
-});
+Folders.wire({ button: document.getElementById("open"), input: document.getElementById("pick"), onRoots: loadRoots, pickerId: "smoothy-projects" });
 document.getElementById("reload").addEventListener("click", () => loadRoots(Promise.resolve(Object.values(sources)), true));
 
-// Drag and drop: the handles must be asked for while the drop event runs, before anything is awaited.
-const hasFiles = e => [...e.dataTransfer.types].includes("Files");
-document.addEventListener("dragover", e => { if (hasFiles(e)) { e.preventDefault(); document.body.classList.add("dropping"); } });
-document.addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("dropping"); });
-document.addEventListener("drop", e => {
-  if (!hasFiles(e)) return;
-  e.preventDefault();
-  document.body.classList.remove("dropping");
-  const roots = [...e.dataTransfer.items].filter(i => i.kind === "file").map(i => {
-    if (i.getAsFileSystemHandle) return i.getAsFileSystemHandle().then(h => h && h.kind === "directory" ? handleDir(h) : null, () => null);
-    const entry = i.webkitGetAsEntry && i.webkitGetAsEntry();
-    return Promise.resolve(entry && entry.isDirectory ? entryDir(entry) : null);
-  });
-  loadRoots(Promise.all(roots));
-});
 
 document.getElementById("projects").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setProject(b.dataset.p); });
 document.getElementById("run").addEventListener("change", e => setRun(e.target.value));
