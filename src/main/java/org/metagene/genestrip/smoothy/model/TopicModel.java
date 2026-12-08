@@ -65,7 +65,7 @@ public class TopicModel {
     /**
      * The fit stops once Σ_m |θ_m(new) - θ_m(old)| falls below this; not in the paper.
      */
-    private final double tolerance;
+    private final double convergenceTolerance;
     /**
      * β, τ, γ of Eqs. (8) to (10).
      */
@@ -74,36 +74,39 @@ public class TopicModel {
     /**
      * Creates the model for one database, without consistency weighting.
      *
-     * @param genomePaths     per genome, the tax ids of its path from its own node to the root
-     * @param pathCounts      per genome, its counts κ<sub>h</sub> along that path, aligned with it
-     * @param threshold       the admission threshold T of Equation (2), at least one
-     * @param backgroundShare the background share ε of Equation (5), in [0, 1)
-     * @param maxIterations   the most EM iterations to take
-     * @param tolerance       the total absolute change in the shares below which the fit has converged
+     * @param genomePaths          per genome, the tax ids of its path from its own node to the root
+     * @param pathCounts           per genome, its counts κ<sub>h</sub> along that path, aligned with it
+     * @param threshold            the admission threshold T of Equation (2), at least one
+     * @param backgroundShare      the background share ε of Equation (5), in [0, 1)
+     * @param maxIterations        the most EM iterations to take
+     * @param convergenceTolerance the total absolute change in the shares below which the fit has
+     *                             converged
      * @throws IllegalArgumentException if a parameter is out of range or a genome's path and counts do
      *                                  not match
      */
     public TopicModel(Map<String, String[]> genomePaths, Map<String, long[]> pathCounts, long threshold,
-                      double backgroundShare, int maxIterations, double tolerance) {
-        this(genomePaths, pathCounts, threshold, backgroundShare, maxIterations, tolerance, ConsistencyWeight.NONE);
+                      double backgroundShare, int maxIterations, double convergenceTolerance) {
+        this(genomePaths, pathCounts, threshold, backgroundShare, maxIterations, convergenceTolerance,
+                ConsistencyWeight.NONE);
     }
 
     /**
      * Creates the model for one database.
      *
-     * @param genomePaths       per genome, the tax ids of its path from its own node to the root
-     * @param pathCounts        per genome, its counts κ<sub>h</sub> along that path, aligned with it
-     * @param threshold         the admission threshold T of Equation (2), at least one
-     * @param backgroundShare   the background share ε of Equation (5), in [0, 1)
-     * @param maxIterations     the most EM iterations to take
-     * @param tolerance         the total absolute change in the shares below which the fit has converged
-     * @param consistencyWeight the consistency weighting of Section 3.3, {@link ConsistencyWeight#NONE} for
-     *                          none
+     * @param genomePaths          per genome, the tax ids of its path from its own node to the root
+     * @param pathCounts           per genome, its counts κ<sub>h</sub> along that path, aligned with it
+     * @param threshold            the admission threshold T of Equation (2), at least one
+     * @param backgroundShare      the background share ε of Equation (5), in [0, 1)
+     * @param maxIterations        the most EM iterations to take
+     * @param convergenceTolerance the total absolute change in the shares below which the fit has
+     *                             converged
+     * @param consistencyWeight    the consistency weighting of Section 3.3, {@link ConsistencyWeight#NONE}
+     *                             for none
      * @throws IllegalArgumentException if a parameter is out of range or a genome's path and counts do
      *                                  not match
      */
     public TopicModel(Map<String, String[]> genomePaths, Map<String, long[]> pathCounts, long threshold,
-                      double backgroundShare, int maxIterations, double tolerance,
+                      double backgroundShare, int maxIterations, double convergenceTolerance,
                       ConsistencyWeight consistencyWeight) {
         if (consistencyWeight == null) {
             throw new IllegalArgumentException("The consistency weight must not be null.");
@@ -128,7 +131,7 @@ public class TopicModel {
         this.threshold = threshold;
         this.backgroundShare = backgroundShare;
         this.maxIterations = maxIterations;
-        this.tolerance = tolerance;
+        this.convergenceTolerance = convergenceTolerance;
         this.consistencyWeight = consistencyWeight;
     }
 
@@ -325,7 +328,7 @@ public class TopicModel {
             double[] swap = theta;
             theta = nextTheta;
             nextTheta = swap;
-            converged = change < tolerance;
+            converged = change < convergenceTolerance;
         }
 
         // Equations (14) to (18): the share over what one member is expected to contribute.
