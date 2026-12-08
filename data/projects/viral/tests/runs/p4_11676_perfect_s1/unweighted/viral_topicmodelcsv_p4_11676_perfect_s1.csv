@@ -1,0 +1,3 @@
+taxid;name;rank;kmers;genomes;kmer share;expected hold;abundance;consistency weight;
+0018187;NC_001802;GENOME;270932104;1;1.00000000;9151.00000000;1.00000000;1.00000000;
+11646;Lentivirus;genus;67896;11;0.00000000;103.47933884;0.00000000;1.00000000;

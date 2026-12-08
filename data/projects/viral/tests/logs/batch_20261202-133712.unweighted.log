@@ -1,0 +1,951 @@
+[INFO] project viral - Loading config file '/cache/data/projects/viral/config.properties'.
+[INFO] project viral - Loading config file '/cache/data/projects/config.properties'.
+[WARN] project viral - Could not read config file '/cache/data/projects/config.properties'.
+[INFO] project viral - Loading config file '/cache/data/config.properties'.
+[WARN] project viral - Could not read config file '/cache/data/config.properties'.
+[INFO] project viral - Effective param map: {alwaysAssumeGzip=true, bloomFilterSizing=AUTO, checkSumCacheFile=true, dataNodes=false, dbInfoWithDistance=false, dbResizingFactor=1.001, extractKey=, fastaLineSizeBytes=4096, fileNodes=false, fillBloomFilterFpp=1.0E-11, foldTaxaBelow=null, ft.allInOneChunkSize=50, ft.clusterMethod=SINGLE_LINKAGE, ft.dbQualityFilterSizing=AUTO, ft.ftBloomFilterSizing=AUTO, ft.ftIndexBloomFilterFpp=0.01, ft.ftKMerIndexSizeSampling=16, ft.jaccardSim=true, ft.refinementPositions=[*], ft.simLogScaling=false, ft.tikzScaleFactor=1.0, ft.turnLatex=true, ft.withDescendantCounts=false, ft.xFactorLatex=1.0, ft.yFactorLatex=8.0, ftpBaseURL=ftp.ncbi.nih.gov, genbank.fastaQualities=[COMPLETE_LATEST, CHROMOSOME_LATEST], genbank.maxPerTaxid=1, genbank.referenceOnly=false, genomeNodes=true, gzipFastqOutput=true, httpBaseURL=https://ftp.ncbi.nlm.nih.gov, idNodes=false, ignoreMissingFastas=false, indexBloomFilterFpp=1.0E-8, initialReadSizeBytes=4096, kMerSampling=1, kMerSize=31, kmerRankStatsTaxid=, logLevel=info, logProgressUpdateCycle=1000000, lowerCaseBases=true, maxClassificationPaths=10, maxDownloadTries=5, maxDust=-1, maxGenomesPerTaxid=2147483647, maxPerTaxidRank=null, maxReadClassErrorCount=-1.0, maxReadTaxErrorCount=-1.0, minKMersForClass=1, minPosCountFilter=1, optBloomFilterFpp=0.01, parallelDbMatching=false, posRatioFilter=0.2, progressBar=true, progressBarUpdateMs=1000, radixStoreBits=17, rankCompletionDepth=null, refSeq.limitForGenbankAccess=0, refSeq.limitForGenbankRank=species, refseq.assemblyAccessionsOnly=false, refseq.assemblyMetadataGap=100, refseq.filldb=true, refseq.ftpBaseURL=ftp.ncbi.nih.gov, refseq.genomesOnly=OFF, refseq.httpBaseURL=https://ftp.ncbi.nlm.nih.gov/refseq, refseq.status=[NA, UNKNOWN, REVIEWED, VALIDATED, PROVISIONAL, PREDICTED, INFERRED, MODEL], refseq.updateScope=ALL, refseq.updateWithAssemblyAccessionsOnly=false, removeTempDB=true, reqseq.extract.gzip=false, seqType=GENOMIC, smoothy.backgroundShare=0.05, smoothy.consistencyMemberFloor=0.01, smoothy.consistencyRank=species, smoothy.consistencyReachThreshold=0.9, smoothy.consistencySeverity=0.0, smoothy.convergenceTolerance=1.0E-10, smoothy.maxIterations=10000, smoothy.topicThreshold=1, sortedArrayStore=false, strictConfigCheck=false, svgDistanceIndent=false, svgDistanceIndentBelowRank=null, svgFont=SansSerif, svgFontSize=18, svgIndentFactor=0.75, svgKmerNodeIndentFactor=0.0, svgLineHeightFactor=1.0, svgMarkLongestPath=false, svgReqNodesBold=true, svgShowDistance=false, svgShowDistancePortion=false, svgShowRank=false, svgTextGapFactor=0.25, svgTooLargeDistance=1.0, taxids=[], tempBloomFilterFpp=0.001, threadQueueSize=1000, threads=-1, useBloomFilterForMatch=true, useHttp=true, withProbs=false, writeAll=true, writeDumpedFastq=false, writeFilteredFastq=false, writeKrakenStyleOut=false, xorBloomHash=true}
+Executing target make for goals [topicmodelcsv, fttopicmodelcsv]...
+>[INFO] fastqmap - Derived fastq / fasta map: {p2_skew_b_perfect_s1=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R2.fastq.gz], p2_skew_b_perfect_s1360937=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R2.fastq.gz], p2_skew_b_perfect_s20270205=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R2.fastq.gz], p2_skew_b_err10_s1=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R2.fastq.gz], p2_skew_b_err10_s1360937=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R2.fastq.gz], p2_skew_b_err10_s20270205=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R2.fastq.gz], p3a_equal_perfect_s1=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R2.fastq.gz], p3a_equal_perfect_s1360937=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R2.fastq.gz], p3a_equal_perfect_s20270205=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R2.fastq.gz], p3a_equal_err10_s1=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R2.fastq.gz], p3a_equal_err10_s1360937=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R2.fastq.gz], p3a_equal_err10_s20270205=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R2.fastq.gz], p3a_skew_perfect_s1=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R2.fastq.gz], p3a_skew_perfect_s1360937=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R2.fastq.gz], p3a_skew_perfect_s20270205=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R2.fastq.gz], p3a_skew_err10_s1=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R2.fastq.gz], p3a_skew_err10_s1360937=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R2.fastq.gz], p3a_skew_err10_s20270205=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R2.fastq.gz], p3b_equal_perfect_s1=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R2.fastq.gz], p3b_equal_perfect_s1360937=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R2.fastq.gz], p3b_equal_perfect_s20270205=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R2.fastq.gz], p3b_equal_err10_s1=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R2.fastq.gz], p3b_equal_err10_s1360937=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R2.fastq.gz], p3b_equal_err10_s20270205=StreamingResourceListStream:[Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R1.fastq.gz, Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R2.fastq.gz]}
+>[INFO] fastqmap - Making fastqmap took 0 s
+>[INFO] fastqmaptransform - Making fastqmaptransform took 0 s
+>[INFO] loadkmergenomepathcounts - Making loadkmergenomepathcounts took 29 s
+>[INFO] loaddb - Total heap size before making: 112 MB
+>[INFO] loaddb - Used heap size before making: 6 MB
+>[INFO] loaddb - Max heap size before making: 24576 MB
+loaddb   0% [                                     ]      32768/3386326211 bytes (0:00:00 / 0:14:40) loaddb   2% [                                     ]   76677120/3386326211 bytes (0:00:01 / 0:00:43) loaddb   5% [==                                   ]  188612608/3386326211 bytes (0:00:02 / 0:00:31) loaddb   9% [===                                  ]  305528832/3386326211 bytes (0:00:03 / 0:00:27) loaddb  12% [====                                 ]  422150144/3386326211 bytes (0:00:04 / 0:00:26) loaddb  16% [=====                                ]  543031296/3386326211 bytes (0:00:05 / 0:00:25) loaddb  19% [=======                              ]  663388160/3386326211 bytes (0:00:06 / 0:00:24) loaddb  23% [========                             ]  785088512/3386326211 bytes (0:00:07 / 0:00:20) loaddb  26% [=========                            ]  903938048/3386326211 bytes (0:00:08 / 0:00:19) loaddb  29% [===========                          ] 1015676928/3386326211 bytes (0:00:09 / 0:00:18) loaddb  33% [============                         ] 1124171776/3386326211 bytes (0:00:10 / 0:00:18) loaddb  36% [=============                        ] 1240694784/3386326211 bytes (0:00:11 / 0:00:17) loaddb  39% [==============                       ] 1347485696/3386326211 bytes (0:00:12 / 0:00:16) loaddb  43% [===============                      ] 1462697984/3386326211 bytes (0:00:13 / 0:00:15) loaddb  46% [=================                    ] 1583087616/3386326211 bytes (0:00:14 / 0:00:14) loaddb  50% [==================                   ] 1700855808/3386326211 bytes (0:00:15 / 0:00:13) loaddb  53% [===================                  ] 1822261248/3386326211 bytes (0:00:16 / 0:00:12) loaddb  57% [=====================                ] 1940815872/3386326211 bytes (0:00:17 / 0:00:11) loaddb  60% [======================               ] 2060976128/3386326211 bytes (0:00:18 / 0:00:10) loaddb  64% [=======================              ] 2169372672/3386326211 bytes (0:00:19 / 0:00:09) loaddb  66% [========================             ] 2266955776/3386326211 bytes (0:00:20 / 0:00:08) loaddb  69% [=========================            ] 2362572800/3386326211 bytes (0:00:21 / 0:00:08) loaddb  72% [==========================           ] 2449997824/3386326211 bytes (0:00:22 / 0:00:07) loaddb  74% [===========================          ] 2536407040/3386326211 bytes (0:00:23 / 0:00:07) loaddb  77% [============================         ] 2618556416/3386326211 bytes (0:00:24 / 0:00:06) loaddb  79% [=============================        ] 2702442496/3386326211 bytes (0:00:25 / 0:00:06) loaddb  82% [==============================       ] 2785804288/3386326211 bytes (0:00:26 / 0:00:05) loaddb  84% [===============================      ] 2866675712/3386326211 bytes (0:00:27 / 0:00:04) loaddb  86% [================================     ] 2938404864/3386326211 bytes (0:00:28 / 0:00:04) loaddb  88% [================================     ] 3006922752/3386326211 bytes (0:00:29 / 0:00:03) loaddb  91% [=================================    ] 3084189696/3386326211 bytes (0:00:30 / 0:00:02) loaddb  93% [==================================   ] 3167158272/3386326211 bytes (0:00:31 / 0:00:01) loaddb  96% [===================================  ] 3255500800/3386326211 bytes (0:00:32 / 0:00:01) loaddb  98% [==================================== ] 3348594688/3386326211 bytes (0:00:33 / 0:00:00) loaddb 100% [=====================================] 3386326211/3386326211 bytes (0:00:33 / 0:00:00) loaddb 100% [=====================================] 3386326211/3386326211 bytes (0:00:33 / 0:00:00) 
+>[INFO] loaddb - Total heap size after making: 6032 MB
+>[INFO] loaddb - Used heap size after making: 3474 MB
+>[INFO] loaddb - Max heap size after making: 24576 MB
+>[INFO] loaddb - Making loaddb took 33 s
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/41194089 bytes (0:00:00 / 1:05:52) matchres  14% [=====                                  ]  5996573/41194089 bytes (0:00:01 / 0:00:05) matchres  43% [=================                      ] 18055197/41194089 bytes (0:00:02 / 0:00:02) matchres  71% [===========================            ] 29458461/41194089 bytes (0:00:03 / 0:00:01) matchres 100% [=======================================] 41194089/41194089 bytes (0:00:04 / 0:00:00) matchres 100% [=======================================] 41194089/41194089 bytes (0:00:04 / 0:00:00) matchres 100% [=======================================] 41194089/41194089 bytes (0:00:04 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41194089
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/41174801 bytes (0:00:00 / 0:54:30) matchres  30% [===========                            ] 12451869/41174801 bytes (0:00:01 / 0:00:02) matchres  61% [=======================                ] 25198621/41174801 bytes (0:00:02 / 0:00:01) matchres  93% [====================================   ] 38338589/41174801 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41174801/41174801 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41174801/41174801 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41174801
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82368890
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R1.fastq.gz
+matchres   0% [                                       ]    32797/41155621 bytes (0:00:00 / 0:00:02) matchres  32% [============                           ] 13238301/41155621 bytes (0:00:01 / 0:00:02) matchres  61% [========================               ] 25395229/41155621 bytes (0:00:02 / 0:00:01) matchres  93% [====================================   ] 38371357/41155621 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41155621/41155621 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41155621/41155621 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41155621
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/41149536 bytes (0:00:00 / 0:23:17) matchres  32% [============                           ] 13238301/41149536 bytes (0:00:01 / 0:00:02) matchres  60% [=======================                ] 25034781/41149536 bytes (0:00:02 / 0:00:01) matchres  92% [====================================   ] 38109213/41149536 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41149536/41149536 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41149536/41149536 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41149536
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82305157
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/41185156 bytes (0:00:00 / 0:21:07) matchres  29% [===========                            ] 12189725/41185156 bytes (0:00:01 / 0:00:02) matchres  59% [=======================                ] 24379421/41185156 bytes (0:00:02 / 0:00:01) matchres  90% [===================================    ] 37421085/41185156 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41185156/41185156 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41185156/41185156 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41185156
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/41169533 bytes (0:00:00 / 0:21:07) matchres  32% [============                           ] 13369373/41169533 bytes (0:00:01 / 0:00:02) matchres  61% [========================               ] 25427997/41169533 bytes (0:00:02 / 0:00:01) matchres  92% [====================================   ] 38109213/41169533 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41169533/41169533 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41169533/41169533 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41169533
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82354689
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79300952 bytes (0:00:00 / 0:36:14) matchres  19% [=======                                ] 15532061/79300952 bytes (0:00:01 / 0:00:04) matchres  49% [===================                    ] 39125021/79300952 bytes (0:00:02 / 0:00:02) matchres  81% [===============================        ] 64978973/79300952 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79300952/79300952 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79300952/79300952 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79300952
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/79300692 bytes (0:00:00 / 0:57:53) matchres  30% [===========                            ] 24018973/79300692 bytes (0:00:01 / 0:00:02) matchres  59% [=======================                ] 47579165/79300692 bytes (0:00:02 / 0:00:01) matchres  92% [====================================   ] 73564189/79300692 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79300692/79300692 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79300692/79300692 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79300692
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158601644
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79305520 bytes (0:00:00 / 1:09:56) matchres  31% [============                           ] 24936477/79305520 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 49381405/79305520 bytes (0:00:02 / 0:00:01) matchres  93% [====================================   ] 73826333/79305520 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79305520/79305520 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79305520/79305520 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79305520
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/79292945 bytes (0:00:00 / 0:46:20) matchres  29% [===========                            ] 23724061/79292945 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 49512477/79292945 bytes (0:00:02 / 0:00:01) matchres  94% [====================================   ] 74743837/79292945 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79292945/79292945 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79292945/79292945 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79292945
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158598465
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79299079 bytes (0:00:00 / 0:40:45) matchres  31% [============                           ] 25231389/79299079 bytes (0:00:01 / 0:00:02) matchres  63% [========================               ] 50462749/79299079 bytes (0:00:02 / 0:00:01) matchres  92% [====================================   ] 73334813/79299079 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79299079/79299079 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79299079/79299079 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79299079
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R2.fastq.gz
+matchres   0% [                                       ]    32797/79298224 bytes (0:00:00 / 0:00:04) matchres  29% [===========                            ] 23068701/79298224 bytes (0:00:01 / 0:00:02) matchres  58% [======================                 ] 46759965/79298224 bytes (0:00:02 / 0:00:01) matchres  89% [==================================     ] 70811677/79298224 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79298224/79298224 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79298224/79298224 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79298224
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158597303
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/41317697 bytes (0:00:00 / 1:05:16) matchres  32% [============                           ] 13369373/41317697 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 25853981/41317697 bytes (0:00:02 / 0:00:01) matchres  96% [=====================================  ] 39714845/41317697 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41317697/41317697 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41317697/41317697 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41317697
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/41294018 bytes (0:00:00 / 0:45:53) matchres  32% [============                           ] 13500445/41294018 bytes (0:00:01 / 0:00:02) matchres  64% [=========================              ] 26673181/41294018 bytes (0:00:02 / 0:00:01) matchres  97% [====================================== ] 40271901/41294018 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41294018/41294018 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41294018/41294018 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41294018
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82611715
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R1.fastq.gz
+matchres   0% [                                       ]    32797/41259738 bytes (0:00:00 / 0:00:02) matchres  31% [============                           ] 12943389/41259738 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 25657373/41259738 bytes (0:00:02 / 0:00:01) matchres  93% [====================================   ] 38764573/41259738 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41259738/41259738 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41259738/41259738 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41259738
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/41251119 bytes (0:00:00 / 1:14:14) matchres  32% [============                           ] 13533213/41251119 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 25952285/41251119 bytes (0:00:02 / 0:00:01) matchres  95% [=====================================  ] 39583773/41251119 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41251119/41251119 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41251119/41251119 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41251119
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82510857
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/41312017 bytes (0:00:00 / 0:52:11) matchres  33% [============                           ] 13664285/41312017 bytes (0:00:01 / 0:00:02) matchres  63% [========================               ] 26411037/41312017 bytes (0:00:02 / 0:00:01) matchres  96% [=====================================  ] 39845917/41312017 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41312017/41312017 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41312017/41312017 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41312017
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/41288229 bytes (0:00:00 / 0:39:05) matchres  32% [============                           ] 13565981/41288229 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 25788445/41288229 bytes (0:00:02 / 0:00:01) matchres  94% [====================================   ] 38993949/41288229 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41288229/41288229 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41288229/41288229 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41288229
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82600246
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79302156 bytes (0:00:00 / 1:25:07) matchres  30% [===========                            ] 24281117/79302156 bytes (0:00:01 / 0:00:02) matchres  59% [=======================                ] 47546397/79302156 bytes (0:00:02 / 0:00:01) matchres  89% [==================================     ] 70713373/79302156 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79302156/79302156 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79302156/79302156 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79302156
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/79304973 bytes (0:00:00 / 0:50:34) matchres  29% [===========                            ] 23035933/79304973 bytes (0:00:01 / 0:00:02) matchres  60% [=======================                ] 47677469/79304973 bytes (0:00:02 / 0:00:01) matchres  89% [===================================    ] 71270429/79304973 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79304973/79304973 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79304973/79304973 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79304973
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158607129
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R1.fastq.gz
+matchres   0% [                                       ]    32797/79302295 bytes (0:00:00 / 0:00:04) matchres  28% [===========                            ] 22642717/79302295 bytes (0:00:01 / 0:00:02) matchres  59% [=======================                ] 47382557/79302295 bytes (0:00:02 / 0:00:01) matchres  90% [===================================    ] 71925789/79302295 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79302295/79302295 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79302295/79302295 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79302295
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/79303098 bytes (0:00:00 / 0:24:35) matchres  29% [===========                            ] 23232541/79303098 bytes (0:00:01 / 0:00:02) matchres  58% [======================                 ] 46071837/79303098 bytes (0:00:02 / 0:00:01) matchres  87% [==================================     ] 69140509/79303098 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79303098/79303098 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79303098/79303098 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79303098
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158605393
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79308794 bytes (0:00:00 / 0:58:39) matchres  28% [===========                            ] 22741021/79308794 bytes (0:00:01 / 0:00:02) matchres  58% [======================                 ] 46465053/79308794 bytes (0:00:02 / 0:00:01) matchres  87% [=================================      ] 69074973/79308794 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79308794/79308794 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79308794/79308794 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79308794
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/79305395 bytes (0:00:00 / 0:49:41) matchres  31% [============                           ] 24969245/79305395 bytes (0:00:01 / 0:00:02) matchres  60% [=======================                ] 47906845/79305395 bytes (0:00:02 / 0:00:01) matchres  89% [==================================     ] 71139357/79305395 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79305395/79305395 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79305395/79305395 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79305395
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158614189
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/43002865 bytes (0:00:00 / 0:50:40) matchres  31% [============                           ] 13565981/43002865 bytes (0:00:01 / 0:00:02) matchres  64% [=========================              ] 27852829/43002865 bytes (0:00:02 / 0:00:01) matchres  96% [=====================================  ] 41582621/43002865 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 43002865/43002865 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 43002865/43002865 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 43002865
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R2.fastq.gz
+matchres   0% [                                       ]    32797/42937637 bytes (0:00:00 / 0:00:02) matchres  30% [===========                            ] 12943389/42937637 bytes (0:00:01 / 0:00:02) matchres  63% [========================               ] 27099165/42937637 bytes (0:00:02 / 0:00:01) matchres  96% [=====================================  ] 41222173/42937637 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 42937637/42937637 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 42937637/42937637 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 42937637
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 85940502
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/42969930 bytes (0:00:00 / 0:20:14) matchres  31% [============                           ] 13565981/42969930 bytes (0:00:01 / 0:00:02) matchres  64% [========================               ] 27525149/42969930 bytes (0:00:02 / 0:00:01) matchres  95% [=====================================  ] 41189405/42969930 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 42969930/42969930 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 42969930/42969930 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 42969930
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/42913700 bytes (0:00:00 / 0:45:45) matchres  30% [============                           ] 13271069/42913700 bytes (0:00:01 / 0:00:02) matchres  63% [========================               ] 27197469/42913700 bytes (0:00:02 / 0:00:01) matchres  95% [=====================================  ] 40828957/42913700 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 42913700/42913700 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 42913700/42913700 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 42913700
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 85883630
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/43038711 bytes (0:00:00 / 0:39:58) matchres  31% [============                           ] 13402141/43038711 bytes (0:00:01 / 0:00:02) matchres  63% [========================               ] 27328541/43038711 bytes (0:00:02 / 0:00:01) matchres  94% [====================================   ] 40796189/43038711 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 43038711/43038711 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 43038711/43038711 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 43038711
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/42977072 bytes (0:00:00 / 0:37:45) matchres  31% [============                           ] 13434909/42977072 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 26673181/42977072 bytes (0:00:02 / 0:00:01) matchres  90% [===================================    ] 39026717/42977072 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 42977072/42977072 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 42977072/42977072 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 42977072
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 86015783
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79620993 bytes (0:00:00 / 1:04:55) matchres  30% [===========                            ] 24412189/79620993 bytes (0:00:01 / 0:00:02) matchres  61% [=======================                ] 48955421/79620993 bytes (0:00:02 / 0:00:01) matchres  91% [===================================    ] 73203741/79620993 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79620993/79620993 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79620993/79620993 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79620993
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/79616950 bytes (0:00:00 / 0:47:02) matchres  30% [===========                            ] 24313885/79616950 bytes (0:00:01 / 0:00:02) matchres  61% [========================               ] 49119261/79616950 bytes (0:00:02 / 0:00:01) matchres  93% [====================================   ] 74645533/79616950 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79616950/79616950 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79616950/79616950 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79616950
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 159237943
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79619364 bytes (0:00:00 / 1:31:49) matchres  30% [============                           ] 24641565/79619364 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 49774621/79619364 bytes (0:00:02 / 0:00:01) matchres  92% [====================================   ] 73924637/79619364 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79619364/79619364 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79619364/79619364 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79619364
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R2.fastq.gz
+matchres   0% [                                       ]    32797/79610667 bytes (0:00:00 / 0:00:04) matchres  29% [===========                            ] 23167005/79610667 bytes (0:00:01 / 0:00:02) matchres  59% [=======================                ] 47087645/79610667 bytes (0:00:02 / 0:00:01) matchres  88% [==================================     ] 70058013/79610667 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79610667/79610667 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79610667/79610667 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79610667
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 159230031
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79627513 bytes (0:00:00 / 0:33:58) matchres  30% [===========                            ] 24150045/79627513 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 49545245/79627513 bytes (0:00:02 / 0:00:01) matchres  92% [====================================   ] 73891869/79627513 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79627513/79627513 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79627513/79627513 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79627513
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/79611121 bytes (0:00:00 / 1:02:04) matchres  29% [===========                            ] 23232541/79611121 bytes (0:00:01 / 0:00:02) matchres  57% [======================                 ] 46104605/79611121 bytes (0:00:02 / 0:00:01) matchres  87% [=================================      ] 69271581/79611121 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79611121/79611121 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79611121/79611121 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79611121
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 159238634
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/41275684 bytes (0:00:00 / 0:40:28) matchres  32% [============                           ] 13303837/41275684 bytes (0:00:01 / 0:00:02) matchres  60% [=======================                ] 24936477/41275684 bytes (0:00:02 / 0:00:01) matchres  91% [===================================    ] 37715997/41275684 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41275684/41275684 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41275684/41275684 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41275684
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/41256441 bytes (0:00:00 / 0:33:55) matchres  32% [============                           ] 13598749/41256441 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 25722909/41256441 bytes (0:00:02 / 0:00:01) matchres  95% [=====================================  ] 39551005/41256441 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41256441/41256441 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41256441/41256441 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41256441
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82532125
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/41241186 bytes (0:00:00 / 0:40:19) matchres  32% [============                           ] 13467677/41241186 bytes (0:00:01 / 0:00:02) matchres  63% [========================               ] 26083357/41241186 bytes (0:00:02 / 0:00:01) matchres  95% [=====================================  ] 39551005/41241186 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41241186/41241186 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41241186/41241186 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41241186
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/41234186 bytes (0:00:00 / 0:47:27) matchres  31% [============                           ] 12943389/41234186 bytes (0:00:01 / 0:00:02) matchres  61% [========================               ] 25427997/41234186 bytes (0:00:02 / 0:00:01) matchres  94% [====================================   ] 38993949/41234186 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41234186/41234186 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41234186/41234186 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41234186
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82475372
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/41273031 bytes (0:00:00 / 0:40:10) matchres  31% [============                           ] 13074461/41273031 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 25985053/41273031 bytes (0:00:02 / 0:00:01) matchres  97% [====================================== ] 40304669/41273031 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41273031/41273031 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41273031/41273031 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41273031
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/41258362 bytes (0:00:00 / 0:46:24) matchres  32% [============                           ] 13598749/41258362 bytes (0:00:01 / 0:00:02) matchres  63% [========================               ] 26017821/41258362 bytes (0:00:02 / 0:00:01) matchres  96% [=====================================  ] 39649309/41258362 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41258362/41258362 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 41258362/41258362 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41258362
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82531393
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79304664 bytes (0:00:00 / 1:10:02) matchres  29% [===========                            ] 23330845/79304664 bytes (0:00:01 / 0:00:02) matchres  59% [=======================                ] 46891037/79304664 bytes (0:00:02 / 0:00:01) matchres  87% [==================================     ] 69697565/79304664 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79304664/79304664 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79304664/79304664 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79304664
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R2.fastq.gz
+matchres   0% [                                       ]    32797/79301463 bytes (0:00:00 / 0:00:04) matchres  31% [============                           ] 25264157/79301463 bytes (0:00:01 / 0:00:02) matchres  62% [========================               ] 49578013/79301463 bytes (0:00:02 / 0:00:01) matchres  90% [===================================    ] 71663645/79301463 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79301463/79301463 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79301463/79301463 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79301463
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158606127
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79303806 bytes (0:00:00 / 1:29:27) matchres  29% [===========                            ] 23003165/79303806 bytes (0:00:01 / 0:00:02) matchres  59% [=======================                ] 46891037/79303806 bytes (0:00:02 / 0:00:01) matchres  88% [==================================     ] 70549533/79303806 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79303806/79303806 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79303806/79303806 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79303806
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/79293725 bytes (0:00:00 / 0:22:39) matchres  29% [===========                            ] 23756829/79293725 bytes (0:00:01 / 0:00:02) matchres  60% [=======================                ] 47579165/79293725 bytes (0:00:02 / 0:00:01) matchres  89% [===================================    ] 71172125/79293725 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79293725/79293725 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79293725/79293725 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79293725
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158597531
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R1.fastq.gz
+matchres   0% [                                       ]       29/79299708 bytes (0:00:00 / 1:12:39) matchres  30% [===========                            ] 24379421/79299708 bytes (0:00:01 / 0:00:02) matchres  59% [=======================                ] 47251485/79299708 bytes (0:00:02 / 0:00:01) matchres  89% [==================================     ] 70942749/79299708 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79299708/79299708 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79299708/79299708 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79299708
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R2.fastq.gz
+matchres   0% [                                       ]       29/79296742 bytes (0:00:00 / 1:16:40) matchres  32% [============                           ] 26050589/79296742 bytes (0:00:01 / 0:00:02) matchres  64% [========================               ] 50790429/79296742 bytes (0:00:02 / 0:00:01) matchres  93% [====================================   ] 74219549/79296742 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79296742/79296742 bytes (0:00:03 / 0:00:00) matchres 100% [=======================================] 79296742/79296742 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79296742
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158596450
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] matchres - Making matchres took 173 s
+>[INFO] topicmodel - Sample p2_skew_b_perfect_s1: 13 topics fitted to 271000000 k-mers in 184 iterations.
+>[INFO] topicmodel - Sample p2_skew_b_perfect_s1: 3 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p2_skew_b_perfect_s1360937: 13 topics fitted to 271000000 k-mers in 178 iterations.
+>[INFO] topicmodel - Sample p2_skew_b_perfect_s1360937: 3 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p2_skew_b_perfect_s20270205: 13 topics fitted to 271000000 k-mers in 179 iterations.
+>[INFO] topicmodel - Sample p2_skew_b_perfect_s20270205: 3 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p2_skew_b_err10_s1: 121 topics fitted to 10445732 k-mers in 261 iterations.
+>[INFO] topicmodel - Sample p2_skew_b_err10_s1: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p2_skew_b_err10_s1360937: 116 topics fitted to 10426823 k-mers in 188 iterations.
+>[INFO] topicmodel - Sample p2_skew_b_err10_s1360937: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p2_skew_b_err10_s20270205: 117 topics fitted to 10432741 k-mers in 130 iterations.
+>[INFO] topicmodel - Sample p2_skew_b_err10_s20270205: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p3a_equal_perfect_s1: 12 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] topicmodel - Sample p3a_equal_perfect_s1: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] topicmodel - Sample p3a_equal_perfect_s1360937: 12 topics fitted to 271000000 k-mers in 8993 iterations.
+>[INFO] topicmodel - Sample p3a_equal_perfect_s20270205: 12 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] topicmodel - Sample p3a_equal_perfect_s20270205: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] topicmodel - Sample p3a_equal_err10_s1: 118 topics fitted to 10439280 k-mers in 272 iterations.
+>[INFO] topicmodel - Sample p3a_equal_err10_s1: 8 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p3a_equal_err10_s1360937: 117 topics fitted to 10433526 k-mers in 115 iterations.
+>[INFO] topicmodel - Sample p3a_equal_err10_s1360937: 8 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p3a_equal_err10_s20270205: 114 topics fitted to 10416608 k-mers in 218 iterations.
+>[INFO] topicmodel - Sample p3a_equal_err10_s20270205: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p3a_skew_perfect_s1: 12 topics fitted to 271000000 k-mers in 9025 iterations.
+>[INFO] topicmodel - Sample p3a_skew_perfect_s1360937: 12 topics fitted to 271000000 k-mers in 7333 iterations.
+>[INFO] topicmodel - Sample p3a_skew_perfect_s20270205: 12 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] topicmodel - Sample p3a_skew_perfect_s20270205: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] topicmodel - Sample p3a_skew_err10_s1: 103 topics fitted to 10444265 k-mers in 136 iterations.
+>[INFO] topicmodel - Sample p3a_skew_err10_s1: 6 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p3a_skew_err10_s1360937: 112 topics fitted to 10450170 k-mers in 118 iterations.
+>[INFO] topicmodel - Sample p3a_skew_err10_s1360937: 6 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p3a_skew_err10_s20270205: 101 topics fitted to 10438400 k-mers in 195 iterations.
+>[INFO] topicmodel - Sample p3a_skew_err10_s20270205: 5 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p3b_equal_perfect_s1: 12 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] topicmodel - Sample p3b_equal_perfect_s1: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] topicmodel - Sample p3b_equal_perfect_s1360937: 12 topics fitted to 271000000 k-mers in 9539 iterations.
+>[INFO] topicmodel - Sample p3b_equal_perfect_s20270205: 12 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] topicmodel - Sample p3b_equal_perfect_s20270205: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] topicmodel - Sample p3b_equal_err10_s1: 115 topics fitted to 10434434 k-mers in 253 iterations.
+>[INFO] topicmodel - Sample p3b_equal_err10_s1: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p3b_equal_err10_s1360937: 112 topics fitted to 10424001 k-mers in 189 iterations.
+>[INFO] topicmodel - Sample p3b_equal_err10_s1360937: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Sample p3b_equal_err10_s20270205: 117 topics fitted to 10429968 k-mers in 130 iterations.
+>[INFO] topicmodel - Sample p3b_equal_err10_s20270205: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] topicmodel - Making topicmodel took 237 s
+>[INFO] topicmodelcsv - Making topicmodelcsv took 238 s
+>[INFO] loadftkmergenomepathcounts - Making loadftkmergenomepathcounts took 35 s
+>[INFO] loadftdb - Total heap size before making: 6064 MB
+>[INFO] loadftdb - Used heap size before making: 3502 MB
+>[INFO] loadftdb - Max heap size before making: 24576 MB
+loadftdb   0% [                                   ]      32768/3402006954 bytes (0:00:00 / 0:00:30) loadftdb   2% [                                   ]   94863360/3402006954 bytes (0:00:01 / 0:00:33) loadftdb   6% [==                                 ]  217415680/3402006954 bytes (0:00:02 / 0:00:28) loadftdb  10% [===                                ]  342392832/3402006954 bytes (0:00:03 / 0:00:24) loadftdb  13% [====                               ]  463110144/3402006954 bytes (0:00:04 / 0:00:23) loadftdb  17% [======                             ]  584384512/3402006954 bytes (0:00:05 / 0:00:22) loadftdb  20% [=======                            ]  707067904/3402006954 bytes (0:00:06 / 0:00:21) loadftdb  24% [========                           ]  828440576/3402006954 bytes (0:00:07 / 0:00:20) loadftdb  27% [=========                          ]  952369152/3402006954 bytes (0:00:08 / 0:00:19) loadftdb  31% [===========                        ] 1074200576/3402006954 bytes (0:00:09 / 0:00:18) loadftdb  35% [============                       ] 1200095232/3402006954 bytes (0:00:10 / 0:00:17) loadftdb  38% [=============                      ] 1319927808/3402006954 bytes (0:00:11 / 0:00:16) loadftdb  42% [==============                     ] 1440055296/3402006954 bytes (0:00:12 / 0:00:15) loadftdb  45% [================                   ] 1557004288/3402006954 bytes (0:00:13 / 0:00:14) loadftdb  49% [=================                  ] 1680769024/3402006954 bytes (0:00:14 / 0:00:13) loadftdb  52% [==================                 ] 1802665984/3402006954 bytes (0:00:15 / 0:00:12) loadftdb  56% [===================                ] 1920532480/3402006954 bytes (0:00:16 / 0:00:11) loadftdb  60% [=====================              ] 2043019264/3402006954 bytes (0:00:17 / 0:00:10) loadftdb  63% [======================             ] 2169438208/3402006954 bytes (0:00:18 / 0:00:09) loadftdb  67% [=======================            ] 2293596160/3402006954 bytes (0:00:19 / 0:00:08) loadftdb  70% [========================           ] 2412019712/3402006954 bytes (0:00:20 / 0:00:07) loadftdb  74% [=========================          ] 2527100928/3402006954 bytes (0:00:21 / 0:00:06) loadftdb  77% [===========================        ] 2643492864/3402006954 bytes (0:00:22 / 0:00:06) loadftdb  81% [============================       ] 2761555968/3402006954 bytes (0:00:23 / 0:00:05) loadftdb  84% [=============================      ] 2877292544/3402006954 bytes (0:00:24 / 0:00:04) loadftdb  87% [==============================     ] 2968977408/3402006954 bytes (0:00:25 / 0:00:03) loadftdb  90% [===============================    ] 3082518528/3402006954 bytes (0:00:26 / 0:00:02) loadftdb  93% [================================   ] 3196256256/3402006954 bytes (0:00:27 / 0:00:01) loadftdb  97% [================================== ] 3310157824/3402006954 bytes (0:00:28 / 0:00:00) loadftdb 100% [===================================] 3402006954/3402006954 bytes (0:00:28 / 0:00:00) loadftdb 100% [===================================] 3402006954/3402006954 bytes (0:00:28 / 0:00:00) 
+>[INFO] loadftdb - Total heap size after making: 11824 MB
+>[INFO] loadftdb - Used heap size after making: 6960 MB
+>[INFO] loadftdb - Max heap size after making: 24576 MB
+>[INFO] loadftdb - Making loadftdb took 28 s
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/41194089 bytes (0:00:00 / 0:46:48) ftmatchres  32% [===========                          ] 13271069/41194089 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 25133085/41194089 bytes (0:00:02 / 0:00:01) ftmatchres  93% [==================================   ] 38535197/41194089 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41194089/41194089 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41194089/41194089 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41194089
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]    32797/41174801 bytes (0:00:00 / 0:00:04) ftmatchres  32% [===========                          ] 13303837/41174801 bytes (0:00:01 / 0:00:02) ftmatchres  62% [=======================              ] 25690141/41174801 bytes (0:00:02 / 0:00:01) ftmatchres  95% [===================================  ] 39125021/41174801 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41174801/41174801 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41174801/41174801 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41174801
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82368890
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/41155621 bytes (0:00:00 / 1:16:05) ftmatchres  31% [===========                          ] 12910621/41155621 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 25264157/41155621 bytes (0:00:02 / 0:00:01) ftmatchres  92% [==================================   ] 37879837/41155621 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41155621/41155621 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41155621/41155621 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41155621
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/41149536 bytes (0:00:00 / 0:34:45) ftmatchres  32% [===========                          ] 13238301/41149536 bytes (0:00:01 / 0:00:02) ftmatchres  59% [======================               ] 24543261/41149536 bytes (0:00:02 / 0:00:01) ftmatchres  89% [=================================    ] 36962333/41149536 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41149536/41149536 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41149536/41149536 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41149536
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82305157
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/41185156 bytes (0:00:00 / 1:10:12) ftmatchres  30% [===========                          ] 12419101/41185156 bytes (0:00:01 / 0:00:02) ftmatchres  58% [=====================                ] 24150045/41185156 bytes (0:00:02 / 0:00:01) ftmatchres  90% [=================================    ] 37290013/41185156 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41185156/41185156 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41185156/41185156 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41185156
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/41169533 bytes (0:00:00 / 0:34:45) ftmatchres  32% [===========                          ] 13336605/41169533 bytes (0:00:01 / 0:00:02) ftmatchres  63% [=======================              ] 26181661/41169533 bytes (0:00:02 / 0:00:01) ftmatchres  96% [===================================  ] 39714845/41169533 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41169533/41169533 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41169533/41169533 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_perfect_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41169533
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82354689
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79300952 bytes (0:00:00 / 1:34:04) ftmatchres  28% [==========                           ] 22347805/79300952 bytes (0:00:01 / 0:00:02) ftmatchres  56% [====================                 ] 44466205/79300952 bytes (0:00:02 / 0:00:01) ftmatchres  85% [===============================      ] 67534877/79300952 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79300952/79300952 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79300952/79300952 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79300952
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79300692 bytes (0:00:00 / 0:31:05) ftmatchres  30% [===========                          ] 24543261/79300692 bytes (0:00:01 / 0:00:02) ftmatchres  59% [=====================                ] 47054877/79300692 bytes (0:00:02 / 0:00:01) ftmatchres  88% [================================     ] 70483997/79300692 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79300692/79300692 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79300692/79300692 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79300692
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158601644
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79305520 bytes (0:00:00 / 1:46:49) ftmatchres  28% [==========                           ] 22839325/79305520 bytes (0:00:01 / 0:00:02) ftmatchres  57% [=====================                ] 45449245/79305520 bytes (0:00:02 / 0:00:01) ftmatchres  86% [===============================      ] 68255773/79305520 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79305520/79305520 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79305520/79305520 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79305520
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79292945 bytes (0:00:00 / 1:16:04) ftmatchres  28% [==========                           ] 22937629/79292945 bytes (0:00:01 / 0:00:02) ftmatchres  58% [=====================                ] 46497821/79292945 bytes (0:00:02 / 0:00:01) ftmatchres  87% [================================     ] 69238813/79292945 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79292945/79292945 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79292945/79292945 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79292945
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158598465
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79299079 bytes (0:00:00 / 1:11:36) ftmatchres  27% [==========                           ] 22118429/79299079 bytes (0:00:01 / 0:00:02) ftmatchres  56% [====================                 ] 44892189/79299079 bytes (0:00:02 / 0:00:01) ftmatchres  84% [===============================      ] 67239965/79299079 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79299079/79299079 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79299079/79299079 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79299079
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79298224 bytes (0:00:00 / 0:52:05) ftmatchres  29% [==========                           ] 23330845/79298224 bytes (0:00:01 / 0:00:02) ftmatchres  59% [======================               ] 47153181/79298224 bytes (0:00:02 / 0:00:01) ftmatchres  88% [================================     ] 69828637/79298224 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79298224/79298224 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79298224/79298224 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p2_skew_b_err10_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79298224
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158597303
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/41317697 bytes (0:00:00 / 1:09:39) ftmatchres  31% [===========                          ] 12943389/41317697 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 25493533/41317697 bytes (0:00:02 / 0:00:01) ftmatchres  94% [==================================   ] 38895645/41317697 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41317697/41317697 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41317697/41317697 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41317697
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/41294018 bytes (0:00:00 / 0:53:12) ftmatchres  30% [===========                          ] 12648477/41294018 bytes (0:00:01 / 0:00:02) ftmatchres  60% [======================               ] 24936477/41294018 bytes (0:00:02 / 0:00:01) ftmatchres  92% [==================================   ] 38338589/41294018 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41294018/41294018 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41294018/41294018 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41294018
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82611715
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/41259738 bytes (0:00:00 / 0:18:41) ftmatchres  31% [===========                          ] 13041693/41259738 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 25329693/41259738 bytes (0:00:02 / 0:00:01) ftmatchres  93% [==================================   ] 38731805/41259738 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41259738/41259738 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41259738/41259738 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41259738
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/41251119 bytes (0:00:00 / 0:43:32) ftmatchres  32% [===========                          ] 13336605/41251119 bytes (0:00:01 / 0:00:02) ftmatchres  62% [=======================              ] 25690141/41251119 bytes (0:00:02 / 0:00:01) ftmatchres  95% [===================================  ] 39190557/41251119 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41251119/41251119 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41251119/41251119 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41251119
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82510857
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/41312017 bytes (0:00:00 / 0:59:54) ftmatchres  31% [===========                          ] 12845085/41312017 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 25231389/41312017 bytes (0:00:02 / 0:00:01) ftmatchres  93% [==================================   ] 38633501/41312017 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41312017/41312017 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41312017/41312017 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41312017
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/41288229 bytes (0:00:00 / 0:41:32) ftmatchres  31% [===========                          ] 13172765/41288229 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 25362461/41288229 bytes (0:00:02 / 0:00:01) ftmatchres  94% [==================================   ] 38862877/41288229 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41288229/41288229 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41288229/41288229 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_perfect_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41288229
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82600246
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79302156 bytes (0:00:00 / 1:18:55) ftmatchres  28% [==========                           ] 22609949/79302156 bytes (0:00:01 / 0:00:02) ftmatchres  56% [====================                 ] 44433437/79302156 bytes (0:00:02 / 0:00:01) ftmatchres  84% [===============================      ] 66617373/79302156 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79302156/79302156 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79302156/79302156 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79302156
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79304973 bytes (0:00:00 / 0:40:37) ftmatchres  28% [==========                           ] 22249501/79304973 bytes (0:00:01 / 0:00:02) ftmatchres  56% [====================                 ] 44761117/79304973 bytes (0:00:02 / 0:00:01) ftmatchres  86% [===============================      ] 68583453/79304973 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79304973/79304973 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79304973/79304973 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79304973
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158607129
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79302295 bytes (0:00:00 / 2:15:26) ftmatchres  28% [==========                           ] 22839325/79302295 bytes (0:00:01 / 0:00:02) ftmatchres  63% [=======================              ] 50397213/79302295 bytes (0:00:02 / 0:00:01) ftmatchres  91% [=================================    ] 72581149/79302295 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79302295/79302295 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79302295/79302295 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79302295
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79303098 bytes (0:00:00 / 0:53:28) ftmatchres  29% [==========                           ] 23232541/79303098 bytes (0:00:01 / 0:00:02) ftmatchres  58% [=====================                ] 46039069/79303098 bytes (0:00:02 / 0:00:01) ftmatchres  87% [================================     ] 69107741/79303098 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79303098/79303098 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79303098/79303098 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79303098
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158605393
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79308794 bytes (0:00:00 / 1:19:38) ftmatchres  27% [==========                           ] 22052893/79308794 bytes (0:00:01 / 0:00:02) ftmatchres  57% [=====================                ] 45907997/79308794 bytes (0:00:02 / 0:00:01) ftmatchres  87% [================================     ] 69599261/79308794 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79308794/79308794 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79308794/79308794 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79308794
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79305395 bytes (0:00:00 / 1:22:09) ftmatchres  28% [==========                           ] 22773789/79305395 bytes (0:00:01 / 0:00:02) ftmatchres  59% [=====================                ] 46825501/79305395 bytes (0:00:02 / 0:00:01) ftmatchres  87% [================================     ] 69173277/79305395 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79305395/79305395 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79305395/79305395 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_equal_err10_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79305395
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158614189
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/43002865 bytes (0:00:00 / 1:00:59) ftmatchres  31% [===========                          ] 13467677/43002865 bytes (0:00:01 / 0:00:02) ftmatchres  63% [=======================              ] 27099165/43002865 bytes (0:00:02 / 0:00:01) ftmatchres  94% [==================================   ] 40599581/43002865 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 43002865/43002865 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 43002865/43002865 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 43002865
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/42937637 bytes (0:00:00 / 0:46:53) ftmatchres  29% [==========                           ] 12484637/42937637 bytes (0:00:01 / 0:00:02) ftmatchres  60% [======================               ] 26083357/42937637 bytes (0:00:02 / 0:00:01) ftmatchres  91% [=================================    ] 39419933/42937637 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 42937637/42937637 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 42937637/42937637 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 42937637
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 85940502
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/42969930 bytes (0:00:00 / 0:34:28) ftmatchres  30% [===========                          ] 13238301/42969930 bytes (0:00:01 / 0:00:02) ftmatchres  62% [=======================              ] 26804253/42969930 bytes (0:00:02 / 0:00:01) ftmatchres  93% [==================================   ] 40337437/42969930 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 42969930/42969930 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 42969930/42969930 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 42969930
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/42913700 bytes (0:00:00 / 1:36:20) ftmatchres  30% [===========                          ] 13041693/42913700 bytes (0:00:01 / 0:00:02) ftmatchres  62% [======================               ] 26673181/42913700 bytes (0:00:02 / 0:00:01) ftmatchres  92% [==================================   ] 39845917/42913700 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 42913700/42913700 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 42913700/42913700 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 42913700
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 85883630
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/43038711 bytes (0:00:00 / 0:20:05) ftmatchres  32% [===========                          ] 13828125/43038711 bytes (0:00:01 / 0:00:02) ftmatchres  64% [=======================              ] 27590685/43038711 bytes (0:00:02 / 0:00:01) ftmatchres  95% [===================================  ] 41123869/43038711 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 43038711/43038711 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 43038711/43038711 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 43038711
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/42977072 bytes (0:00:00 / 0:18:09) ftmatchres  31% [===========                          ] 13697053/42977072 bytes (0:00:01 / 0:00:02) ftmatchres  64% [=======================              ] 27852829/42977072 bytes (0:00:02 / 0:00:01) ftmatchres  96% [===================================  ] 41418781/42977072 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 42977072/42977072 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 42977072/42977072 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_perfect_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 42977072
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 86015783
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79620993 bytes (0:00:00 / 0:27:44) ftmatchres  30% [===========                          ] 23986205/79620993 bytes (0:00:01 / 0:00:02) ftmatchres  58% [=====================                ] 46530589/79620993 bytes (0:00:02 / 0:00:01) ftmatchres  87% [================================     ] 69566493/79620993 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79620993/79620993 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79620993/79620993 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79620993
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79616950 bytes (0:00:00 / 1:13:10) ftmatchres  28% [==========                           ] 22511645/79616950 bytes (0:00:01 / 0:00:02) ftmatchres  55% [====================                 ] 44269597/79616950 bytes (0:00:02 / 0:00:01) ftmatchres  86% [===============================      ] 68845597/79616950 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79616950/79616950 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79616950/79616950 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79616950
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 159237943
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79619364 bytes (0:00:00 / 3:06:32) ftmatchres  29% [==========                           ] 23429149/79619364 bytes (0:00:01 / 0:00:02) ftmatchres  58% [=====================                ] 46858269/79619364 bytes (0:00:02 / 0:00:01) ftmatchres  86% [================================     ] 69009437/79619364 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79619364/79619364 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79619364/79619364 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79619364
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79610667 bytes (0:00:00 / 0:55:49) ftmatchres  28% [==========                           ] 22675485/79610667 bytes (0:00:01 / 0:00:02) ftmatchres  56% [=====================                ] 45187101/79610667 bytes (0:00:02 / 0:00:01) ftmatchres  86% [================================     ] 69009437/79610667 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79610667/79610667 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79610667/79610667 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79610667
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 159230031
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79627513 bytes (0:00:00 / 0:43:07) ftmatchres  28% [==========                           ] 22904861/79627513 bytes (0:00:01 / 0:00:02) ftmatchres  58% [=====================                ] 46432285/79627513 bytes (0:00:02 / 0:00:01) ftmatchres  86% [================================     ] 69009437/79627513 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79627513/79627513 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79627513/79627513 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79627513
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79611121 bytes (0:00:00 / 1:49:58) ftmatchres  28% [==========                           ] 22872093/79611121 bytes (0:00:01 / 0:00:02) ftmatchres  57% [=====================                ] 45940765/79611121 bytes (0:00:02 / 0:00:01) ftmatchres  87% [================================     ] 69992477/79611121 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79611121/79611121 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79611121/79611121 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3a_skew_err10_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79611121
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 159238634
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/41275684 bytes (0:00:00 / 0:49:38) ftmatchres  31% [===========                          ] 13172765/41275684 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 25362461/41275684 bytes (0:00:02 / 0:00:01) ftmatchres  93% [==================================   ] 38666269/41275684 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41275684/41275684 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41275684/41275684 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41275684
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/41256441 bytes (0:00:00 / 0:35:03) ftmatchres  33% [============                         ] 13697053/41256441 bytes (0:00:01 / 0:00:02) ftmatchres  65% [========================             ] 27164701/41256441 bytes (0:00:02 / 0:00:01) ftmatchres  98% [==================================== ] 40828957/41256441 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41256441/41256441 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41256441/41256441 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41256441
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82532125
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/41241186 bytes (0:00:00 / 0:40:10) ftmatchres  29% [==========                           ] 12255261/41241186 bytes (0:00:01 / 0:00:02) ftmatchres  57% [=====================                ] 23789597/41241186 bytes (0:00:02 / 0:00:01) ftmatchres  88% [================================     ] 36536349/41241186 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41241186/41241186 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41241186/41241186 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41241186
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/41234186 bytes (0:00:00 / 0:56:45) ftmatchres  31% [===========                          ] 13107229/41234186 bytes (0:00:01 / 0:00:02) ftmatchres  60% [======================               ] 25002013/41234186 bytes (0:00:02 / 0:00:01) ftmatchres  92% [==================================   ] 38076445/41234186 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41234186/41234186 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41234186/41234186 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41234186
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82475372
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/41273031 bytes (0:00:00 / 0:42:49) ftmatchres  33% [============                         ] 13631517/41273031 bytes (0:00:01 / 0:00:02) ftmatchres  62% [=======================              ] 25821213/41273031 bytes (0:00:02 / 0:00:01) ftmatchres  96% [===================================  ] 39944221/41273031 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41273031/41273031 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41273031/41273031 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41273031
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/41258362 bytes (0:00:00 / 0:27:18) ftmatchres  32% [============                         ] 13500445/41258362 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 25460765/41258362 bytes (0:00:02 / 0:00:01) ftmatchres  94% [==================================   ] 38895645/41258362 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41258362/41258362 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 41258362/41258362 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_perfect_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 41258362
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 82531393
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79304664 bytes (0:00:00 / 0:39:43) ftmatchres  29% [==========                           ] 23101469/79304664 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 48431133/79304664 bytes (0:00:02 / 0:00:01) ftmatchres  89% [=================================    ] 71368733/79304664 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79304664/79304664 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79304664/79304664 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79304664
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79301463 bytes (0:00:00 / 0:53:22) ftmatchres  29% [==========                           ] 23232541/79301463 bytes (0:00:01 / 0:00:02) ftmatchres  59% [=====================                ] 47054877/79301463 bytes (0:00:02 / 0:00:01) ftmatchres  88% [================================     ] 70254621/79301463 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79301463/79301463 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79301463/79301463 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79301463
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158606127
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79303806 bytes (0:00:00 / 1:39:39) ftmatchres  31% [===========                          ] 24608797/79303806 bytes (0:00:01 / 0:00:02) ftmatchres  61% [======================               ] 48562205/79303806 bytes (0:00:02 / 0:00:01) ftmatchres  91% [=================================    ] 72744989/79303806 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79303806/79303806 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79303806/79303806 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79303806
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79293725 bytes (0:00:00 / 0:25:42) ftmatchres  29% [==========                           ] 23527453/79293725 bytes (0:00:01 / 0:00:02) ftmatchres  60% [======================               ] 48136221/79293725 bytes (0:00:02 / 0:00:01) ftmatchres  89% [=================================    ] 71139357/79293725 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79293725/79293725 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79293725/79293725 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s1360937/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79293725
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158597531
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] fastqreader - Number of consumer threads: 19
+>[INFO] fastqreader - Processing fastq file (1/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R1.fastq.gz
+ftmatchres   0% [                                     ]       29/79299708 bytes (0:00:00 / 0:59:11) ftmatchres  28% [==========                           ] 22642717/79299708 bytes (0:00:01 / 0:00:02) ftmatchres  63% [=======================              ] 49971229/79299708 bytes (0:00:02 / 0:00:01) ftmatchres  92% [==================================   ] 73236509/79299708 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79299708/79299708 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79299708/79299708 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R1.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79299708
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - Processing fastq file (2/2): Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R2.fastq.gz
+ftmatchres   0% [                                     ]       29/79296742 bytes (0:00:00 / 0:42:54) ftmatchres  29% [==========                           ] 23461917/79296742 bytes (0:00:01 / 0:00:02) ftmatchres  60% [======================               ] 47677469/79296742 bytes (0:00:02 / 0:00:01) ftmatchres  89% [=================================    ] 71270429/79296742 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79296742/79296742 bytes (0:00:03 / 0:00:00) ftmatchres 100% [=====================================] 79296742/79296742 bytes (0:00:03 / 0:00:00) 
+>[INFO] fastqreader - Done with fastq: Streaming File: /data/projects/viral/tests/runs/p3b_equal_err10_s20270205/reads_R2.fastq.gz
+>[INFO] fastqreader - Hours: 0.0
+>[INFO] fastqreader - Bytes: 79296742
+>[INFO] fastqreader - Reads: 500000
+>[INFO] fastqreader - All done with fastqs.
+>[INFO] fastqreader - Total hours: 0.0
+>[INFO] fastqreader - Total bytes: 158596450
+>[INFO] fastqreader - Total reads: 1000000
+>[INFO] ftmatchres - Making ftmatchres took 175 s
+>[INFO] fttopicmodel - Sample p2_skew_b_perfect_s1: 25 topics fitted to 271000000 k-mers in 102 iterations.
+>[INFO] fttopicmodel - Sample p2_skew_b_perfect_s1: 12 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p2_skew_b_perfect_s1360937: 25 topics fitted to 271000000 k-mers in 101 iterations.
+>[INFO] fttopicmodel - Sample p2_skew_b_perfect_s1360937: 12 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p2_skew_b_perfect_s20270205: 25 topics fitted to 271000000 k-mers in 101 iterations.
+>[INFO] fttopicmodel - Sample p2_skew_b_perfect_s20270205: 12 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p2_skew_b_err10_s1: 131 topics fitted to 10445732 k-mers in 285 iterations.
+>[INFO] fttopicmodel - Sample p2_skew_b_err10_s1: 58 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p2_skew_b_err10_s1360937: 118 topics fitted to 10426823 k-mers in 809 iterations.
+>[INFO] fttopicmodel - Sample p2_skew_b_err10_s1360937: 58 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p2_skew_b_err10_s20270205: 127 topics fitted to 10432741 k-mers in 114 iterations.
+>[INFO] fttopicmodel - Sample p2_skew_b_err10_s20270205: 60 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_equal_perfect_s1: 25 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] fttopicmodel - Sample p3a_equal_perfect_s1: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] fttopicmodel - Sample p3a_equal_perfect_s1: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_equal_perfect_s1360937: 25 topics fitted to 271000000 k-mers in 6597 iterations.
+>[INFO] fttopicmodel - Sample p3a_equal_perfect_s1360937: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_equal_perfect_s20270205: 25 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] fttopicmodel - Sample p3a_equal_perfect_s20270205: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] fttopicmodel - Sample p3a_equal_perfect_s20270205: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_equal_err10_s1: 128 topics fitted to 10439280 k-mers in 176 iterations.
+>[INFO] fttopicmodel - Sample p3a_equal_err10_s1: 58 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_equal_err10_s1360937: 126 topics fitted to 10433526 k-mers in 102 iterations.
+>[INFO] fttopicmodel - Sample p3a_equal_err10_s1360937: 62 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_equal_err10_s20270205: 124 topics fitted to 10416608 k-mers in 420 iterations.
+>[INFO] fttopicmodel - Sample p3a_equal_err10_s20270205: 60 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_skew_perfect_s1: 25 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] fttopicmodel - Sample p3a_skew_perfect_s1: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] fttopicmodel - Sample p3a_skew_perfect_s1: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_skew_perfect_s1360937: 25 topics fitted to 271000000 k-mers in 6662 iterations.
+>[INFO] fttopicmodel - Sample p3a_skew_perfect_s1360937: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_skew_perfect_s20270205: 25 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] fttopicmodel - Sample p3a_skew_perfect_s20270205: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] fttopicmodel - Sample p3a_skew_perfect_s20270205: 7 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_skew_err10_s1: 119 topics fitted to 10444265 k-mers in 101 iterations.
+>[INFO] fttopicmodel - Sample p3a_skew_err10_s1: 40 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_skew_err10_s1360937: 126 topics fitted to 10450170 k-mers in 105 iterations.
+>[INFO] fttopicmodel - Sample p3a_skew_err10_s1360937: 37 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3a_skew_err10_s20270205: 115 topics fitted to 10438400 k-mers in 357 iterations.
+>[INFO] fttopicmodel - Sample p3a_skew_err10_s20270205: 38 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3b_equal_perfect_s1: 25 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] fttopicmodel - Sample p3b_equal_perfect_s1: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] fttopicmodel - Sample p3b_equal_perfect_s1: 8 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3b_equal_perfect_s1360937: 25 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] fttopicmodel - Sample p3b_equal_perfect_s1360937: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] fttopicmodel - Sample p3b_equal_perfect_s1360937: 8 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3b_equal_perfect_s20270205: 25 topics fitted to 271000000 k-mers in 10000 iterations.
+>[WARN] fttopicmodel - Sample p3b_equal_perfect_s20270205: the fit did not converge within 10000 iterations, which near-identical topics cause. Its last estimate is used.
+>[INFO] fttopicmodel - Sample p3b_equal_perfect_s20270205: 8 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3b_equal_err10_s1: 125 topics fitted to 10434434 k-mers in 265 iterations.
+>[INFO] fttopicmodel - Sample p3b_equal_err10_s1: 58 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3b_equal_err10_s1360937: 113 topics fitted to 10424001 k-mers in 520 iterations.
+>[INFO] fttopicmodel - Sample p3b_equal_err10_s1360937: 58 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Sample p3b_equal_err10_s20270205: 126 topics fitted to 10429968 k-mers in 128 iterations.
+>[INFO] fttopicmodel - Sample p3b_equal_err10_s20270205: 60 admitted nodes are no topics, every genome beneath them having a topic of its own.
+>[INFO] fttopicmodel - Making fttopicmodel took 241 s
+>[INFO] fttopicmodelcsv - Making fttopicmodelcsv took 242 s
+[INFO] internalgoal - Making internalgoal took 0 s
+Done with target make for goals [topicmodelcsv, fttopicmodelcsv]

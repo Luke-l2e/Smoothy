@@ -1,0 +1,17 @@
+100.00	498211	0	R	1	root
+100.00	498211	0	R1	10239	  Viruses
+100.00	498211	0	R2	2732004	    Varidnaviria
+100.00	498211	0	K	2732005	      Bamfordvirae
+100.00	498211	0	P	2732008	        Preplasmiviricota
+100.00	498211	0	P1	3412694	          Polisuviricotina
+100.00	498211	0	C	3412727	            Pharingeaviricetes
+100.00	498211	0	O	2732559	              Rowavirales
+100.00	498211	0	F	10508	                Adenoviridae
+100.00	498211	0	G	10509	                  Mastadenovirus
+99.98	498123	498123	S	3241444	                    Mastadenovirus rhinolophidae
+0.00	20	20	S	3241429	                    Mastadenovirus longumcaudae
+0.00	19	19	S	3241425	                    Mastadenovirus exoticum
+0.00	17	17	S	3241441	                    Mastadenovirus porcustertium
+0.00	12	12	S	3241420	                    Mastadenovirus dominans
+0.00	10	10	S	3241415	                    Mastadenovirus chlorocebi
+0.00	10	10	S	3241445	                    Mastadenovirus russelli

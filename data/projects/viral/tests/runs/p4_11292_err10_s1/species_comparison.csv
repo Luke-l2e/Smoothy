@@ -1,0 +1,2 @@
+species;name;truth read;naive renorm. read;naive read;FT naive renorm. read;FT naive read;unweighted read;FT unweighted read;Kraken2 renorm. read;Kraken2 read;Bracken renorm. read;Bracken read
+11292;Lyssavirus rabies;1.0;0.9994060483601678;0.9992938736076381;0.9994060483601678;0.9992938736076381;0.99959233;0.99960602;0.9996608407536961;0.9994462257071658;0.99985;0.9994462257071658

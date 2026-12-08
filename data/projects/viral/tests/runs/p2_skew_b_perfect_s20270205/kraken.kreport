@@ -1,0 +1,32 @@
+100.00	500000	0	R	1	root
+100.00	500000	0	R1	10239	  Viruses
+ 65.62	328124	0	R2	2731341	    Duplodnaviria
+ 65.62	328124	0	K	2731360	      Heunggongvirae
+ 32.81	164062	0	P	2731361	        Peploviricota
+ 32.81	164062	0	C	2731363	          Herviviricetes
+ 32.81	164062	0	O	548681	            Herpesvirales
+ 32.81	164062	0	F	3044472	              Orthoherpesviridae
+ 32.81	164062	0	F1	10374	                Gammaherpesvirinae
+ 32.81	164062	0	G	10375	                  Lymphocryptovirus
+ 32.81	164062	0	S	3050299	                    Lymphocryptovirus humangamma4
+ 32.81	164062	30433	S1	10376	                      human gammaherpesvirus 4
+ 26.73	133629	133629	S2	12509	                        Human herpesvirus 4 type 2
+ 32.81	164062	0	P	2731618	        Uroviricota
+ 32.81	164062	0	C	2731619	          Caudoviricetes
+ 32.81	164062	0	G	2843463	            Takahashivirus
+ 32.81	164062	53698	S	10683	              Takahashivirus PBS1
+ 21.02	105096	105096	S1	1815509	                Bacillus phage AR9
+  1.05	5268	5268	S1	2884423	                Bacillus phage PBS1
+ 34.38	171876	0	R2	2732004	    Varidnaviria
+ 34.38	171876	0	K	2732005	      Bamfordvirae
+ 34.38	171876	0	P	2732008	        Preplasmiviricota
+ 34.38	171876	0	P1	3412694	          Polisuviricotina
+ 34.38	171876	0	C	3412727	            Pharingeaviricetes
+ 34.38	171876	0	O	2732559	              Rowavirales
+ 34.38	171876	0	F	10508	                Adenoviridae
+ 34.38	171876	0	G	10509	                  Mastadenovirus
+ 34.38	171876	0	S	3241444	                    Mastadenovirus rhinolophidae
+ 34.38	171876	22410	S1	2015370	                      Bat mastadenovirus C
+ 27.13	135663	135663	S2	1788432	                        Bat mastadenovirus WIV10
+  1.46	7303	7303	S2	1788433	                        Bat mastadenovirus WIV11
+  1.30	6500	6500	S2	1788436	                        Bat mastadenovirus WIV9

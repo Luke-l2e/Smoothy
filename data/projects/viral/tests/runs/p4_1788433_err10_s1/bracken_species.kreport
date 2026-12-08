@@ -1,0 +1,14 @@
+100.00	498124	0	R	1	root
+100.00	498124	0	R1	10239	  Viruses
+100.00	498124	0	R2	2732004	    Varidnaviria
+100.00	498124	0	K	2732005	      Bamfordvirae
+100.00	498124	0	P	2732008	        Preplasmiviricota
+100.00	498124	0	P1	3412694	          Polisuviricotina
+100.00	498124	0	C	3412727	            Pharingeaviricetes
+100.00	498124	0	O	2732559	              Rowavirales
+100.00	498124	0	F	10508	                Adenoviridae
+100.00	498124	0	G	10509	                  Mastadenovirus
+99.99	498089	498089	S	3241444	                    Mastadenovirus rhinolophidae
+0.00	15	15	S	3241425	                    Mastadenovirus exoticum
+0.00	10	10	S	3241436	                    Mastadenovirus ovisoctavum
+0.00	10	10	S	3241429	                    Mastadenovirus longumcaudae

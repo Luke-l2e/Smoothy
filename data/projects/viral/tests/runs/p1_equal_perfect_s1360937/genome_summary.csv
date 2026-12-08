@@ -1,0 +1,7 @@
+sample;method;l1 read;l1 org;not at genome read;not at genome org;fp read;fp org;mape kmer;mape org
+p1_equal_perfect_s1360937;naive renorm.;0.0;0.0;0.0;0.0;0;0;0.0;0.0
+p1_equal_perfect_s1360937;naive;0.0;0.0;0.0;0.0;0;0;0.0;0.0
+p1_equal_perfect_s1360937;FT naive renorm.;0.0;0.0;0.0;0.0;0;0;0.0;0.0
+p1_equal_perfect_s1360937;FT naive;0.0;0.0;0.0;0.0;0;0;0.0;0.0
+p1_equal_perfect_s1360937;unweighted;3.211999999996884e-05;0.000386924682313515;0.0;0.0;0;0;0.0032120032000868674;0.06740871652434817
+p1_equal_perfect_s1360937;FT unweighted;3.109999999997837e-05;0.00038723383161725147;0.0;0.0;0;0;0.003110003188084604;0.06738780552694441

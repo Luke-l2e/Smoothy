@@ -1,0 +1,16 @@
+100.00	498449	0	R	1	root
+100.00	498449	0	R1	10239	  Viruses
+100.00	498449	0	R2	2731341	    Duplodnaviria
+100.00	498449	0	K	2731360	      Heunggongvirae
+100.00	498449	0	P	2731361	        Peploviricota
+100.00	498449	0	C	2731363	          Herviviricetes
+100.00	498449	0	O	548681	            Herpesvirales
+100.00	498449	0	F	3044472	              Orthoherpesviridae
+100.00	498449	0	F1	10374	                Gammaherpesvirinae
+100.00	498449	0	G	10375	                  Lymphocryptovirus
+99.74	497145	497145	S	3050299	                    Lymphocryptovirus humangamma4
+0.10	475	475	S	3060174	                    Lymphocryptovirus macacinegamma13
+0.02	121	121	S	3050314	                    Lymphocryptovirus macacinegamma4
+0.12	622	622	S	3050311	                    Lymphocryptovirus macacinegamma10
+0.02	75	75	S	3050339	                    Lymphocryptovirus papiinegamma1
+0.00	10	10	S	3050289	                    Lymphocryptovirus gorillinegamma1

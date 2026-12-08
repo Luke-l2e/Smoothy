@@ -1,0 +1,288 @@
+  0.31	1573	1573	U	0	unclassified
+ 99.69	498427	0	R	1	root
+ 99.69	498427	9	R1	10239	  Viruses
+ 65.41	327046	0	R2	2731341	    Duplodnaviria
+ 65.41	327046	4	K	2731360	      Heunggongvirae
+ 32.71	163529	0	P	2731361	        Peploviricota
+ 32.71	163529	0	C	2731363	          Herviviricetes
+ 32.71	163529	0	O	548681	            Herpesvirales
+ 32.71	163529	1	F	3044472	              Orthoherpesviridae
+ 32.70	163524	1	F1	10374	                Gammaherpesvirinae
+ 32.70	163519	267	G	10375	                  Lymphocryptovirus
+ 32.62	163115	0	S	3050299	                    Lymphocryptovirus humangamma4
+ 32.62	163115	153594	S1	10376	                      human gammaherpesvirus 4
+  1.90	9521	9521	S2	12509	                        Human herpesvirus 4 type 2
+  0.01	44	0	S	3050314	                    Lymphocryptovirus macacinegamma4
+  0.01	44	44	S1	45455	                      Macacine gammaherpesvirus 4
+  0.01	35	0	S	3050311	                    Lymphocryptovirus macacinegamma10
+  0.01	35	35	S1	2560569	                      macacine gammaherpesvirus 10
+  0.01	34	0	S	3060174	                    Lymphocryptovirus macacinegamma13
+  0.01	34	34	S1	2341050	                      macacine gammaherpesvirus 13
+  0.00	20	0	S	3050339	                    Lymphocryptovirus papiinegamma1
+  0.00	20	20	S1	106332	                      Papiine gammaherpesvirus 1
+  0.00	2	0	S	3050250	                    Lymphocryptovirus callitrichinegamma3
+  0.00	2	2	S1	106331	                      callitrichine gammaherpesvirus 3
+  0.00	2	0	S	3050289	                    Lymphocryptovirus gorillinegamma1
+  0.00	2	2	S1	159604	                      gorilline gammaherpesvirus 1
+  0.00	2	0	G	548688	                  Percavirus
+  0.00	2	0	S	3060539	                    Percavirus rhinolophidgamma1
+  0.00	2	2	S1	2054179	                      Rhinolophus gammaherpesvirus 1
+  0.00	1	0	G	10379	                  Rhadinovirus
+  0.00	1	0	S	3050300	                    Rhadinovirus humangamma8
+  0.00	1	1	S1	37296	                      Human gammaherpesvirus 8
+  0.00	1	0	G	548687	                  Macavirus
+  0.00	1	0	S	3050332	                    Macavirus ovinegamma2
+  0.00	1	1	S1	10398	                      Ovine gammaherpesvirus 2
+  0.00	2	0	F1	10293	                Alphaherpesvirinae
+  0.00	1	0	G	10294	                  Simplexvirus
+  0.00	1	0	S	3050305	                    Simplexvirus macacinealpha1
+  0.00	1	1	S1	10325	                      Macacine alphaherpesvirus 1
+  0.00	1	0	G	10319	                  Varicellovirus
+  0.00	1	0	S	3050245	                    Varicellovirus bovinealpha5
+  0.00	1	1	S1	35244	                      Bovine alphaherpesvirus 5
+  0.00	2	0	F1	10357	                Betaherpesvirinae
+  0.00	1	0	G	10358	                  Cytomegalovirus
+  0.00	1	0	S	3050319	                    Cytomegalovirus mandrillinebeta1
+  0.00	1	0	S1	2560581	                      Mandrilline betaherpesvirus 1
+  0.00	1	1	S2	1654930	                        Mandrillus leucophaeus cytomegalovirus
+  0.00	1	0	G	2842996	                  Quwivirus
+  0.00	1	0	S	3050254	                    Quwivirus caviidbeta2
+  0.00	1	1	S1	33706	                      Caviid betaherpesvirus 2
+ 32.70	163513	0	P	2731618	        Uroviricota
+ 32.70	163513	4	C	2731619	          Caudoviricetes
+ 32.70	163488	0	G	2843463	            Takahashivirus
+ 32.70	163488	91882	S	10683	              Takahashivirus PBS1
+ 13.33	66655	66655	S1	2884423	                Bacillus phage PBS1
+  0.99	4951	4951	S1	1815509	                Bacillus phage AR9
+  0.00	4	0	O	3420545	            Pantevenvirales
+  0.00	3	0	F	2946160	              Kyanoviridae
+  0.00	1	0	G	3044869	                Zhoulongquanvirus
+  0.00	1	0	S	3060828	                  Zhoulongquanvirus esscess
+  0.00	1	1	S1	2588487	                    Synechococcus phage S-SCSM1
+  0.00	1	0	F1	2960609	                unclassified Kyanoviridae
+  0.00	1	1	S	1026955	                  Synechococcus phage S-CRM01
+  0.00	1	0	G	2948849	                Ormenosvirus
+  0.00	1	0	S	2956240	                  Ormenosvirus syn9
+  0.00	1	1	S1	382359	                    Synechococcus phage syn9
+  0.00	1	0	F	2946170	              Straboviridae
+  0.00	1	0	F1	1198136	                Tevenvirinae
+  0.00	1	0	G	2843399	                  Kanagawavirus
+  0.00	1	0	S	3060060	                    Kanagawavirus eclm
+  0.00	1	1	S1	2596709	                      Enterobacter phage vB_EhoM-IME523
+  0.00	2	0	F	2943001	            Casjensviridae
+  0.00	1	0	G	2560186	              Nazgulvirus
+  0.00	1	0	S	3431061	                Nazgulvirus bcepnazgul
+  0.00	1	0	S1	2560360	                  Burkholderia virus BcepNazgul
+  0.00	1	1	S2	242861	                    Burkholderia phage BcepNazgul
+  0.00	1	0	G	2943019	              Sharonstreetvirus
+  0.00	1	0	S	2956440	                Sharonstreetvirus A18P4
+  0.00	1	1	S1	2608321	                  Aeromonas phage vB_AhyS-A18P4
+  0.00	1	1	G	1982086	            Laroyevirus
+  0.00	1	0	F	2946161	            Madisaviridae
+  0.00	1	0	G	2948666	              Clampvirus
+  0.00	1	0	S	3427972	                Clampvirus italiense
+  0.00	1	0	S1	2955706	                  Clampvirus HHTV1
+  0.00	1	1	S2	1273750	                    Haloarcula hispanica tailed virus 1
+  0.00	1	0	G	2733127	            Rosemountvirus
+  0.00	1	0	S	2846128	              Rosemountvirus birk
+  0.00	1	1	S1	2713282	                Salmonella phage birk
+  0.00	1	0	O	1978007	            Crassvirales
+  0.00	1	0	F	2942963	              Crevaviridae
+  0.00	1	0	G	3700105	                Arseivirus
+  0.00	1	0	S	2956034	                  Arseivirus communis
+  0.00	1	1	S1	2986394	                    uncultured phage cr2_1
+  0.00	1	0	C1	2788787	            unclassified Caudoviricetes
+  0.00	1	1	S	929833	              Rhizobium phage RR1-A
+  0.00	1	0	C1	3152206	            Daemsvirinae
+  0.00	1	0	G	3152637	              Nanditavirus
+  0.00	1	0	S	3431037	                Nanditavirus nandita
+  0.00	1	1	S1	2419963	                  Arthrobacter phage Nandita
+  0.00	1	1	G	1623286	            Casadabanvirus
+  0.00	1	0	G	2843376	            Donellivirus
+  0.00	1	0	S	1084719	              Donellivirus gee
+  0.00	1	1	S1	2884420	                Bacillus phage G
+  0.00	1	0	F	3152113	            Chimalliviridae
+  0.00	1	0	G	3044715	              Ferozepurvirus
+  0.00	1	0	S	3059999	                Ferozepurvirus PS1
+  0.00	1	1	S1	2591406	                  Aeromonas phage PS1
+  0.00	1	0	C1	2946628	            Ceeclamvirinae
+  0.00	1	1	G	680114	              Bixzunavirus
+  0.00	1	0	F	2560065	            Herelleviridae
+  0.00	1	0	F1	2560071	              Brockvirinae
+  0.00	1	0	G	2732968	                Schiekvirus
+  0.00	1	0	S	3432281	                  Schiekvirus Efsszw1
+  0.00	1	1	S1	2419745	                    Enterococcus phage EfsSzw-1
+  0.00	1	0	G	1982566	            Tankvirus
+  0.00	1	0	S	1982567	              Tankvirus tank
+  0.00	1	1	S1	1772319	                Arthrobacter phage Tank
+  0.00	1	0	F	2731690	            Demerecviridae
+  0.00	1	0	F1	2732013	              Markadamsvirinae
+  0.00	1	0	G	2732017	                Epseptimavirus
+  0.00	1	0	S	2846132	                  Epseptimavirus fuchur
+  0.00	1	1	S1	2713299	                    Salmonella phage fuchur
+  0.00	1	0	C1	2946648	            Weiservirinae
+  0.00	1	0	G	2946797	              Anayavirus
+  0.00	1	0	S	2955344	                Anayavirus marshawn
+  0.00	1	1	S1	2652423	                  Mycobacterium phage Marshawn
+  0.00	1	0	C1	2732614	            Tybeckvirinae
+  0.00	1	1	G	2733162	              Maenadvirus
+ 34.27	171364	0	R2	2732004	    Varidnaviria
+ 34.27	171364	0	K	2732005	      Bamfordvirae
+ 34.27	171359	0	P	2732008	        Preplasmiviricota
+ 34.27	171359	0	P1	3412694	          Polisuviricotina
+ 34.27	171359	0	C	3412727	            Pharingeaviricetes
+ 34.27	171359	0	O	2732559	              Rowavirales
+ 34.27	171359	2	F	10508	                Adenoviridae
+ 34.27	171356	49	G	10509	                  Mastadenovirus
+ 34.25	171258	0	S	3241444	                    Mastadenovirus rhinolophidae
+ 34.25	171258	74285	S1	2015370	                      Bat mastadenovirus C
+ 16.73	83675	83675	S2	1788436	                        Bat mastadenovirus WIV9
+  1.40	7023	7023	S2	1788433	                        Bat mastadenovirus WIV11
+  1.25	6275	6275	S2	1788432	                        Bat mastadenovirus WIV10
+  0.00	5	0	S	3241425	                    Mastadenovirus exoticum
+  0.00	5	3	S1	130308	                      Human mastadenovirus E
+  0.00	2	2	S2	1123958	                        Chimpanzee adenovirus Y25
+  0.00	5	0	S	3241434	                    Mastadenovirus musauriti
+  0.00	5	0	S1	1146877	                      Bat mastadenovirus A
+  0.00	5	5	S2	2758098	                        bat adenovirus 3
+  0.00	4	0	S	3241447	                    Mastadenovirus simiae
+  0.00	4	0	S1	298334	                      Simian mastadenovirus A
+  0.00	4	4	S2	38420	                        Simian adenovirus 3
+  0.00	3	0	S	3241424	                    Mastadenovirus equidae
+  0.00	3	0	S1	129955	                      Equine mastadenovirus B
+  0.00	3	3	S2	67603	                        Equine adenovirus 2
+  0.00	3	0	S	3241406	                    Mastadenovirus blackbeardi
+  0.00	3	3	S1	108098	                      Human mastadenovirus B
+  0.00	3	0	S	3241441	                    Mastadenovirus porcustertium
+  0.00	3	3	S1	35265	                      Porcine adenovirus 3
+  0.00	3	0	S	3241420	                    Mastadenovirus dominans
+  0.00	3	2	S1	130310	                      Human mastadenovirus D
+  0.00	1	1	S2	651580	                        Human adenovirus 54
+  0.00	2	0	S	3241449	                    Mastadenovirus simuli
+  0.00	2	0	S1	1986022	                      Platyrrhini mastadenovirus A
+  0.00	2	2	S2	994672	                        Titi monkey adenovirus ECC-2011
+  0.00	2	0	S	3241445	                    Mastadenovirus russelli
+  0.00	2	0	S1	536079	                      Human mastadenovirus G
+  0.00	2	2	S2	310540	                        simian adenovirus 1
+  0.00	2	0	S	3241409	                    Mastadenovirus bostertium
+  0.00	2	2	S1	129950	                      Bovine mastadenovirus B
+  0.00	2	0	S	3241423	                    Mastadenovirus equi
+  0.00	2	0	S1	129954	                      Equine mastadenovirus A
+  0.00	2	2	S2	46916	                        Equine adenovirus 1
+  0.00	2	0	S	3241436	                    Mastadenovirus ovisoctavum
+  0.00	2	2	S1	2601527	                      Ovine adenovirus 8
+  0.00	2	0	S	3241417	                    Mastadenovirus cynocephali
+  0.00	2	1	S1	1962300	                      Simian mastadenovirus C
+  0.00	1	1	S2	38416	                        Simian adenovirus 19
+  0.00	1	0	S	3241438	                    Mastadenovirus pipistrelli
+  0.00	1	1	S1	696069	                      Bat adenovirus 2
+  0.00	1	0	S	3241427	                    Mastadenovirus flavi
+  0.00	1	0	S1	2170002	                      Simian mastadenovirus I
+  0.00	1	1	S2	2848082	                        simian adenovirus 55
+  0.00	1	0	S	3241428	                    Mastadenovirus humile
+  0.00	1	0	S1	2015374	                      Bat mastadenovirus E
+  0.00	1	1	S2	1788435	                        Bat mastadenovirus WIV13
+  0.00	1	0	S	3241437	                    Mastadenovirus ovisprimum
+  0.00	1	1	S1	389484	                      Ovine adenovirus 1
+  0.00	1	0	S	3241429	                    Mastadenovirus longumcaudae
+  0.00	1	1	S1	1962299	                      Simian mastadenovirus B
+  0.00	1	0	S	3241450	                    Mastadenovirus trianonense
+  0.00	1	0	S1	1986023	                      Skunk mastadenovirus A
+  0.00	1	1	S2	1641642	                        Skunk adenovirus PB1
+  0.00	1	0	S	3241452	                    Mastadenovirus ursi
+  0.00	1	0	S1	2734582	                      Polar bear mastadenovirus A
+  0.00	1	1	S2	2250215	                        Polar bear adenovirus 1
+  0.00	1	0	S	3241402	                    Mastadenovirus adami
+  0.00	1	1	S1	129875	                      Human mastadenovirus A
+  0.00	1	0	S	3241408	                    Mastadenovirus bosprimum
+  0.00	1	1	S1	129953	                      Bovine mastadenovirus A
+  0.00	1	0	S	3241415	                    Mastadenovirus chlorocebi
+  0.00	1	0	S1	1986019	                      Simian mastadenovirus F
+  0.00	1	1	S2	909210	                        Simian adenovirus 18
+  0.00	1	0	S	3241412	                    Mastadenovirus canidae
+  0.00	1	0	S1	10537	                      Canine mastadenovirus A
+  0.00	1	1	S2	10514	                        Canine adenovirus 2
+  0.00	1	0	G	10552	                  Aviadenovirus
+  0.00	1	0	S	3426526	                    Aviadenovirus gallopavoprimum
+  0.00	1	0	S1	1146875	                      Turkey aviadenovirus B
+  0.00	1	1	S2	878329	                        Turkey adenovirus 1
+  0.00	5	0	P	2732007	        Nucleocytoviricota
+  0.00	3	0	C	2732523	          Megaviricetes
+  0.00	3	0	O	2732554	            Imitervirales
+  0.00	3	0	O1	3700712	              Orthomivirineae
+  0.00	3	0	F	549779	                Mimiviridae
+  0.00	2	0	F1	3044648	                  Megamimivirinae
+  0.00	1	0	G	3044693	                    Cotonvirus
+  0.00	1	0	S	3059904	                      Cotonvirus japonicum
+  0.00	1	1	S1	2811091	                        Cotonvirus japonicus
+  0.00	1	0	G	3080801	                    Moumouvirus
+  0.00	1	0	S	3080760	                      Moumouvirus goulettemassiliense
+  0.00	1	1	S1	1247379	                        Moumouvirus goulette
+  0.00	1	0	F1	3044638	                  Aliimimivirinae
+  0.00	1	0	G	3044800	                    Rheavirus
+  0.00	1	0	S	3047716	                      Rheavirus sinusmexicani
+  0.00	1	0	S1	1513235	                        Cafeteria roenbergensis virus
+  0.00	1	1	S2	693272	                          Cafeteria roenbergensis virus BV-PW1
+  0.00	2	0	C	2732525	          Pokkesviricetes
+  0.00	1	0	O	2732526	            Asfuvirales
+  0.00	1	0	F	137992	              Asfarviridae
+  0.00	1	0	G	39743	                Asfivirus
+  0.00	1	0	S	3426474	                  Asfivirus haemorrhagiae
+  0.00	1	1	S1	10497	                    African swine fever virus
+  0.00	1	0	O	2732527	            Chitovirales
+  0.00	1	0	F	10240	              Poxviridae
+  0.00	1	0	F1	10241	                Chordopoxvirinae
+  0.00	1	0	G	10242	                  Orthopoxvirus
+  0.00	1	0	S	3431488	                    Orthopoxvirus volepox
+  0.00	1	1	S1	28874	                      Volepox virus
+  0.00	6	0	R2	2559587	    Riboviria
+  0.00	5	0	K	2732396	      Orthornavirae
+  0.00	3	0	P	2497569	        Negarnaviricota
+  0.00	3	0	P1	2497571	          Polyploviricotina
+  0.00	3	0	C	3151693	            Bunyaviricetes
+  0.00	2	0	O	3151839	              Hareavirales
+  0.00	2	0	F	1980415	                Nairoviridae
+  0.00	1	0	G	1980517	                  Orthonairovirus
+  0.00	1	0	S	3052529	                    Orthonairovirus nairobiense
+  0.00	1	1	S1	194540	                      Nairobi sheep disease virus
+  0.00	1	0	G	2842910	                  Norwavirus
+  0.00	1	0	S	3052362	                    Norwavirus grotenhoutense
+  0.00	1	1	S1	1971396	                      Grotenhout virus
+  0.00	1	0	O	3151837	              Elliovirales
+  0.00	1	0	F	1980416	                Peribunyaviridae
+  0.00	1	0	G	11572	                  Orthobunyavirus
+  0.00	1	1	S	3052393	                    Orthobunyavirus gamboaense
+  0.00	1	0	P	2732405	        Duplornaviricota
+  0.00	1	0	C	2732458	          Chrymotiviricetes
+  0.00	1	0	O	2732540	            Ghabrivirales
+  0.00	1	0	O1	3421323	              Betatotivirineae
+  0.00	1	0	F	3152124	                Inseviridae
+  0.00	1	0	G	3152905	                  Insevirus
+  0.00	1	0	S	3429957	                    Insevirus jyugo
+  0.00	1	1	S1	2760897	                      Bactrocera dorsalis toti-like virus 1
+  0.00	1	0	P	2732408	        Pisuviricota
+  0.00	1	0	C	2732507	          Stelpaviricetes
+  0.00	1	0	O	3700709	            Hypofuvirales
+  0.00	1	0	F	1661063	              Fusariviridae
+  0.00	1	0	G	2946790	                Alphafusarivirus
+  0.00	1	0	S	2955272	                  Alphafusarivirus portobelli
+  0.00	1	1	S1	1945741	                    Agaricus bisporus virus 11
+  0.00	1	0	K	2732397	      Pararnavirae
+  0.00	1	0	P	2732409	        Artverviricota
+  0.00	1	0	C	2732514	          Revtraviricetes
+  0.00	1	0	O	2169561	            Ortervirales
+  0.00	1	0	F	186534	              Caulimoviridae
+  0.00	1	0	G	10639	                Caulimovirus
+  0.00	1	0	S	3047955	                  Caulimovirus latensarmoraciae
+  0.00	1	1	S1	264076	                    Horseradish latent virus
+  0.00	1	0	R2	12429	    unclassified viruses
+  0.00	1	1	S	2080449	      Acanthamoeba castellanii medusavirus
+  0.00	1	0	R2	2731342	    Floreoviria
+  0.00	1	0	K	2732092	      Shotokuvirae
+  0.00	1	0	P	2732416	        Cressdnaviricota
+  0.00	1	0	C	2732423	          Arfiviricetes
+  0.00	1	0	O	3151845	            Saturnivirales
+  0.00	1	0	F	3152126	              Kanorauviridae
+  0.00	1	0	G	3152923	                Kaiwanvirus
+  0.00	1	0	S	3430100	                  Kaiwanvirus raringis
+  0.00	1	1	S1	2656683	                    CRESS virus sp. cte1G3

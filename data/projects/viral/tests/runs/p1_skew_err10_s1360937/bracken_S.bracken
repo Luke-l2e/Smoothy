@@ -1,0 +1,7 @@
+name	taxonomy_id	taxonomy_lvl	kraken_assigned_reads	added_reads	new_est_reads	fraction_total_reads
+Morbillivirus hominis	3052345	S	69371	0	69371	0.13920
+Lyssavirus rabies	11292	S	38156	0	38156	0.07657
+Metapneumovirus hominis	3048148	S	11566	0	11566	0.02321
+Alphavirus chikungunya	3426298	S	20807	0	20807	0.04175
+Lentivirus humimdef1	3418650	S	127195	0	127195	0.25523
+Varicellovirus humanalpha3	3050294	S	231251	0	231251	0.46404

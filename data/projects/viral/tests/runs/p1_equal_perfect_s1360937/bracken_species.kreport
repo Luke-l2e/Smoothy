@@ -1,0 +1,42 @@
+100.00	500000	0	R	1	root
+100.00	500000	0	R1	10239	  Viruses
+83.33	416667	0	R2	2559587	    Riboviria
+66.67	333334	0	K	2732396	      Orthornavirae
+50.00	250000	0	P	2497569	        Negarnaviricota
+50.00	250000	0	P1	2497570	          Haploviricotina
+50.00	250000	0	C	2497574	            Monjiviricetes
+50.00	250000	0	O	11157	              Mononegavirales
+16.67	83334	0	F	11158	                Paramyxoviridae
+16.67	83334	0	F1	2560076	                  Orthoparamyxovirinae
+16.67	83334	0	G	11229	                    Morbillivirus
+16.67	83334	83334	S	3052345	                      Morbillivirus hominis
+16.67	83333	0	F	11270	                Rhabdoviridae
+16.67	83333	0	F1	2842407	                  Alpharhabdovirinae
+16.67	83333	0	G	11286	                    Lyssavirus
+16.67	83333	83333	S	11292	                      Lyssavirus rabies
+16.67	83333	0	F	11244	                Pneumoviridae
+16.67	83333	0	G	162387	                  Metapneumovirus
+16.67	83333	83333	S	3048148	                    Metapneumovirus hominis
+16.67	83334	0	P	2732406	        Kitrinoviricota
+16.67	83334	0	C	2732461	          Alsuviricetes
+16.67	83334	0	O	2732544	            Martellivirales
+16.67	83334	0	F	11018	              Togaviridae
+16.67	83334	0	G	11019	                Alphavirus
+16.67	83334	83334	S	3426298	                  Alphavirus chikungunya
+16.67	83333	0	K	2732397	      Pararnavirae
+16.67	83333	0	P	2732409	        Artverviricota
+16.67	83333	0	C	2732514	          Revtraviricetes
+16.67	83333	0	O	2169561	            Ortervirales
+16.67	83333	0	F	11632	              Retroviridae
+16.67	83333	0	F1	327045	                Orthoretrovirinae
+16.67	83333	0	G	11646	                  Lentivirus
+16.67	83333	83333	S	3418650	                    Lentivirus humimdef1
+16.67	83333	0	R2	2731341	    Duplodnaviria
+16.67	83333	0	K	2731360	      Heunggongvirae
+16.67	83333	0	P	2731361	        Peploviricota
+16.67	83333	0	C	2731363	          Herviviricetes
+16.67	83333	0	O	548681	            Herpesvirales
+16.67	83333	0	F	3044472	              Orthoherpesviridae
+16.67	83333	0	F1	10293	                Alphaherpesvirinae
+16.67	83333	0	G	10319	                  Varicellovirus
+16.67	83333	83333	S	3050294	                    Varicellovirus humanalpha3

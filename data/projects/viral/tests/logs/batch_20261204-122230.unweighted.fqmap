@@ -1,0 +1,16 @@
+p4_1788436_perfect_s1 /data/projects/viral/tests/runs/p4_1788436_perfect_s1/reads_R1.fastq.gz
+p4_1788436_perfect_s1 /data/projects/viral/tests/runs/p4_1788436_perfect_s1/reads_R2.fastq.gz
+p4_1788436_err10_s1 /data/projects/viral/tests/runs/p4_1788436_err10_s1/reads_R1.fastq.gz
+p4_1788436_err10_s1 /data/projects/viral/tests/runs/p4_1788436_err10_s1/reads_R2.fastq.gz
+p4_1815509_perfect_s1 /data/projects/viral/tests/runs/p4_1815509_perfect_s1/reads_R1.fastq.gz
+p4_1815509_perfect_s1 /data/projects/viral/tests/runs/p4_1815509_perfect_s1/reads_R2.fastq.gz
+p4_1815509_err10_s1 /data/projects/viral/tests/runs/p4_1815509_err10_s1/reads_R1.fastq.gz
+p4_1815509_err10_s1 /data/projects/viral/tests/runs/p4_1815509_err10_s1/reads_R2.fastq.gz
+p4_2884423_perfect_s1 /data/projects/viral/tests/runs/p4_2884423_perfect_s1/reads_R1.fastq.gz
+p4_2884423_perfect_s1 /data/projects/viral/tests/runs/p4_2884423_perfect_s1/reads_R2.fastq.gz
+p4_2884423_err10_s1 /data/projects/viral/tests/runs/p4_2884423_err10_s1/reads_R1.fastq.gz
+p4_2884423_err10_s1 /data/projects/viral/tests/runs/p4_2884423_err10_s1/reads_R2.fastq.gz
+p4_37124_perfect_s1 /data/projects/viral/tests/runs/p4_37124_perfect_s1/reads_R1.fastq.gz
+p4_37124_perfect_s1 /data/projects/viral/tests/runs/p4_37124_perfect_s1/reads_R2.fastq.gz
+p4_37124_err10_s1 /data/projects/viral/tests/runs/p4_37124_err10_s1/reads_R1.fastq.gz
+p4_37124_err10_s1 /data/projects/viral/tests/runs/p4_37124_err10_s1/reads_R2.fastq.gz

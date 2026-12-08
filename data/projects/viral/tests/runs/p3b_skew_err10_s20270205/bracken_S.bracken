@@ -1,0 +1,8 @@
+name	taxonomy_id	taxonomy_lvl	kraken_assigned_reads	added_reads	new_est_reads	fraction_total_reads
+Lymphocryptovirus humangamma4	3050299	S	389924	0	389924	0.78235
+Lymphocryptovirus macacinegamma13	3060174	S	132	209	341	0.00068
+Lymphocryptovirus macacinegamma4	3050314	S	99	0	99	0.00020
+Lymphocryptovirus macacinegamma10	3050311	S	91	398	489	0.00098
+Lymphocryptovirus papiinegamma1	3050339	S	52	0	52	0.00010
+Takahashivirus PBS1	10683	S	87954	0	87954	0.17647
+Mastadenovirus rhinolophidae	3241444	S	19542	0	19542	0.03921

@@ -1,0 +1,73 @@
+level;share;sample;error;method;seeds;mape mean;mape sd
+genome;read;p3a_equal;perfect;naive;3;38.9239;0.12
+genome;read;p3a_equal;perfect;unweighted;3;0.208216;0.18
+genome;read;p3a_equal;perfect;FT unweighted;3;0.478083;0.231
+genome;read;p3a_equal;err10;naive;3;70.1019;0.0611
+genome;read;p3a_equal;err10;unweighted;3;2.36555;0.0134
+genome;read;p3a_equal;err10;FT unweighted;3;2.40049;0.0122
+genome;read;p3a_skew;perfect;naive;3;38.9935;0.0943
+genome;read;p3a_skew;perfect;unweighted;3;0.296443;0.105
+genome;read;p3a_skew;perfect;FT unweighted;3;0.656126;0.208
+genome;read;p3a_skew;err10;naive;3;70.2447;0.138
+genome;read;p3a_skew;err10;unweighted;3;2.45036;0.216
+genome;read;p3a_skew;err10;FT unweighted;3;2.48297;0.215
+genome;read;p3b_equal;perfect;naive;3;36.6311;0.0772
+genome;read;p3b_equal;perfect;unweighted;3;0.108169;0.06
+genome;read;p3b_equal;perfect;FT unweighted;3;0.236523;0.124
+genome;read;p3b_equal;err10;naive;3;69.4461;0.0928
+genome;read;p3b_equal;err10;unweighted;3;2.22479;0.0297
+genome;read;p3b_equal;err10;FT unweighted;3;2.25725;0.0293
+genome;read;p3b_skew;perfect;naive;3;36.6251;0.0429
+genome;read;p3b_skew;perfect;unweighted;3;0.226843;0.0955
+genome;read;p3b_skew;perfect;FT unweighted;3;0.435677;0.154
+genome;read;p3b_skew;err10;naive;3;69.4209;0.22
+genome;read;p3b_skew;err10;unweighted;3;2.28283;0.0846
+genome;read;p3b_skew;err10;FT unweighted;3;2.31314;0.0817
+genome;org;p3a_equal;perfect;naive;3;41.3492;0.153
+genome;org;p3a_equal;perfect;unweighted;3;0.262263;0.195
+genome;org;p3a_equal;perfect;FT unweighted;3;0.787196;0.31
+genome;org;p3a_equal;err10;naive;3;73.1513;0.08
+genome;org;p3a_equal;err10;unweighted;3;2.76511;0.0692
+genome;org;p3a_equal;err10;FT unweighted;3;3.79864;0.153
+genome;org;p3a_skew;perfect;naive;3;39.6524;0.087
+genome;org;p3a_skew;perfect;unweighted;3;0.395272;0.146
+genome;org;p3a_skew;perfect;FT unweighted;3;0.842083;0.267
+genome;org;p3a_skew;err10;naive;3;72.4084;0.172
+genome;org;p3a_skew;err10;unweighted;3;3.48893;0.173
+genome;org;p3a_skew;err10;FT unweighted;3;3.92294;0.147
+genome;org;p3b_equal;perfect;naive;3;40.642;0.0775
+genome;org;p3b_equal;perfect;unweighted;3;0.150472;0.0626
+genome;org;p3b_equal;perfect;FT unweighted;3;0.446277;0.213
+genome;org;p3b_equal;err10;naive;3;73.052;0.0854
+genome;org;p3b_equal;err10;unweighted;3;2.63943;0.117
+genome;org;p3b_equal;err10;FT unweighted;3;3.09582;0.46
+genome;org;p3b_skew;perfect;naive;3;37.8345;0.0501
+genome;org;p3b_skew;perfect;unweighted;3;0.312777;0.115
+genome;org;p3b_skew;perfect;FT unweighted;3;0.546091;0.176
+genome;org;p3b_skew;err10;naive;3;71.9251;0.155
+genome;org;p3b_skew;err10;unweighted;3;3.5886;0.0822
+genome;org;p3b_skew;err10;FT unweighted;3;3.97859;0.186
+species;read;p3a_equal;perfect;unweighted;3;3.70075e-15;6.41e-15
+species;read;p3a_equal;perfect;FT unweighted;3;1.85038e-15;3.2e-15
+species;read;p3a_equal;perfect;Bracken;3;0;0
+species;read;p3a_equal;err10;unweighted;3;0.264155;0.0888
+species;read;p3a_equal;err10;FT unweighted;3;0.287818;0.0861
+species;read;p3a_equal;err10;Bracken;3;0.118424;0.0052
+species;read;p3a_skew;perfect;unweighted;3;1.57282e-15;2.72e-15
+species;read;p3a_skew;perfect;FT unweighted;3;4.71845e-15;0
+species;read;p3a_skew;perfect;Bracken;3;0;0
+species;read;p3a_skew;err10;unweighted;3;0.355576;0.105
+species;read;p3a_skew;err10;FT unweighted;3;0.383753;0.112
+species;read;p3a_skew;err10;Bracken;3;0.121068;0.0171
+species;read;p3b_equal;perfect;unweighted;3;1.85037e-15;3.2e-15
+species;read;p3b_equal;perfect;FT unweighted;3;1.85038e-15;3.2e-15
+species;read;p3b_equal;perfect;Bracken;3;0;0
+species;read;p3b_equal;err10;unweighted;3;0.197821;0.0205
+species;read;p3b_equal;err10;FT unweighted;3;0.224878;0.0155
+species;read;p3b_equal;err10;Bracken;3;0.123441;0.00429
+species;read;p3b_skew;perfect;unweighted;3;3.14563e-15;2.72e-15
+species;read;p3b_skew;perfect;FT unweighted;3;6.85921e-15;8.14e-15
+species;read;p3b_skew;perfect;Bracken;3;0;0
+species;read;p3b_skew;err10;unweighted;3;0.3981;0.0774
+species;read;p3b_skew;err10;FT unweighted;3;0.425895;0.0722
+species;read;p3b_skew;err10;Bracken;3;0.117194;0.0125

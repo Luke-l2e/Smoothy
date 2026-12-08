@@ -1,0 +1,5 @@
+name	taxonomy_id	taxonomy_lvl	kraken_assigned_reads	added_reads	new_est_reads	fraction_total_reads
+Mastadenovirus rhinolophidae	3241444	S	498089	0	498089	0.99993
+Mastadenovirus exoticum	3241425	S	15	0	15	0.00003
+Mastadenovirus longumcaudae	3241429	S	10	0	10	0.00002
+Mastadenovirus ovisoctavum	3241436	S	10	0	10	0.00002

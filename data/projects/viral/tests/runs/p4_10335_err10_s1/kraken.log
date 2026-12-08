@@ -1,0 +1,23 @@
+Loading database information... done.
+500000 sequences (301.00 Mbp) processed in 6.243s (4805.5 Kseq/m, 2892.90 Mbp/m).
+  498502 sequences classified (99.70%)
+  1498 sequences unclassified (0.30%)
+ >> Checking for Valid Options...
+ >> Running Bracken 
+      >> python src/est_abundance.py -i /data/projects/viral/tests/runs/p4_10335_err10_s1/kraken.kreport -o /data/projects/viral/tests/runs/p4_10335_err10_s1/bracken_S.bracken -k /cache/krakendb/viral/database301mers.kmer_distrib -l S -t 10
+>> Checking report file: /data/projects/viral/tests/runs/p4_10335_err10_s1/kraken.kreport
+PROGRAM START TIME: 12-04-2026 12:13:20
+BRACKEN SUMMARY (Kraken report: /data/projects/viral/tests/runs/p4_10335_err10_s1/kraken.kreport)
+    >>> Threshold: 10 
+    >>> Number of species in sample: 30 
+	  >> Number of species with reads > threshold: 1 
+	  >> Number of species with reads < threshold: 29 
+    >>> Total reads in sample: 500000
+	  >> Total reads kept at species level (reads > threshold): 498435
+	  >> Total reads discarded (species reads < threshold): 32
+	  >> Reads distributed: 0
+	  >> Reads not distributed (eg. no species above threshold): 35
+	  >> Unclassified reads: 1498
+BRACKEN OUTPUT PRODUCED: /data/projects/viral/tests/runs/p4_10335_err10_s1/bracken_S.bracken
+PROGRAM END TIME: 12-04-2026 12:13:20
+  Bracken complete.

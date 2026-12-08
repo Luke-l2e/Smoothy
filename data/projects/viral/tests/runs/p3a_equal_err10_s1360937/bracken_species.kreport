@@ -1,0 +1,28 @@
+100.00	498341	0	R	1	root
+100.00	498341	0	R1	10239	  Viruses
+66.68	332287	0	R2	2731341	    Duplodnaviria
+66.68	332287	0	K	2731360	      Heunggongvirae
+33.34	166161	0	P	2731361	        Peploviricota
+33.34	166161	0	C	2731363	          Herviviricetes
+33.34	166161	0	O	548681	            Herpesvirales
+33.34	166161	0	F	3044472	              Orthoherpesviridae
+33.34	166161	0	F1	10374	                Gammaherpesvirinae
+33.34	166161	0	G	10375	                  Lymphocryptovirus
+33.27	165774	165774	S	3050299	                    Lymphocryptovirus humangamma4
+0.01	50	50	S	3050314	                    Lymphocryptovirus macacinegamma4
+0.03	148	148	S	3060174	                    Lymphocryptovirus macacinegamma13
+0.03	165	165	S	3050311	                    Lymphocryptovirus macacinegamma10
+0.00	23	23	S	3050339	                    Lymphocryptovirus papiinegamma1
+33.34	166126	0	P	2731618	        Uroviricota
+33.34	166126	0	C	2731619	          Caudoviricetes
+33.34	166126	0	G	2843463	            Takahashivirus
+33.34	166126	166126	S	10683	              Takahashivirus PBS1
+33.32	166054	0	R2	2732004	    Varidnaviria
+33.32	166054	0	K	2732005	      Bamfordvirae
+33.32	166054	0	P	2732008	        Preplasmiviricota
+33.32	166054	0	P1	3412694	          Polisuviricotina
+33.32	166054	0	C	3412727	            Pharingeaviricetes
+33.32	166054	0	O	2732559	              Rowavirales
+33.32	166054	0	F	10508	                Adenoviridae
+33.32	166054	0	G	10509	                  Mastadenovirus
+33.32	166054	166054	S	3241444	                    Mastadenovirus rhinolophidae
