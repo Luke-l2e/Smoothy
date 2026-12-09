@@ -1,0 +1,11 @@
+# Probe 1: weit entfernte Familien (Kontrolle). Je ein Genom aus einer anderen Familie, ohne nahe
+# Verwandte in der DB; mindestens 99,8 % der k-mers liegen am Genomknoten. Genomgrößen von 9 kb
+# (HIV-1) bis 125 kb (VZV), der Organismen-Anteil weicht deshalb stark vom Read-Anteil ab.
+# Gleiche Anteile.
+#
+10335	1	# Human alphaherpesvirus 3 (Varicella-Zoster-Virus), Orthoherpesviridae, 99,99 %
+11676	1	# Human immunodeficiency virus 1, Retroviridae, 99,96 %
+11234	1	# Measles morbillivirus, Paramyxoviridae, 100 %
+11292	1	# Lyssavirus rabies, Rhabdoviridae, 99,97 %
+37124	1	# Chikungunya virus, Togaviridae, 99,81 %
+162145	1	# human metapneumovirus, Pneumoviridae, 99,98 %

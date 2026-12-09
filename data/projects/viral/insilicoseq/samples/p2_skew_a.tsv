@@ -1,0 +1,16 @@
+# Probe 2: eng verwandt, alle Verwandten in der Probe. Jede Gruppe teilt 69-82 % ihrer k-mers an
+# einem gemeinsamen Knoten, unter dem in der DB keine weiteren Genome hängen; alle Mitglieder sind
+# in der Probe.
+# Schiefe Anteile 20 : 1 innerhalb jeder Gruppe. p2_skew_b ist das Spiegelbild, damit jedes
+# Genom der Paare einmal häufig und einmal selten ist.
+#
+# EBV Typ 1 / Typ 2 (human gammaherpesvirus 4, je ca. 75 % am gemeinsamen Knoten)
+10376	20	# human gammaherpesvirus 4 (Epstein-Barr-Virus Typ 1)
+12509	1	# Human herpesvirus 4 type 2 (Epstein-Barr-Virus Typ 2)
+# Bacillus-Phagen PBS1 / AR9 (Takahashivirus PBS1, je ca. 82 %)
+2884423	20	# Bacillus phage PBS1
+1815509	1	# Bacillus phage AR9
+# Bat mastadenovirus C (WIV9 / WIV10 / WIV11, je 69-73 %)
+1788436	20	# Bat mastadenovirus WIV9
+1788432	1	# Bat mastadenovirus WIV10
+1788433	1	# Bat mastadenovirus WIV11

@@ -1,0 +1,7 @@
+# Probe 3a: k-mers weit oben, nur ein Verwandter in der Probe. Aus jeder Gruppe von Probe 2
+# nur ein Genom; die Partner sind in der DB, aber nicht in der Probe.
+# Schiefe Anteile: geometrisch 20 : 4.5 : 1.
+#
+10376	20	# human gammaherpesvirus 4 (Epstein-Barr-Virus Typ 1)
+2884423	4.5	# Bacillus phage PBS1
+1788436	1	# Bat mastadenovirus WIV9
